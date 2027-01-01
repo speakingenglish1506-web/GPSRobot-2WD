@@ -1,0 +1,43 @@
+{
+  "status": "PASS_RELATIVE_EPOCH_CADENCE",
+  "sample_count": 267,
+  "valid_receive_span_s": 26.60002420299952,
+  "gnss_epoch_span_s": 26.59999990463257,
+  "relative_phase_change_s": 2.4298366952280048e-05,
+  "max_epoch_gap_s": 0.10000014305114746,
+  "max_relative_lag_s": 0.24083232879638672,
+  "last_status_valid": true,
+  "reasons": {
+    "GNSS_EPOCH_WARMUP": 27,
+    "WAITING_OR_STALE": 12,
+    "ENU_PREVIEW": 267
+  },
+  "last": {
+    "valid": true,
+    "reason": "ENU_PREVIEW",
+    "bad": 0,
+    "x": 16.28152199381993,
+    "y": 1.0053834065983072,
+    "sigma_e": 2.2315,
+    "sigma_n": 1.1856,
+    "speed": 0.0028,
+    "course_deg": 341.068453,
+    "doppler_sd": 0.0167,
+    "gnss_epoch_s": 1482486136.0,
+    "sample_monotonic_s": 7294.821049491,
+    "doppler_valid": true,
+    "course_enu_rad": 1.9012141544409522,
+    "absolute_heading_verified": false,
+    "transport_version": "GNSS_FRESHNESS_V1",
+    "epoch_ready": true,
+    "epoch_lag_growth_s": 0.020431041717529297,
+    "rx_bytes_total": 174313,
+    "rx_bestnav_frames_total": 297,
+    "rx_discarded_old_frames_total": 0
+  },
+  "note": "Stationary relative epoch cadence only. Absolute timestamp/position/heading and dynamic response are not verified.",
+  "motor_commands_sent": false,
+  "auto_authorized": false,
+  "completed_30s": true,
+  "log": "/home/nguyendang/GPSRobot_Project/logs/GNSS_FRESHNESS_PROBE_20261228_044127_959241/gnss.log"
+}

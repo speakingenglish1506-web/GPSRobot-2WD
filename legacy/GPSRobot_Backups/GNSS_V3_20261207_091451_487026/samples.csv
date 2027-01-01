@@ -1,0 +1,1 @@
+mode,phase,gps_time_s,raw_lat,raw_lon,raw_e_m,raw_n_m,filtered_lat,filtered_lon,filtered_e_m,filtered_n_m,sigma_n_m,sigma_e_m,speed_m_s,course_deg,speed_std_m_s,reset

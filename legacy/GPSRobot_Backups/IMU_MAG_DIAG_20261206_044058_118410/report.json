@@ -1,0 +1,111 @@
+{
+  "complete": true,
+  "note": "Manual relative angles; magnetic registers in LSB, not calibrated uT; gyro integration approximate for flat rotation; no absolute heading certification.",
+  "mode": 0,
+  "gyro_z_bias_deg_s": -0.006103515625,
+  "points": [
+    {
+      "hx": 353.29,
+      "hy": 506.58,
+      "hz": -2378.6,
+      "mag_norm_lsb": 2457.4745134061236,
+      "gz_deg_s": -0.006103515625,
+      "roll_deg": 2.362060546875,
+      "pitch_deg": -0.53272705078125,
+      "yaw_deg": 31.893310546875004,
+      "samples": 100,
+      "target_deg": 0,
+      "yaw_relative_deg": 0.0,
+      "yaw_error_deg": 0.0,
+      "gyro_integrated_deg": -0.006459604888808812,
+      "integration_gaps": 0
+    },
+    {
+      "hx": 889.42,
+      "hy": -50.65,
+      "hz": -1968.21,
+      "mag_norm_lsb": 2160.4370344235062,
+      "gz_deg_s": -0.006103515625,
+      "roll_deg": 2.39512939453125,
+      "pitch_deg": -1.139007568359375,
+      "yaw_deg": 91.83696899412197,
+      "samples": 100,
+      "target_deg": 90,
+      "yaw_relative_deg": 59.943658447246975,
+      "yaw_error_deg": -30.056341552753025,
+      "gyro_integrated_deg": 93.46738429990354,
+      "integration_gaps": 0
+    },
+    {
+      "hx": 106.1980198019802,
+      "hy": -752.2673267326733,
+      "hz": -1496.7029702970297,
+      "mag_norm_lsb": 1678.4847016306423,
+      "gz_deg_s": -0.00785601021039604,
+      "roll_deg": 1.7300203531095297,
+      "pitch_deg": -1.259946917543317,
+      "yaw_deg": 171.4705846875068,
+      "samples": 101,
+      "target_deg": 180,
+      "yaw_relative_deg": 139.5772741406318,
+      "yaw_error_deg": -40.4227258593682,
+      "gyro_integrated_deg": 183.3298990114798,
+      "integration_gaps": 0
+    },
+    {
+      "hx": -419.54455445544556,
+      "hy": -261.2277227722772,
+      "hz": -2180.7128712871286,
+      "mag_norm_lsb": 2236.01683642966,
+      "gz_deg_s": -0.011481861076732673,
+      "roll_deg": 1.6258133992110149,
+      "pitch_deg": -0.6419931543935643,
+      "yaw_deg": -121.4068120068862,
+      "samples": 101,
+      "target_deg": 270,
+      "yaw_relative_deg": -153.3001225537612,
+      "yaw_error_deg": -63.300122553761184,
+      "gyro_integrated_deg": 271.57102971484005,
+      "integration_gaps": 0
+    },
+    {
+      "hx": -498.1,
+      "hy": 720.27,
+      "hz": -1841.92,
+      "mag_norm_lsb": 2039.5017555844618,
+      "gz_deg_s": -0.0115966796875,
+      "roll_deg": 2.309326171875,
+      "pitch_deg": -0.520916748046875,
+      "yaw_deg": -34.67521362112485,
+      "samples": 100,
+      "target_deg": 360,
+      "yaw_relative_deg": -66.56852416799985,
+      "yaw_error_deg": -66.56852416799984,
+      "gyro_integrated_deg": 353.1302518811302,
+      "integration_gaps": 0
+    }
+  ],
+  "mag_norm_lsb_min_median_max": [
+    1674.0863179657135,
+    2160.033796031905,
+    2585.0589935241323
+  ],
+  "mag_axis_min_max_lsb": {
+    "hx": [
+      -735,
+      946
+    ],
+    "hy": [
+      -755,
+      725
+    ],
+    "hz": [
+      -2548,
+      -1493
+    ]
+  },
+  "mag_int16_endpoint_count": 0,
+  "valid_frames": 2300,
+  "invalid_frames": 0,
+  "received_hz": 19.998845080701972
+}

@@ -1,0 +1,21 @@
+# SIMULATION ONLY. Runtime test cap is selected by start_rpp_v2.sh --speed.
+max_linear_velocity: 1.5
+max_angular_velocity: 1.2
+max_acceleration: 0.5
+max_deceleration: 0.5
+max_lateral_acceleration: 0.4
+max_angular_acceleration: 1.4
+# Conservative software cap on ideal wheel surface speed (not a hardware rating).
+max_wheel_velocity: 1.5
+wheel_separation: 0.60
+lookahead_min: 0.25
+lookahead_max: 2.25
+lookahead_time: 1.5
+preview_distance: 5.0
+# Use less than theoretical braking ability when planning; leave reserve for tracking.
+brake_margin_factor: 0.70
+goal_tolerance: 0.05
+corner_tolerance: 0.05
+stopped_linear: 0.025
+stopped_angular: 0.07
+settle_time: 0.30

@@ -1,0 +1,17 @@
+[INFO] [1798452128.399814652] [gpsrobot_wheel_odom_v3]: Wheel odom: ESP32 STATE -> /gpsrobot/real/wheel_odom; no motor commands or TF
+[INFO] [1798452133.358793960] [gpsrobot_wheel_odom_v3]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452138.658388757] [gpsrobot_wheel_odom_v3]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452143.958215486] [gpsrobot_wheel_odom_v3]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452149.159874842] [gpsrobot_wheel_odom_v3]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452154.459891937] [gpsrobot_wheel_odom_v3]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452159.960346889] [gpsrobot_wheel_odom_v3]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452165.259778714] [gpsrobot_wheel_odom_v3]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452170.561567802] [gpsrobot_wheel_odom_v3]: count1=-36991, count2=-37338, x=-0.001 m, y=-0.000 m, yaw=0.1 deg
+[INFO] [1798452175.760642812] [gpsrobot_wheel_odom_v3]: count1=-36995, count2=-37343, x=0.001 m, y=0.000 m, yaw=0.2 deg
+[INFO] [1798452180.960682768] [gpsrobot_wheel_odom_v3]: count1=-36995, count2=-37344, x=0.001 m, y=0.000 m, yaw=0.3 deg
+[INFO] [1798452186.260293502] [gpsrobot_wheel_odom_v3]: count1=-37660, count2=-38088, x=0.420 m, y=0.036 m, yaw=7.1 deg
+[INFO] [1798452191.561468519] [gpsrobot_wheel_odom_v3]: count1=-38274, count2=-38624, x=0.763 m, y=0.045 m, yaw=0.1 deg
+[INFO] [1798452196.759314601] [gpsrobot_wheel_odom_v3]: count1=-38562, count2=-38916, x=0.936 m, y=0.045 m, yaw=0.4 deg
+[INFO] [1798452202.259648637] [gpsrobot_wheel_odom_v3]: count1=-38823, count2=-39157, x=1.085 m, y=0.043 m, yaw=-1.4 deg
+[INFO] [1798452207.658973113] [gpsrobot_wheel_odom_v3]: count1=-38823, count2=-39157, x=1.085 m, y=0.043 m, yaw=-1.4 deg
+[INFO] [1798452212.959403290] [gpsrobot_wheel_odom_v3]: count1=-38823, count2=-39157, x=1.085 m, y=0.043 m, yaw=-1.4 deg

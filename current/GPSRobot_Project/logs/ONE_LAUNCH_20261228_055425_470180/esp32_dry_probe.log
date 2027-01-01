@@ -1,0 +1,12 @@
+[INFO] [1798455268.382189541] [gpsrobot_serial_bridge]: ESP32 port=/dev/gpsrobot_esp32 enable_motors=False
+[INFO] [1798455268.382873587] [gpsrobot_serial_bridge]: SAFE MODE: motor commands disabled
+[INFO] [1798455268.459497027] [gpsrobot_serial_bridge]: ESP32: PONG GPSROBOT_MANUAL_SPEED_S2
+[INFO] [1798455268.558871401] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[INFO] [1798455269.658871076] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[INFO] [1798455270.658879649] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[INFO] [1798455271.659049226] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[INFO] [1798455272.759403167] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[INFO] [1798455273.759413473] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[INFO] [1798455274.858940692] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[INFO] [1798455275.959413479] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[INFO] [1798455277.059039474] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0

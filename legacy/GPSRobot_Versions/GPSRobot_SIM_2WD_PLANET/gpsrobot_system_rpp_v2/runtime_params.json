@@ -1,0 +1,21 @@
+{
+  "max_linear_velocity": 1.0,
+  "max_angular_velocity": 1.2,
+  "max_acceleration": 0.5,
+  "max_deceleration": 0.5,
+  "max_lateral_acceleration": 0.25,
+  "max_angular_acceleration": 1.4,
+  "max_wheel_velocity": 1.5,
+  "wheel_separation": 0.6,
+  "lookahead_min": 0.25,
+  "lookahead_max": 2.25,
+  "lookahead_time": 1.5,
+  "preview_distance": 5.0,
+  "brake_margin_factor": 0.7,
+  "goal_tolerance": 0.05,
+  "corner_tolerance": 0.05,
+  "stopped_linear": 0.025,
+  "stopped_angular": 0.07,
+  "settle_time": 0.3,
+  "configured_max_linear_velocity": 1.5
+}

@@ -1,0 +1,2 @@
+[INFO] [1798452040.559086947] [gpsrobot_wheel_odom_v3]: Wheel odom: ESP32 STATE -> /gpsrobot/real/wheel_odom; no motor commands or TF
+[INFO] [1798452045.479117674] [gpsrobot_wheel_odom_v3]: count1=-36998, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg

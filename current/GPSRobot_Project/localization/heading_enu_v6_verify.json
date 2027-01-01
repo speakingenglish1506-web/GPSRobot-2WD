@@ -1,0 +1,36 @@
+{
+  "valid": false,
+  "aligned": false,
+  "generation": 1,
+  "independently_verified": false,
+  "position_crosschecked": false,
+  "verification_method": "HELD_OUT_GNSS_POSITION_SAME_RECEIVER",
+  "reason": "WAIT_GNSS_WHEEL_QUALITY",
+  "preview_only": true,
+  "heading_sent_to_global_ekf": false,
+  "sync_blocker": "GNSS_SPEED_LOW",
+  "sync": {
+    "version": "NATIVE_INTERVAL_SYNC_V7",
+    "mode": "RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND",
+    "reason": "GNSS_SPEED_LOW",
+    "native_wheel_interval_s": 0.09754868399977568,
+    "historical_processing_delay_s": 0.2699045049994311,
+    "imu_gnss_skew_s": 0.008104892000119435,
+    "last_matched_gnss_epoch": 1482772569.0,
+    "counts": {
+      "gps_fresh_epochs": 7458,
+      "closed_wheel_intervals": 9494,
+      "matched_epochs": 7341
+    },
+    "rejects": {
+      "IMU_STALE_OR_INVALID": 12,
+      "GNSS_TRANSPORT_OR_DOPPLER_INVALID": 2155,
+      "WAIT_FRESH_IMU": 6,
+      "IMU_INVALID": 12,
+      "GNSS_STALE_OR_BACKLOG": 1,
+      "GNSS_SPEED_LOW": 7324,
+      "WHEEL_INTERVAL_GAP": 2,
+      "WHEEL_SPEED_LOW": 17
+    }
+  }
+}

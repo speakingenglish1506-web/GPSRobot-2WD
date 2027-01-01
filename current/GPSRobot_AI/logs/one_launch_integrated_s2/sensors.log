@@ -1,0 +1,34 @@
+IMU /dev/gpsrobot_imu | 230400 | http://127.0.0.1:8771/ | Ctrl+C de dung
+http://127.0.0.1:8768/ | Giu anten yen 30s | Ctrl+C de dung
+PREVIEW ONLY -> robot/sensor_preview_v3 | Ctrl+C để dừng
+Firebase OK | GPS: True V4: False IMU: None
+Firebase OK | GPS: True V4: False IMU: None
+Firebase OK | GPS: True V4: False IMU: None
+Firebase OK | GPS: True V4: False IMU: None
+Firebase OK | GPS: True V4: False IMU: None
+Firebase OK | GPS: True V4: False IMU: None
+Firebase OK | GPS: True V4: False IMU: None
+Firebase OK | GPS: True V4: False IMU: 181.19206186772075
+Firebase OK | GPS: True V4: False IMU: 181.1498942276981
+Firebase OK | GPS: True V4: False IMU: 181.0977114538569
+Firebase OK | GPS: True V4: False IMU: 181.05420541646188
+Firebase OK | GPS: True V4: False IMU: 181.01422830014548
+Firebase OK | GPS: True V4: False IMU: 181.49489305081406
+Firebase OK | GPS: True V4: False IMU: 182.00025966256413
+Firebase OK | GPS: True V4: False IMU: 181.98834572700346
+Firebase OK | GPS: True V4: False IMU: 182.06175394503617
+Firebase OK | GPS: True V4: False IMU: 182.0214767473087
+Firebase OK | GPS: True V4: False IMU: 181.9444830491442
+Firebase OK | GPS: True V4: False IMU: 182.04925038570295
+Firebase OK | GPS: True V4: False IMU: 182.8736372380847
+Firebase OK | GPS: True V4: False IMU: 183.20892001754729
+Firebase OK | GPS: True V4: False IMU: 183.18955280939056
+Firebase OK | GPS: True V4: False IMU: 183.13050598279978
+Firebase OK | GPS: True V4: False IMU: 183.0749570125509
+Firebase OK | GPS: True V4: False IMU: 182.99010055483475
+Firebase OK | GPS: True V4: False IMU: 182.21986926954472
+Firebase OK | GPS: True V4: False IMU: 182.28112797560655
+Firebase OK | GPS: True V4: False IMU: 181.88856917172652
+Firebase OK | GPS: True V4: False IMU: 181.8449403389706
+Firebase OK | GPS: True V4: False IMU: 181.933063111124
+Firebase OK | GPS: True V4: False IMU: 181.9282433874316

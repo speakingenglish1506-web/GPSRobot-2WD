@@ -1,0 +1,25 @@
+[INFO] [1798449059.997070423] [gpsrobot_gnss_ros_v3]: GNSS V3 started; waiting for valid BESTNAVA
+[INFO] [1798449060.021413026] [gpsrobot_gnss_ros_v3]: ENU x=15.564 y=-1.825 sigmaE=2.286 sigmaN=1.154
+[INFO] [1798449065.945815663] [gpsrobot_gnss_ros_v3]: ENU x=15.657 y=-1.729 sigmaE=2.304 sigmaN=1.169
+[INFO] [1798449070.945553143] [gpsrobot_gnss_ros_v3]: ENU x=15.784 y=-1.524 sigmaE=2.319 sigmaN=1.213
+[INFO] [1798449076.925924159] [gpsrobot_gnss_ros_v3]: ENU x=15.871 y=-1.450 sigmaE=2.309 sigmaN=1.162
+[INFO] [1798449081.929012985] [gpsrobot_gnss_ros_v3]: ENU x=15.951 y=-1.427 sigmaE=2.304 sigmaN=1.168
+[INFO] [1798449087.868981401] [gpsrobot_gnss_ros_v3]: ENU x=15.926 y=-1.474 sigmaE=2.310 sigmaN=1.156
+[INFO] [1798449092.889126280] [gpsrobot_gnss_ros_v3]: ENU x=16.001 y=-1.414 sigmaE=2.320 sigmaN=1.197
+[INFO] [1798449097.910422437] [gpsrobot_gnss_ros_v3]: ENU x=16.150 y=-1.470 sigmaE=2.311 sigmaN=1.167
+[INFO] [1798449103.970413483] [gpsrobot_gnss_ros_v3]: ENU x=16.218 y=-1.560 sigmaE=2.347 sigmaN=1.172
+[INFO] [1798449108.991795987] [gpsrobot_gnss_ros_v3]: ENU x=16.155 y=-1.871 sigmaE=2.300 sigmaN=1.122
+[INFO] [1798449114.949401818] [gpsrobot_gnss_ros_v3]: ENU x=16.056 y=-2.059 sigmaE=2.304 sigmaN=1.141
+[INFO] [1798449119.970290233] [gpsrobot_gnss_ros_v3]: ENU x=16.080 y=-1.884 sigmaE=2.260 sigmaN=1.119
+[INFO] [1798449124.987164167] [gpsrobot_gnss_ros_v3]: ENU x=16.062 y=-1.907 sigmaE=2.268 sigmaN=1.123
+[INFO] [1798449131.011869169] [gpsrobot_gnss_ros_v3]: ENU x=16.117 y=-1.749 sigmaE=2.301 sigmaN=1.124
+[INFO] [1798449136.028253586] [gpsrobot_gnss_ros_v3]: ENU x=16.182 y=-1.585 sigmaE=2.331 sigmaN=1.186
+[INFO] [1798449141.047422587] [gpsrobot_gnss_ros_v3]: ENU x=16.135 y=-1.495 sigmaE=2.319 sigmaN=1.181
+[INFO] [1798449147.008401585] [gpsrobot_gnss_ros_v3]: ENU x=16.055 y=-1.490 sigmaE=2.136 sigmaN=1.173
+[INFO] [1798449152.011144475] [gpsrobot_gnss_ros_v3]: ENU x=15.939 y=-1.375 sigmaE=2.303 sigmaN=1.259
+[INFO] [1798449157.028769221] [gpsrobot_gnss_ros_v3]: ENU x=16.027 y=-1.331 sigmaE=2.301 sigmaN=1.228
+[INFO] [1798449162.029431530] [gpsrobot_gnss_ros_v3]: ENU x=16.027 y=-1.289 sigmaE=2.292 sigmaN=1.230
+[INFO] [1798449167.030878892] [gpsrobot_gnss_ros_v3]: ENU x=16.120 y=-1.303 sigmaE=2.199 sigmaN=1.157
+[INFO] [1798449173.070714133] [gpsrobot_gnss_ros_v3]: ENU x=16.199 y=-1.274 sigmaE=2.286 sigmaN=1.206
+[INFO] [1798449178.087595401] [gpsrobot_gnss_ros_v3]: ENU x=16.277 y=-1.328 sigmaE=2.237 sigmaN=1.160
+[INFO] [1798449183.089548387] [gpsrobot_gnss_ros_v3]: ENU x=16.310 y=-1.467 sigmaE=2.271 sigmaN=1.191

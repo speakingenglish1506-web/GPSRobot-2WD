@@ -1,0 +1,7 @@
+{
+  "camera_on_vehicle_verified": false,
+  "absolute_heading_verified": false,
+  "physical_stop_verified": false,
+  "closed_course_verified": false,
+  "corridor_verified": false
+}

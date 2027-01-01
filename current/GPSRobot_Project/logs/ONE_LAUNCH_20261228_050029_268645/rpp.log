@@ -1,0 +1,2 @@
+[WARN] [1798452048.304224632] [gpsrobot_rpp_real_v4]: REAL RPP PREVIEW - MOTOR DISABLED
+[INFO] [1798452048.392739305] [gpsrobot_rpp_real_v4]: {"mode": "REAL_PREVIEW", "motor_enabled": false, "state": "GPS_INVALID", "route_ready": false, "route_digest": null, "sample_monotonic_s": 8425.20029214, "preview_v": 0.0, "preview_w": 0.0, "controller": "RPP_V2_STATEFUL_V4", "rearm_required": false, "corner_index": 0, "corners_total": 0, "remaining_m": null, "deviation_m": null}

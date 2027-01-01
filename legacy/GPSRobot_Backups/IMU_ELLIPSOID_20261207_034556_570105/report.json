@@ -1,0 +1,25 @@
+{
+  "candidate_radial_quality_pass": false,
+  "fit": {
+    "samples": 1200,
+    "octants": 8,
+    "coverage_min_eigenvalue": 0.19557023039026125,
+    "raw_radius_p95_pct": 9.702077453336486,
+    "corrected_radius_p95_pct": 3.4026488030827133,
+    "corrected_radius_max_pct": 5.053951695820713
+  },
+  "validation": {
+    "samples": 600,
+    "octants": 8,
+    "coverage_min_eigenvalue": 0.2793553420008314,
+    "raw_radius_p95_pct": 16.640821648687098,
+    "corrected_radius_p95_pct": 6.5118222638200525,
+    "corrected_radius_max_pct": 8.220966052831136
+  },
+  "gyro_bias_deg_s": [
+    -0.1220703125,
+    0.0,
+    -0.06103515625
+  ],
+  "note": "Radial fit quality only; not heading accuracy. Axes, true north, magnetic environment and installation remain unverified."
+}

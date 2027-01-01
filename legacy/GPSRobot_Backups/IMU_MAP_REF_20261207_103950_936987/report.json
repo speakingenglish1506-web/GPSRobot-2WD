@@ -1,0 +1,25 @@
+{
+  "complete": false,
+  "reference_bearing_deg": 134.48271198309845,
+  "reference_length_m": 86.96349617410313,
+  "note": "Approximate map reference, not surveyed truth. +X mounting assumption: heading=90-yaw. No permanent calibration.",
+  "points": [
+    {
+      "hx": -2214.13125,
+      "hy": 1071.89375,
+      "hz": 361.84375,
+      "norm_lsb": 2486.418169752744,
+      "roll_deg": -0.162322998046875,
+      "pitch_deg": -0.7699012756347656,
+      "gz_deg_s": -0.0286102294921875,
+      "yaw_deg": -63.922645570078366,
+      "yaw_p95_deg": 0.05912017945337311,
+      "samples": 160,
+      "point": "forward",
+      "reference_deg": 134.48271198309845,
+      "heading_assuming_x_enu_deg": 153.92264557007837,
+      "reference_minus_heading_deg": -19.43993358697992,
+      "invalid_frames": 0
+    }
+  ]
+}

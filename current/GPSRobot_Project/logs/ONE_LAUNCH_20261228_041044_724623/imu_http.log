@@ -1,0 +1,2 @@
+IMU /dev/gpsrobot_imu | 230400 | http://127.0.0.1:8771/ | Ctrl+C de dung
+IMU FAULT: dt=0.0501s, roll=7.07deg, pitch=-10.29deg

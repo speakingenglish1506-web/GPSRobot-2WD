@@ -1,0 +1,31 @@
+{
+  "motor_commands_sent": false,
+  "auto_authorized": false,
+  "reference": null,
+  "trials": [],
+  "status": "STOPPED_WITH_ERROR",
+  "scope": "Manual ground-truth relative tests. Absolute position needs independently surveyed coordinates. Angle differences are endpoint orientation modulo 360 degrees, not a full turn-count test.",
+  "provisional_encoder_config": {
+    "counts_per_rev_left": 1052.0146599321022,
+    "counts_per_rev_right": 1054.527934054974,
+    "wheel_track": 0.389
+  },
+  "enu_origin": {
+    "lat": 18.759331951794117,
+    "lon": 105.69490335626006
+  },
+  "publisher_counts": {
+    "gps": 1,
+    "imu": 1,
+    "heading": 1,
+    "esp": 1,
+    "guard": 1,
+    "rpp": 1,
+    "wheel": 1,
+    "local": 1,
+    "global": 1,
+    "corrected": 1,
+    "cmd": 1
+  },
+  "error": "Child exited during field test: ground"
+}

@@ -1,0 +1,136 @@
+{
+  "result": "ARRIVED",
+  "controller": "rpp_v2",
+  "runtime_params": {
+    "max_linear_velocity": 1.0,
+    "max_angular_velocity": 1.2,
+    "max_acceleration": 0.5,
+    "max_deceleration": 0.5,
+    "max_lateral_acceleration": 0.25,
+    "max_angular_acceleration": 1.4,
+    "max_wheel_velocity": 1.5,
+    "wheel_separation": 0.6,
+    "lookahead_min": 0.25,
+    "lookahead_max": 2.25,
+    "lookahead_time": 1.5,
+    "preview_distance": 5.0,
+    "brake_margin_factor": 0.7,
+    "goal_tolerance": 0.05,
+    "corner_tolerance": 0.05,
+    "stopped_linear": 0.025,
+    "stopped_angular": 0.07,
+    "settle_time": 0.3,
+    "configured_max_linear_velocity": 1.5
+  },
+  "case": "rounded",
+  "path_length_m": 5.255569624306489,
+  "path_xy_m": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.0
+    ],
+    [
+      2.1138518706186282,
+      0.008142846495253852
+    ],
+    [
+      2.225386045473144,
+      0.03240562110840211
+    ],
+    [
+      2.332332010401509,
+      0.07229440371638525
+    ],
+    [
+      2.432512653964478,
+      0.12699717373505504
+    ],
+    [
+      2.523888587156228,
+      0.19540034051659338
+    ],
+    [
+      2.604599659483407,
+      0.27611141284377194
+    ],
+    [
+      2.673002826264945,
+      0.3674873460355219
+    ],
+    [
+      2.7277055962836148,
+      0.4676679895984909
+    ],
+    [
+      2.767594378891598,
+      0.5746139545268563
+    ],
+    [
+      2.791857153504746,
+      0.686148129381372
+    ],
+    [
+      2.8,
+      0.7999999999999998
+    ],
+    [
+      2.8,
+      2.8
+    ]
+  ],
+  "truth_source": "/world/default/dynamic_pose/info",
+  "model": "gpsrobot_diff",
+  "sampling": "~10 Hz, nearest EKF and wheel by sim stamp <=60 ms; commands <=120 ms",
+  "sample_count": 113,
+  "unmatched_samples": 0,
+  "duration_sim_s": 11.506,
+  "last_sample_goal_distance_truth_m": 0.034951237259692285,
+  "final_stopped_truth_pose": [
+    22.33,
+    2.7714052924922394,
+    2.779901948140953,
+    1.1458475027154542
+  ],
+  "goal_distance_final_truth_m": 0.034951237259692285,
+  "note": "Ground truth is model pose in simulated world. Last sample goal error is not a post-stop measurement; final pose is additionally recorded. No real-world or repeated-run claim.",
+  "truth_cross_track_m": {
+    "n": 113,
+    "mean": 0.019016714001764013,
+    "rmse": 0.02707865824784625,
+    "max": 0.07366032163440694
+  },
+  "ekf_cross_track_m": {
+    "n": 113,
+    "mean": 0.019714657098013753,
+    "rmse": 0.027634564267313824,
+    "max": 0.07465701205206265
+  },
+  "ekf_position_error_m": {
+    "n": 113,
+    "mean": 0.006052503878636369,
+    "rmse": 0.00785056882964045,
+    "max": 0.021439886099451407
+  },
+  "wheel_position_error_m": {
+    "n": 113,
+    "mean": 0.5628991283921011,
+    "rmse": 0.8202639048240994,
+    "max": 1.4659139864254425
+  },
+  "ekf_yaw_error_rad": {
+    "n": 113,
+    "mean": 0.0015965442751684586,
+    "rmse": 0.0027224668017316153,
+    "max": 0.009412292206368189
+  },
+  "wheel_yaw_error_rad": {
+    "n": 113,
+    "mean": 0.3275539039921027,
+    "rmse": 0.41279766119195976,
+    "max": 0.6044853014664866
+  }
+}

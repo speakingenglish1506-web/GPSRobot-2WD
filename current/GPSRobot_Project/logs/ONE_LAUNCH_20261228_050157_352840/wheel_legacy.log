@@ -1,0 +1,17 @@
+[INFO] [1798452127.364250417] [gpsrobot_wheel_odom_real]: Wheel odom: ESP32 STATE -> /gpsrobot/real/wheel_odom; no motor commands or TF
+[INFO] [1798452132.257831088] [gpsrobot_wheel_odom_real]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452137.658162666] [gpsrobot_wheel_odom_real]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452142.858795827] [gpsrobot_wheel_odom_real]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452148.268210369] [gpsrobot_wheel_odom_real]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452153.460211233] [gpsrobot_wheel_odom_real]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452158.859932641] [gpsrobot_wheel_odom_real]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452164.159812699] [gpsrobot_wheel_odom_real]: count1=-36994, count2=-37340, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798452169.559520138] [gpsrobot_wheel_odom_real]: count1=-36991, count2=-37338, x=-0.002 m, y=-0.000 m, yaw=0.1 deg
+[INFO] [1798452174.760234101] [gpsrobot_wheel_odom_real]: count1=-36991, count2=-37338, x=-0.002 m, y=-0.000 m, yaw=0.1 deg
+[INFO] [1798452179.959586968] [gpsrobot_wheel_odom_real]: count1=-36994, count2=-37343, x=0.001 m, y=0.000 m, yaw=0.3 deg
+[INFO] [1798452185.160057059] [gpsrobot_wheel_odom_real]: count1=-37620, count2=-38060, x=0.421 m, y=0.038 m, yaw=8.7 deg
+[INFO] [1798452190.560972447] [gpsrobot_wheel_odom_real]: count1=-38074, count2=-38444, x=0.685 m, y=0.050 m, yaw=2.2 deg
+[INFO] [1798452195.760056842] [gpsrobot_wheel_odom_real]: count1=-38339, count2=-38683, x=0.843 m, y=0.052 m, yaw=-0.2 deg
+[INFO] [1798452201.158790356] [gpsrobot_wheel_odom_real]: count1=-38823, count2=-39157, x=1.145 m, y=0.052 m, yaw=-1.1 deg
+[INFO] [1798452206.660163547] [gpsrobot_wheel_odom_real]: count1=-38823, count2=-39157, x=1.145 m, y=0.052 m, yaw=-1.1 deg
+[INFO] [1798452211.959671777] [gpsrobot_wheel_odom_real]: count1=-38823, count2=-39157, x=1.145 m, y=0.052 m, yaw=-1.1 deg

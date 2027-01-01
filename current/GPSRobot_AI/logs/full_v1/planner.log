@@ -1,0 +1,61 @@
+[INFO] [1796814366.297796410] [gpsrobot_path_planner_real]: Loaded ENU origin: 18.759365058 105.694910381
+[INFO] [1796814366.298281988] [gpsrobot_path_planner_real]: REAL path planner: GPS=/gps/fix, waypoints=/gpsrobot/real/waypoints
+[INFO] [1796814366.298612480] [gpsrobot_path_planner_real]: Output=/gpsrobot/real/processed_path, frame=map; NO MOTOR COMMANDS
+[INFO] [1796814366.298920519] [gpsrobot_path_planner_real]: ENU origin file: /home/nguyendang/GPSRobot_Project/localization/enu_origin.json
+[INFO] [1796814366.299220935] [gpsrobot_path_planner_real]: Will use persisted origin or first valid UM980 fix; never re-center
+[INFO] [1796814366.299530949] [gpsrobot_path_planner_real]: REAL GPS visualization marker: /gpsrobot/real/gps_marker; SPHERE = position ONLY, not robot heading
+[INFO] [1796814366.708806907] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.25 m y=-5.96 m (map); position only; no heading estimate
+[INFO] [1796814370.525581004] [gpsrobot_path_planner_real]: Received 2 WGS84 route points
+[INFO] [1796814370.526363872] [gpsrobot_path_planner_real]: PATH READY FOR VISUALIZATION ONLY: 2 points, 42.83 m; start=(13.77, -7.20), end=(8.50, -49.71), frame=map
+[INFO] [1796814371.852072981] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.35 m y=-6.82 m (map); position only; no heading estimate
+[INFO] [1796814377.050598816] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.74 m y=-5.76 m (map); position only; no heading estimate
+[INFO] [1796814382.250060476] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-4.29 m y=-7.13 m (map); position only; no heading estimate
+[INFO] [1796814387.250130193] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.90 m y=-9.26 m (map); position only; no heading estimate
+[INFO] [1796814392.450141103] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.77 m y=-7.75 m (map); position only; no heading estimate
+[INFO] [1796814397.649499035] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.22 m y=-10.35 m (map); position only; no heading estimate
+[INFO] [1796814402.651153307] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.12 m y=-10.02 m (map); position only; no heading estimate
+[ERROR] [1796814405.256174498] [gpsrobot_path_planner_real]: Rejected route: Route must contain 2..1000 latitude/longitude pairs
+[INFO] [1796814407.849882405] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.20 m y=-6.05 m (map); position only; no heading estimate
+[INFO] [1796814413.050163985] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.03 m y=-7.20 m (map); position only; no heading estimate
+[INFO] [1796814418.249861872] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.47 m y=-6.11 m (map); position only; no heading estimate
+[INFO] [1796814422.177632776] [gpsrobot_path_planner_real]: Received 2 WGS84 route points
+[INFO] [1796814422.178559296] [gpsrobot_path_planner_real]: PATH READY FOR VISUALIZATION ONLY: 2 points, 55.55 m; start=(13.67, -7.98), end=(6.81, -63.10), frame=map
+[INFO] [1796814423.250497864] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-3.16 m y=-3.37 m (map); position only; no heading estimate
+[INFO] [1796814428.450714971] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.91 m y=-3.54 m (map); position only; no heading estimate
+[INFO] [1796814430.444424066] [gpsrobot_path_planner_real]: Received 2 WGS84 route points
+[INFO] [1796814430.445296676] [gpsrobot_path_planner_real]: PATH READY FOR VISUALIZATION ONLY: 2 points, 57.67 m; start=(13.98, -5.87), end=(6.81, -63.10), frame=map
+[INFO] [1796814433.650028671] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.42 m y=-4.27 m (map); position only; no heading estimate
+[INFO] [1796814438.650517679] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.25 m y=-4.66 m (map); position only; no heading estimate
+[INFO] [1796814443.850011517] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.07 m y=-3.90 m (map); position only; no heading estimate
+[INFO] [1796814449.051355016] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-1.75 m y=-3.48 m (map); position only; no heading estimate
+[INFO] [1796814454.052643352] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-1.93 m y=-3.55 m (map); position only; no heading estimate
+[INFO] [1796814459.059608163] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.32 m y=-3.54 m (map); position only; no heading estimate
+[INFO] [1796814464.254159920] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.82 m y=-2.22 m (map); position only; no heading estimate
+[INFO] [1796814469.450265849] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.73 m y=-4.08 m (map); position only; no heading estimate
+[INFO] [1796814474.652963178] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.70 m y=-4.86 m (map); position only; no heading estimate
+[INFO] [1796814479.850120102] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.56 m y=-7.51 m (map); position only; no heading estimate
+[INFO] [1796814485.051451602] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-2.24 m y=-8.26 m (map); position only; no heading estimate
+[INFO] [1796814490.250041303] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-1.95 m y=-8.81 m (map); position only; no heading estimate
+[INFO] [1796814495.250529770] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-1.50 m y=-7.90 m (map); position only; no heading estimate
+[INFO] [1796814500.450141358] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-0.70 m y=-6.61 m (map); position only; no heading estimate
+[INFO] [1796814505.649899632] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-0.81 m y=-4.75 m (map); position only; no heading estimate
+[INFO] [1796814510.650175299] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-1.00 m y=-6.38 m (map); position only; no heading estimate
+[INFO] [1796814515.850332100] [gpsrobot_path_planner_real]: REAL GPS MARKER: x=-0.99 m y=-5.65 m (map); position only; no heading estimate
+Traceback (most recent call last):
+  File "/home/nguyendang/GPSRobot_Project/firebase/gpsrobot_path_planner_real_v3.py", line 303, in <module>
+    main()
+  File "/home/nguyendang/GPSRobot_Project/firebase/gpsrobot_path_planner_real_v3.py", line 292, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

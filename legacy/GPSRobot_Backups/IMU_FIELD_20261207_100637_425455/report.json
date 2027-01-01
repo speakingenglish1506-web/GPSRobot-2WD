@@ -1,0 +1,41 @@
+{
+  "complete": false,
+  "note": "Keep the same physical heading and tilt. Differences indicate repeatability/environment sensitivity, not absolute accuracy. Magnetic registers in LSB.",
+  "points": [
+    {
+      "hx": -2061.7,
+      "hy": -2019.55,
+      "hz": -1127.1375,
+      "norm_lsb": 3098.327928080806,
+      "roll_deg": 1.4455947875976562,
+      "pitch_deg": -2.6345901489257812,
+      "gz_deg_s": -0.0274658203125,
+      "yaw_deg": -134.8875961302767,
+      "yaw_p95_deg": 0.030006408785794747,
+      "samples": 160,
+      "point": "A",
+      "invalid_frames": 0,
+      "total_valid": 700,
+      "yaw_delta_from_A_deg": 0.0,
+      "norm_delta_from_A_pct": 0.0
+    },
+    {
+      "hx": -2369.0125,
+      "hy": -1754.7875,
+      "hz": -671.75625,
+      "norm_lsb": 3023.699803984778,
+      "roll_deg": 2.1170997619628906,
+      "pitch_deg": -2.6425209045410156,
+      "gz_deg_s": -0.02593994140625,
+      "yaw_deg": -126.67734146115082,
+      "yaw_p95_deg": 0.016994476349168508,
+      "samples": 160,
+      "point": "B",
+      "invalid_frames": 0,
+      "total_valid": 400,
+      "yaw_delta_from_A_deg": 8.210254669125902,
+      "norm_delta_from_A_pct": -2.4086580190449625
+    }
+  ],
+  "mode": 0
+}

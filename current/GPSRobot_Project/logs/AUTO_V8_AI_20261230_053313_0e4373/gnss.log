@@ -1,0 +1,16 @@
+[INFO] [1798626814.169548799] [gpsrobot_gnss_ros_v3]: GNSS V3 started; waiting for valid BESTNAVA
+GSV burst 1 Hz detected. Requesting temporary UNLOG GPGSV only.
+[INFO] [1798626822.680200345] [gpsrobot_gnss_ros_v3]: ENU x=16.698 y=0.676 sigmaE=1.222 sigmaN=1.499
+[INFO] [1798626827.770914879] [gpsrobot_gnss_ros_v3]: ENU x=16.649 y=0.636 sigmaE=1.208 sigmaN=1.416
+[INFO] [1798626832.871255409] [gpsrobot_gnss_ros_v3]: ENU x=16.571 y=0.617 sigmaE=1.218 sigmaN=1.414
+[INFO] [1798626837.972530350] [gpsrobot_gnss_ros_v3]: ENU x=16.503 y=0.652 sigmaE=1.185 sigmaN=1.428
+[INFO] [1798626843.071352659] [gpsrobot_gnss_ros_v3]: ENU x=16.402 y=0.736 sigmaE=1.207 sigmaN=1.376
+[INFO] [1798626848.172434366] [gpsrobot_gnss_ros_v3]: ENU x=16.227 y=1.018 sigmaE=1.245 sigmaN=1.351
+[INFO] [1798626853.173462597] [gpsrobot_gnss_ros_v3]: ENU x=16.098 y=1.363 sigmaE=1.232 sigmaN=1.288
+[INFO] [1798626858.274015187] [gpsrobot_gnss_ros_v3]: ENU x=15.888 y=1.430 sigmaE=1.255 sigmaN=1.417
+[INFO] [1798626863.270308493] [gpsrobot_gnss_ros_v3]: ENU x=15.763 y=1.424 sigmaE=1.214 sigmaN=1.295
+[INFO] [1798626868.371049838] [gpsrobot_gnss_ros_v3]: ENU x=15.831 y=1.194 sigmaE=1.209 sigmaN=1.349
+[INFO] [1798626873.370044251] [gpsrobot_gnss_ros_v3]: ENU x=15.814 y=1.057 sigmaE=1.196 sigmaN=1.297
+[INFO] [1798626878.469960028] [gpsrobot_gnss_ros_v3]: ENU x=15.801 y=0.861 sigmaE=1.198 sigmaN=1.285
+[INFO] [1798626883.570927351] [gpsrobot_gnss_ros_v3]: ENU x=15.829 y=0.701 sigmaE=1.188 sigmaN=1.272
+GPGSV 1 restore requested.

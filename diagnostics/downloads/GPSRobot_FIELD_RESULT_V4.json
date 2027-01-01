@@ -1,0 +1,433 @@
+{
+  "motor_commands_sent": false,
+  "auto_authorized": false,
+  "reference": null,
+  "trials": [
+    {
+      "ground_truth": null,
+      "accuracy_verdict": "PENDING_INDEPENDENT_MEASUREMENT",
+      "status": "INCOMPLETE_USER_STOP",
+      "start_ready": true,
+      "stationary_before": true,
+      "stationary_after": false,
+      "coverage": {
+        "gps": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        },
+        "imu": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        },
+        "heading": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        },
+        "esp": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        },
+        "guard": {
+          "fraction": 0.06183368869936034,
+          "longest_gap_s": 25.7763082750007
+        },
+        "rpp": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        },
+        "wheel": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        },
+        "local": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        },
+        "global": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        },
+        "corrected": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        },
+        "cmd": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.1297199909986375
+        }
+      },
+      "position": {
+        "wheel": {
+          "before": {
+            "x": -0.0014917075607588058,
+            "y": -1.1506081905275373e-06,
+            "yaw_rad": 0.0009256034057246442,
+            "frame": "odom",
+            "child_frame": "base_link",
+            "scatter_p95_m": 0.001491708004511672,
+            "native_samples": 10
+          },
+          "after": null,
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        },
+        "local": {
+          "before": {
+            "x": -0.0013502060848951066,
+            "y": -3.5516578189421025e-06,
+            "scatter_p95_m": 0.0013502107561269962,
+            "yaw_rad": 0.0027798012368211657,
+            "frame": "odom",
+            "child_frame": "base_link"
+          },
+          "after": null,
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        },
+        "global": {
+          "before": {
+            "x": 16.76186385951775,
+            "y": -0.6810183104379983,
+            "scatter_p95_m": 0.20035809170171198,
+            "yaw_rad": 0.017983714328411584,
+            "frame": "map",
+            "child_frame": "base_link"
+          },
+          "after": null,
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        },
+        "gps": {
+          "before": {
+            "x": 16.741486623676607,
+            "y": -0.6273008450442604,
+            "scatter_p95_m": 0.17246315793171046
+          },
+          "after": {
+            "x": 16.766272170775615,
+            "y": -1.4868916370576817,
+            "scatter_p95_m": 0.05398286766243484
+          },
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        }
+      },
+      "orientation": {
+        "imu": {
+          "status": "INCONCLUSIVE_GENERATION_OR_ENDPOINT_GAP"
+        }
+      },
+      "raw_encoder": {
+        "count1": {
+          "before": -36991.0,
+          "after": -38823.0,
+          "signed_delta": null
+        },
+        "count2": {
+          "before": -37338.0,
+          "after": -39157.0,
+          "signed_delta": null
+        }
+      },
+      "motion_diagnostics": {
+        "heading_doppler_abs_error_p95_deg": null,
+        "command_gyro_rate_abs_error_p95_rad_s": 0.15207460108177207,
+        "command_wheel_speed_abs_error_p95_mps": 0.3,
+        "wheel_gyro_yaw_rate_abs_error_p95_rad_s": 0.08968103938463233,
+        "wheel_gnss_speed_abs_error_p95_mps": null,
+        "samples_cmd_wheel": 157,
+        "samples_wheel_gyro": 71,
+        "samples_doppler_qualified": 0,
+        "diagnostic_hints": [
+          "SPEED_TRACKING_DISAGREEMENT_CHECK_MOTOR_PI_BATTERY_ENCODER"
+        ],
+        "note": "Provisional screening thresholds; transients and sample age can also cause discrepancies. No STOP decision.",
+        "timing_limit": "Asynchronous snapshots; native wheel speeds describe a preceding STATE interval. Disagreement hints are not measured transient control error. Confirm against native timing and independent measurement."
+      },
+      "record_window_monotonic_s": [
+        8542.591141056,
+        8591.711856155
+      ],
+      "motion_samples": 362,
+      "native_streams": {
+        "esp": {
+          "ok": true,
+          "native_samples": 47,
+          "max_native_gap_s": 1.1018717039987678,
+          "median_native_interval_s": 1.0986518994996004
+        },
+        "wheel": {
+          "ok": true,
+          "native_samples": 47,
+          "max_native_gap_s": 1.1024484850004228,
+          "median_native_interval_s": 1.0991427825001665
+        }
+      },
+      "native_encoder_distance": {
+        "status": "INCONCLUSIVE_ENDPOINT_OR_NATIVE_GAP"
+      },
+      "wheel_signed_travel_m": null,
+      "wheel_path_length_estimate_m": null,
+      "heading_v6": {
+        "any_aligned": false,
+        "any_position_crosschecked": false,
+        "any_independently_verified": false,
+        "last": {
+          "valid": false,
+          "aligned": false,
+          "generation": 1,
+          "independently_verified": false,
+          "position_crosschecked": false,
+          "verification_method": "HELD_OUT_GNSS_POSITION_SAME_RECEIVER",
+          "reason": "WAIT_GNSS_WHEEL_QUALITY",
+          "preview_only": true,
+          "heading_sent_to_global_ekf": false,
+          "sync_blocker": "GNSS_SPEED_LOW",
+          "sync": {
+            "version": "NATIVE_INTERVAL_SYNC_V7",
+            "mode": "RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND",
+            "reason": "GNSS_SPEED_LOW",
+            "native_wheel_interval_s": 1.100203006000811,
+            "historical_processing_delay_s": 0.2743712539995613,
+            "imu_gnss_skew_s": 0.02146135400107596,
+            "last_matched_gnss_epoch": 1482487432.0,
+            "counts": {
+              "gps_fresh_epochs": 770,
+              "closed_wheel_intervals": 69,
+              "matched_epochs": 732
+            },
+            "rejects": {
+              "IMU_STALE_OR_INVALID": 3,
+              "GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL": 18,
+              "GNSS_SPEED_LOW": 732,
+              "GNSS_STALE_OR_BACKLOG": 1,
+              "IMU_INVALID": 2,
+              "WAIT_FRESH_IMU": 1
+            }
+          },
+          "_rx_mono_s": 8591.711783613
+        },
+        "verification_events": []
+      },
+      "guard_events": [
+        {
+          "t": 8568.367449331,
+          "event": {
+            "session": "51249a5edfee584761a5214fd0c98c8f",
+            "press": 5,
+            "reason": "request watchdog",
+            "_rx_mono_s": 8568.340291126
+          }
+        },
+        {
+          "t": 8569.943723104,
+          "event": {
+            "session": "51249a5edfee584761a5214fd0c98c8f",
+            "press": 6,
+            "reason": "request watchdog",
+            "_rx_mono_s": 8569.941534285
+          }
+        }
+      ],
+      "movement_detected_by_sensors": false,
+      "trial_number": 1,
+      "gnss_pre_screen": {
+        "eligible": false,
+        "reason": "QUALITY_OR_TEST_LENGTH",
+        "epochs": 186,
+        "scatter_p95_m": 0.2506035540249766,
+        "reported_radial_sigma_p95_m": 2.658286579911427,
+        "estimated_held_out_baseline_m": 76.40230939954985,
+        "estimated_total_straight_m": 79.40230939954985,
+        "note": "Heuristic only; no absolute GNSS accuracy certificate."
+      }
+    }
+  ],
+  "status": "USER_ENDED",
+  "scope": "Manual ground-truth relative tests. Absolute position needs independently surveyed coordinates. Angle differences are endpoint orientation modulo 360 degrees, not a full turn-count test.",
+  "provisional_encoder_config": {
+    "counts_per_rev_left": 1052.0146599321022,
+    "counts_per_rev_right": 1054.527934054974,
+    "wheel_track": 0.389
+  },
+  "enu_origin": {
+    "lat": 18.759331951794117,
+    "lon": 105.69490335626006
+  },
+  "version": 4,
+  "launch_logs": "/home/nguyendang/GPSRobot_Project/logs/ONE_LAUNCH_20261228_050157_352840",
+  "ground_truth": "Not requested from terminal; independent measurement supplied later",
+  "latest_preflight": {
+    "sample": {
+      "t": 8540.79111353,
+      "phase": "idle",
+      "rpp": {
+        "mode": "REAL_PREVIEW",
+        "motor_enabled": false,
+        "state": "HEADING_NOT_ALIGNED",
+        "route_ready": false,
+        "route_digest": null,
+        "sample_monotonic_s": 8540.764589233,
+        "preview_v": 0.0,
+        "preview_w": 0.0,
+        "controller": "RPP_V2_STATEFUL_V4",
+        "rearm_required": false,
+        "corner_index": 0,
+        "corners_total": 0,
+        "remaining_m": null,
+        "deviation_m": null,
+        "_rx_mono_s": 8540.765469031
+      },
+      "heading": {
+        "valid": false,
+        "aligned": false,
+        "generation": 1,
+        "independently_verified": false,
+        "position_crosschecked": false,
+        "verification_method": "HELD_OUT_GNSS_POSITION_SAME_RECEIVER",
+        "reason": "WAIT_GNSS_WHEEL_QUALITY",
+        "preview_only": true,
+        "heading_sent_to_global_ekf": false,
+        "sync_blocker": "GNSS_SPEED_LOW",
+        "sync": {
+          "version": "NATIVE_INTERVAL_SYNC_V7",
+          "mode": "RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND",
+          "reason": "GNSS_SPEED_LOW",
+          "native_wheel_interval_s": 0.9998756559980393,
+          "historical_processing_delay_s": 0.27424999400136585,
+          "imu_gnss_skew_s": 0.011734573001376702,
+          "last_matched_gnss_epoch": 1482487381.0,
+          "counts": {
+            "gps_fresh_epochs": 260,
+            "closed_wheel_intervals": 21,
+            "matched_epochs": 222
+          },
+          "rejects": {
+            "IMU_STALE_OR_INVALID": 3,
+            "GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL": 18,
+            "GNSS_SPEED_LOW": 222,
+            "GNSS_STALE_OR_BACKLOG": 1,
+            "IMU_INVALID": 2,
+            "WAIT_FRESH_IMU": 1
+          }
+        },
+        "_rx_mono_s": 8540.711790861
+      },
+      "gps": {
+        "valid": true,
+        "reason": "ENU_PREVIEW",
+        "bad": 0,
+        "x": 16.7768101040947,
+        "y": -0.9120753691562822,
+        "sigma_e": 2.227,
+        "sigma_n": 1.2333,
+        "speed": 0.0318,
+        "course_deg": 126.942013,
+        "doppler_sd": 0.0517,
+        "gnss_epoch_s": 1482487381.9,
+        "sample_monotonic_s": 8540.736602394,
+        "doppler_valid": true,
+        "course_enu_rad": -0.6447597591645481,
+        "absolute_heading_verified": false,
+        "transport_version": "GNSS_FRESHNESS_V1",
+        "epoch_ready": true,
+        "epoch_lag_growth_s": 0.0002570152282714844,
+        "rx_bytes_total": 183387,
+        "rx_bestnav_frames_total": 310,
+        "rx_discarded_old_frames_total": 0,
+        "_rx_mono_s": 8540.738091398
+      },
+      "global": {
+        "_stamp_age_at_rx_s": 0.051720174,
+        "x": 16.855340977867854,
+        "y": -0.9149006226913434,
+        "yaw_rad": 0.0274821307315114,
+        "vx": -0.00017787207463545107,
+        "vy": 9.141978216342058e-05,
+        "wz": 0.00017407926166734559,
+        "frame": "map",
+        "child_frame": "base_link",
+        "_rx_mono_s": 8540.70227796
+      },
+      "local": {
+        "_stamp_age_at_rx_s": 0.065488751,
+        "x": 0.0,
+        "y": 0.0,
+        "yaw_rad": 0.0020654804826789608,
+        "vx": 0.0,
+        "vy": 0.0,
+        "wz": 0.00027412354294753375,
+        "frame": "odom",
+        "child_frame": "base_link",
+        "_rx_mono_s": 8540.766242971
+      },
+      "esp": {
+        "mode": 0.0,
+        "count1": -36994.0,
+        "count2": -37340.0,
+        "rpm1": 0.0,
+        "rpm2": 0.0,
+        "pwm1": 0.0,
+        "pwm2": 0.0,
+        "_rx_mono_s": 8539.866734215
+      },
+      "wheel": {
+        "_stamp_age_at_rx_s": 0.002158398,
+        "x": 0.0,
+        "y": 0.0,
+        "yaw_rad": 0.0,
+        "vx": -0.0,
+        "vy": 0.0,
+        "wz": 0.0,
+        "frame": "odom",
+        "child_frame": "base_link",
+        "_rx_mono_s": 8539.868288377
+      },
+      "imu": {
+        "valid": true,
+        "generation": 1,
+        "sample_monotonic_s": 8540.700621057,
+        "sample_age_s": 0.04491383899949142,
+        "yaw_relative_rad": -0.00347012913240878,
+        "yaw_relative_deg": -0.1988237536524171,
+        "yaw_rate_rad_s": 0.00015798301008052406,
+        "hold": false,
+        "absolute_verified": false,
+        "_rx_mono_s": 8540.746493458
+      },
+      "cmd": {
+        "vx": 0.0,
+        "wz": 0.0,
+        "_rx_mono_s": 8540.791052119
+      },
+      "corrected": {
+        "wz": 0.000283257415045901,
+        "_rx_mono_s": 8540.748509176
+      }
+    },
+    "imu_valid": true,
+    "physical_stop_evidence": true,
+    "corrected_imu_available": true,
+    "stationary_window_s": 14.494475976000103
+  },
+  "publisher_counts": {
+    "gps": 1,
+    "imu": 1,
+    "heading": 1,
+    "esp": 1,
+    "guard": 1,
+    "rpp": 1,
+    "wheel": 1,
+    "local": 1,
+    "global": 1,
+    "corrected": 1,
+    "cmd": 1
+  },
+  "gnss_stationary_screen": {
+    "eligible": false,
+    "reason": "QUALITY_OR_TEST_LENGTH",
+    "epochs": 153,
+    "scatter_p95_m": 0.28854224571915976,
+    "reported_radial_sigma_p95_m": 2.6310592899354734,
+    "estimated_held_out_baseline_m": 75.61976479033643,
+    "estimated_total_straight_m": 78.61976479033643,
+    "note": "Heuristic only; no absolute GNSS accuracy certificate."
+  },
+  "failure_logs": {}
+}

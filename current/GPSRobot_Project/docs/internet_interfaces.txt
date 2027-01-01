@@ -1,0 +1,2419 @@
+===== BASELINE PP =====
+#!/usr/bin/env python3
+"""GPSRobot: Pure Pursuit for 4-wheel differential-drive Gazebo simulation.
+
+ROS 2 Jazzy topics:
+  /gpsrobot/localization/odometry   nav_msgs/Odometry (EKF pose)
+  Raw GPS, IMU and wheel topics are freshness guards only.
+  /gpsrobot/nav/waypoints           std_msgs/Float64MultiArray [lat,lon,...]
+  /gpsrobot/nav/start               std_msgs/Bool (True=START, False=STOP)
+  /diff_drive_controller/cmd_vel    geometry_msgs/TwistStamped
+  /gpsrobot/nav/status              std_msgs/String
+
+Simulation only. EKF pose uses the existing local geographic ENU origin;
+GPS route conversion and EKF origin must match. Run only one controller.
+This script does not implement obstacle avoidance or physical robot safety.
+"""
+
+import math
+from gpsrobot_local_wgs84 import gps_xy as wgs84_gps_xy
+import time
+
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy, qos_profile_sensor_data
+from rclpy.parameter import Parameter
+from rclpy.executors import ExternalShutdownException
+from std_msgs.msg import Bool, Float64MultiArray, String
+from sensor_msgs.msg import NavSatFix, Imu
+from nav_msgs.msg import Odometry
+from geometry_msgs.msg import TwistStamped
+
+EARTH_RADIUS_M = 6378137.0
+ANCHOR_LAT, ANCHOR_LON = 18.758828, 105.693563
+MAX_LINEAR_MPS = 0.18
+MAX_ANGULAR_RADPS = 0.55
+LOOKAHEAD_M = 0.70
+ARRIVAL_RADIUS_M = 0.25
+MAX_OFF_ROUTE_M = 4.0
+SENSOR_STALE_S = 2.0
+
+
+def clamp(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
+def wrap(a):
+    return math.atan2(math.sin(a), math.cos(a))
+
+
+def gps_xy(lat, lon):
+    return wgs84_gps_xy(lat, lon)
+
+
+def quat_yaw(q):
+    return math.atan2(
+        2.0 * (q.w * q.z + q.x * q.y),
+        1.0 - 2.0 * (q.y * q.y + q.z * q.z),
+    )
+
+
+class GPSRobotDiffPurePursuit(Node):
+    def __init__(self):
+        super().__init__('gpsrobot_pure_pursuit_ekf', parameter_overrides=[Parameter('use_sim_time', value=True)])
+        qos = QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE,
+                         durability=DurabilityPolicy.VOLATILE)
+        status_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                                durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.cmd_pub = self.create_publisher(
+            TwistStamped, '/diff_drive_controller/cmd_vel', qos)
+        self.status_pub = self.create_publisher(
+            String, '/gpsrobot/nav/status', status_qos)
+        self.create_subscription(
+            NavSatFix, '/gpsrobot/sensors/gps/fix', self.on_fix, qos_profile_sensor_data)
+        self.create_subscription(
+            Imu, '/gpsrobot/sensors/imu/data', self.on_imu, qos_profile_sensor_data)
+        self.create_subscription(
+            Odometry, '/diff_drive_controller/odom', self.on_wheel, qos_profile_sensor_data)
+        self.create_subscription(
+            Odometry, '/gpsrobot/localization/odometry', self.on_odom, qos_profile_sensor_data)
+        self.create_subscription(
+            Float64MultiArray, '/gpsrobot/nav/waypoints', self.on_waypoints, qos)
+        self.create_subscription(
+            Bool, '/gpsrobot/nav/start', self.on_start, qos)
+
+        self.xy = None
+        self.yaw = None
+        self.fix_at = None
+        self.imu_at = None
+        self.wheel_at = None
+        self.odom_at = None
+        self.path = []
+        self.arclen = []
+        self.route_length = 0.0
+        self.progress = 0.0
+        self.running = False
+        self.status = 'STOPPED'
+        self.last_status_pub = 0.0
+        self.last_log = 0.0
+
+        self.create_timer(0.05, self.tick)  # 20Hz; controller cmd_vel_timeout=0.5s
+        self.get_logger().info(
+            'READY: Pure Pursuit EKF. Waiting for EKF, raw sensors, waypoint and START; '
+            'v_max=0.18m/s; SIM ONLY.')
+        self.publish_status('STOPPED')
+
+    def publish_status(self, value, force=False):
+        changed = value != self.status
+        self.status = value
+        now = time.monotonic()
+        if changed or force or now - self.last_status_pub >= 0.5:
+            msg = String()
+            msg.data = value
+            self.status_pub.publish(msg)
+            self.last_status_pub = now
+            if changed:
+                self.get_logger().info('NAV STATUS: ' + value)
+
+    def publish_cmd(self, linear, angular):
+        msg = TwistStamped()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = 'base_link'
+        msg.twist.linear.x = float(linear)
+        msg.twist.angular.z = float(angular)
+        self.cmd_pub.publish(msg)
+
+    def halt(self, status):
+        self.running = False
+        self.publish_cmd(0.0, 0.0)
+        self.publish_status(status, force=True)
+
+    def stamp_valid(self, msg):
+        now = self.get_clock().now().nanoseconds * 1e-9
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        return now > 0 and stamp > 0 and abs(now - stamp) <= SENSOR_STALE_S
+
+    def on_fix(self, msg):
+        valid = (self.stamp_valid(msg) and msg.status.status >= 0 and
+                 -90 <= msg.latitude <= 90 and -180 <= msg.longitude <= 180)
+        self.fix_at = time.monotonic() if valid else None
+
+    def on_imu(self, msg):
+        q = msg.orientation
+        norm = math.hypot(q.x, q.y, q.z, q.w)
+        valid = (self.stamp_valid(msg) and msg.orientation_covariance[0] != -1
+                 and msg.angular_velocity_covariance[0] != -1
+                 and math.isfinite(norm) and norm > 1e-6
+                 and math.isfinite(msg.angular_velocity.z))
+        self.imu_at = time.monotonic() if valid else None
+
+    def on_wheel(self, msg):
+        valid = self.stamp_valid(msg) and math.isfinite(msg.twist.twist.linear.x)
+        self.wheel_at = time.monotonic() if valid else None
+
+    def on_odom(self, msg):
+        p, q = msg.pose.pose.position, msg.pose.pose.orientation
+        norm = math.hypot(q.x, q.y, q.z, q.w)
+        if (not self.stamp_valid(msg) or msg.header.frame_id != 'odom'
+                or not all(math.isfinite(v) for v in (p.x, p.y, norm))
+                or norm < 1e-6):
+            self.odom_at = None
+            return
+        # Position and yaw BOTH from a single EKF output, not wheel pose.
+        x, y, z, w = (v/norm for v in (q.x, q.y, q.z, q.w))
+        self.xy = (p.x, p.y)
+        self.yaw = math.atan2(2*(w*z+x*y), 1-2*(y*y+z*z))
+        self.odom_at = time.monotonic()
+
+    def sensors_ready(self):
+        now = time.monotonic()
+        return (self.xy is not None and self.yaw is not None and
+                all(t is not None and now-t <= SENSOR_STALE_S for t in
+                    (self.fix_at, self.imu_at, self.wheel_at, self.odom_at)))
+
+    def on_waypoints(self, msg):
+        numbers = list(msg.data)
+        if len(numbers) < 4 or len(numbers) % 2 != 0 or not all(math.isfinite(v) for v in numbers):
+            self.path = []
+            self.halt('ERROR: SENSOR_OR_ROUTE_LOST')
+            self.get_logger().error('Waypoint payload invalid: expected [lat1,lon1,lat2,lon2,...]')
+            return
+        coords = list(zip(numbers[::2], numbers[1::2]))
+        if any(not (-90 <= lat <= 90 and -180 <= lon <= 180) for lat, lon in coords):
+            self.path = []
+            self.halt('ERROR: SENSOR_OR_ROUTE_LOST')
+            self.get_logger().error('Waypoint lat/lon out of range')
+            return
+        pts = [gps_xy(lat, lon) for lat, lon in coords]
+        # Remove duplicate or nearly-identical adjacent vertices.
+        filtered = [pts[0]]
+        for p in pts[1:]:
+            if math.dist(filtered[-1], p) > 0.01:
+                filtered.append(p)
+        if len(filtered) < 2:
+            self.path = []
+            self.halt('ERROR: SENSOR_OR_ROUTE_LOST')
+            self.get_logger().error('Route is zero length')
+            return
+        self.path = filtered
+        self.arclen = [0.0]
+        for a, b in zip(self.path, self.path[1:]):
+            self.arclen.append(self.arclen[-1] + math.dist(a, b))
+        self.route_length = self.arclen[-1]
+        self.progress = 0.0
+        self.running = False  # require an explicit START for every new route
+        self.publish_cmd(0.0, 0.0)
+        self.publish_status('STOPPED', force=True)
+        self.get_logger().info(
+            f'WAYPOINT RECEIVED: {len(self.path)} points, {self.route_length:.2f}m. '
+            'Waiting for START.')
+
+    def on_start(self, msg):
+        self.get_logger().info(f'START TOPIC RECEIVED: {msg.data}')
+        if not msg.data:
+            self.halt('STOPPED')
+            return
+        if not self.path:
+            self.halt('ERROR: SENSOR_OR_ROUTE_LOST')
+            self.get_logger().error('START refused: missing route; send waypoints first')
+            return
+        if not self.sensors_ready():
+            self.halt('ERROR: SENSOR_OR_ROUTE_LOST')
+            self.get_logger().error('START refused: EKF or raw GPS/IMU/wheel stale/missing')
+            return
+        if math.dist(self.xy, self.path[-1]) <= ARRIVAL_RADIUS_M:
+            self.halt('ARRIVED')
+            return
+        deviation, _ = self.nearest_progress(self.xy)
+        if deviation > MAX_OFF_ROUTE_M:
+            self.halt('ERROR: OFF_ROUTE')
+            self.get_logger().error(f'START refused: route is {deviation:.2f}m from robot')
+            return
+        self.progress = 0.0
+        self.running = True
+        self.publish_status('RUNNING', force=True)
+        self.get_logger().info('START accepted: tracking route')
+
+    def nearest_progress(self, xy):
+        px, py = xy
+        best_distance = float('inf')
+        best_s = 0.0
+        for i, (a, b) in enumerate(zip(self.path, self.path[1:])):
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            length_sq = dx*dx + dy*dy
+            t = clamp(((px-a[0])*dx + (py-a[1])*dy) / max(length_sq, 1e-12), 0.0, 1.0)
+            nearest = (a[0] + t*dx, a[1] + t*dy)
+            distance = math.dist(xy, nearest)
+            if distance < best_distance:
+                best_distance = distance
+                best_s = self.arclen[i] + t * math.sqrt(length_sq)
+        return best_distance, best_s
+
+    def point_at_progress(self, s):
+        s = clamp(s, 0.0, self.route_length)
+        for i in range(len(self.path) - 1):
+            a_s, b_s = self.arclen[i], self.arclen[i+1]
+            if s <= b_s or i == len(self.path) - 2:
+                t = (s-a_s) / max(b_s-a_s, 1e-12)
+                a, b = self.path[i], self.path[i+1]
+                return (a[0] + t*(b[0]-a[0]), a[1] + t*(b[1]-a[1]))
+        return self.path[-1]
+
+    def tick(self):
+        if not self.running:
+            self.publish_status(self.status)
+            return
+        if not self.sensors_ready():
+            self.halt('ERROR: SENSOR_OR_ROUTE_LOST')
+            self.get_logger().error('Motion stopped: EKF or raw GPS/IMU/wheel timeout')
+            return
+        px, py = self.xy
+        distance_to_goal = math.dist(self.xy, self.path[-1])
+        if distance_to_goal <= ARRIVAL_RADIUS_M:
+            self.halt('ARRIVED')
+            self.get_logger().info('ARRIVED: stopped')
+            return
+        deviation, s = self.nearest_progress(self.xy)
+        if deviation > MAX_OFF_ROUTE_M:
+            self.halt('ERROR: OFF_ROUTE')
+            self.get_logger().error(f'Motion stopped: {deviation:.2f}m off route')
+            return
+        self.progress = max(self.progress, s)
+        target_x, target_y = self.point_at_progress(self.progress + LOOKAHEAD_M)
+        heading_error = wrap(math.atan2(target_y-py, target_x-px) - self.yaw)
+        target_distance = max(math.hypot(target_x-px, target_y-py), 0.1)
+        # Turn in place if heading error too large. Otherwise track the route
+        # with a conservative curvature command and continuous command updates.
+        if abs(heading_error) > 1.1:
+            linear = 0.0
+            angular = math.copysign(0.28, heading_error)
+        else:
+            linear = min(MAX_LINEAR_MPS, max(0.08, 0.5 * distance_to_goal))
+            curvature = 2.0 * math.sin(heading_error) / target_distance
+            angular = clamp(linear * curvature, -MAX_ANGULAR_RADPS, MAX_ANGULAR_RADPS)
+        self.publish_cmd(linear, angular)
+        self.publish_status('RUNNING')
+        now = time.monotonic()
+        if now - self.last_log > 1.0:
+            self.last_log = now
+            self.get_logger().info(
+                f'RUNNING: remain={distance_to_goal:.2f}m, deviation={deviation:.2f}m, '
+                f'v={linear:.3f}m/s, omega={angular:.3f}rad/s')
+
+
+def main():
+    rclpy.init()
+    node = GPSRobotDiffPurePursuit()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        if rclpy.ok():
+            node.halt('STOPPED')
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+===== ANDROID COMMUNICATION =====
+android/GPSRobot/app/src/main/java/com/example/gpsrobot/RosConnectionCard.kt
+
+package com.example.gpsrobot
+
+import android.content.Context
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun RosConnectionCard() {
+    val context = LocalContext.current
+
+    val prefs = remember(context) {
+        context.getSharedPreferences(
+            "gpsrobot_connection",
+            Context.MODE_PRIVATE
+        )
+    }
+
+    var serverIp by rememberSaveable {
+        mutableStateOf(
+            prefs.getString(
+                "server_ip",
+                "172.20.210.229"
+            ) ?: "172.20.210.229"
+        )
+    }
+
+    val ip = serverIp.trim()
+    val parts = ip.split(".")
+    val validIp = parts.size == 4 &&
+            parts.all { part ->
+                part.toIntOrNull()?.let { number ->
+                    number in 0..255
+                } == true
+            }
+
+    val status = RosBridgeManager.status
+    val receivedMessage = RosBridgeManager.receivedMessage
+    val robotPosition = RosBridgeManager.robotPosition
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                "KẾT NỐI ROS 2",
+                fontWeight = FontWeight.Bold
+            )
+
+            OutlinedTextField(
+                value = serverIp,
+                onValueChange = { serverIp = it },
+                label = { Text("Địa chỉ IP laptop Ubuntu") },
+                singleLine = true,
+                enabled = status != "CONNECTED" &&
+                        status != "CONNECTING",
+                isError = !validIp,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Text("Server: ws://$ip:9090")
+            Text("Trạng thái: $status")
+            Text("Lệnh gửi: ${RosBridgeManager.commandStatus}")
+            Text("Điều hướng: ${RosBridgeManager.navigationStatus}")
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(
+                    onClick = {
+                        prefs.edit()
+                            .putString("server_ip", ip)
+                            .apply()
+
+                        RosBridgeManager.connect(
+                            "ws://$ip:9090"
+                        )
+                    },
+                    enabled = validIp &&
+                            status != "CONNECTED" &&
+                            status != "CONNECTING"
+                ) {
+                    Text("CONNECT")
+                }
+
+                OutlinedButton(
+                    onClick = {
+                        RosBridgeManager.disconnect()
+                    },
+                    enabled = status == "CONNECTED"
+                ) {
+                    Text("DISCONNECT")
+                }
+            }
+
+            Button(
+                onClick = {
+                    RosBridgeManager.sendTest()
+                },
+                enabled = status == "CONNECTED"
+            ) {
+                Text("SEND TEST")
+            }
+
+            HorizontalDivider()
+
+            Text(
+                "DỮ LIỆU NHẬN TỪ ROS 2",
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(receivedMessage)
+
+            HorizontalDivider()
+
+            Text(
+                "VỊ TRÍ ROBOT - GPS",
+                fontWeight = FontWeight.Bold
+            )
+
+            if (robotPosition != null) {
+                Text(
+                    "Latitude: ${robotPosition.latitude}"
+                )
+                Text(
+                    "Longitude: ${robotPosition.longitude}"
+                )
+            } else {
+                Text("Chưa nhận GPS")
+            }
+        }
+    }
+}
+android/GPSRobot/app/src/main/java/com/example/gpsrobot/MainActivity.kt
+
+package com.example.gpsrobot
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Color as AndroidColor
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+
+import com.example.gpsrobot.ui.theme.GPSRobotTheme
+
+import org.maplibre.android.MapLibre
+import org.maplibre.android.annotations.Icon
+import org.maplibre.android.annotations.IconFactory
+import org.maplibre.android.annotations.Marker
+import org.maplibre.android.annotations.MarkerOptions
+import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.maps.MapLibreMap
+import org.maplibre.android.maps.MapView
+import org.maplibre.android.maps.Style
+import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.android.style.layers.LineLayer
+import org.maplibre.android.style.layers.PropertyFactory
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.Locale
+
+val mintColor = Color(0xFF35D2AE)
+val mintBackground = Color(0xFFE0FAF2)
+val pageBackground = Color(0xFFF8F9FA)
+
+val simulationStartPoint = LatLng(
+    18.758828,
+    105.693563
+)
+
+val vinhUniversityCampus2 = simulationStartPoint
+
+class MainActivity : ComponentActivity() {
+
+    private lateinit var mapView: MapView
+    private var currentMap: MapLibreMap? = null
+
+    private var selectedPoint by mutableStateOf<LatLng?>(null)
+    private var confirmedPoint by mutableStateOf<LatLng?>(null)
+
+    private var robotStatus by mutableStateOf(
+        "Sẵn sàng (Simulation)"
+    )
+
+    private var destinationMarker: Marker? = null
+    private var robotMarker: Marker? = null
+    private var robotIcon: Icon? = null
+
+    private var initialRobotCameraSet = false
+    private val actualTrail = mutableListOf<LatLng>()
+    private val trailSourceId = "gpsrobot-trail-source"
+    private val trailLayerId = "gpsrobot-trail-layer"
+
+    // OSRM route data.
+    private var plannedRoute = emptyList<LatLng>()
+    private var routeRequestId = 0
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val routeSourceId = "gpsrobot-route-source"
+    private val routeLayerId = "gpsrobot-route-layer"
+
+    // --------------------------------------------------------
+    // ROBOT ICON
+    // --------------------------------------------------------
+
+    private fun createRobotIcon(): Icon {
+
+        val bitmap = Bitmap.createBitmap(
+            72,
+            72,
+            Bitmap.Config.ARGB_8888
+        )
+
+        val canvas = Canvas(bitmap)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        paint.style = Paint.Style.FILL
+        paint.color = AndroidColor.WHITE
+
+        canvas.drawCircle(36f, 36f, 29f, paint)
+
+        paint.color = AndroidColor.rgb(21, 117, 225)
+        canvas.drawCircle(36f, 36f, 23f, paint)
+
+        paint.color = AndroidColor.WHITE
+        canvas.drawCircle(36f, 36f, 7f, paint)
+
+        return IconFactory.getInstance(this).fromBitmap(bitmap)
+    }
+
+    // --------------------------------------------------------
+    // ROBOT MARKER
+    // --------------------------------------------------------
+
+    private fun updateRobotMarker(position: LatLng) {
+
+        val map = currentMap ?: return
+
+        if (robotIcon == null) {
+            robotIcon = createRobotIcon()
+        }
+
+        val existingMarker = robotMarker
+
+        if (existingMarker == null) {
+
+            robotMarker = map.addMarker(
+                MarkerOptions()
+                    .position(position)
+                    .title("Robot - GPS Position")
+                    .icon(robotIcon)
+            )
+
+        } else {
+
+            existingMarker.position = position
+            map.updateMarker(existingMarker)
+        }
+
+        if (!initialRobotCameraSet) {
+
+            map.cameraPosition = CameraPosition.Builder()
+                .target(position)
+                .zoom(17.0)
+                .build()
+
+            initialRobotCameraSet = true
+        }
+        updateActualTrail(position)
+    }
+
+
+    // ACTUAL ROBOT TRAIL
+
+    private fun updateActualTrail(position: LatLng) {
+
+        val lastPoint = actualTrail.lastOrNull()
+
+        if (lastPoint != null) {
+            val r = 6378137.0
+
+            val dLat = Math.toRadians(
+                position.latitude - lastPoint.latitude
+            )
+
+            val dLon = Math.toRadians(
+                position.longitude - lastPoint.longitude
+            )
+
+            val latitude = Math.toRadians(
+                (position.latitude + lastPoint.latitude) / 2.0
+            )
+
+            val distance = Math.hypot(
+                r * dLon * Math.cos(latitude),
+                r * dLat
+            )
+
+            if (distance < 0.10) return
+        }
+
+        actualTrail.add(
+            LatLng(position.latitude, position.longitude)
+        )
+
+        if (actualTrail.size > 10000) {
+            actualTrail.removeAt(0)
+        }
+
+        drawActualTrail()
+    }
+
+    private fun drawActualTrail() {
+
+        val map = currentMap ?: return
+        val style = map.style ?: return
+
+        if (style.getLayer(trailLayerId) != null) {
+            style.removeLayer(trailLayerId)
+        }
+
+        if (style.getSource(trailSourceId) != null) {
+            style.removeSource(trailSourceId)
+        }
+
+        if (actualTrail.size < 2) return
+
+        val geoJson = createRouteGeoJson(actualTrail)
+
+        val source = GeoJsonSource(
+            trailSourceId,
+            geoJson
+        )
+
+        style.addSource(source)
+
+        val layer = LineLayer(
+            trailLayerId,
+            trailSourceId
+        ).withProperties(
+            PropertyFactory.lineColor(
+                AndroidColor.rgb(22, 163, 74)
+            ),
+            PropertyFactory.lineWidth(4f),
+            PropertyFactory.lineOpacity(1f)
+        )
+
+        style.addLayer(layer)
+    }
+
+    // --------------------------------------------------------
+    // DESTINATION MARKER
+    // --------------------------------------------------------
+
+    private fun updateDestinationMarker(point: LatLng) {
+
+        val map = currentMap ?: return
+
+        destinationMarker?.let {
+            map.removeMarker(it)
+        }
+
+        destinationMarker = map.addMarker(
+            MarkerOptions()
+                .position(point)
+                .title("Destination")
+        )
+    }
+
+    private fun clearDestinationMarker() {
+
+        val map = currentMap
+
+        if (map != null) {
+
+            destinationMarker?.let {
+                map.removeMarker(it)
+            }
+        }
+
+        destinationMarker = null
+    }
+
+    // --------------------------------------------------------
+    // GEOJSON ROUTE
+    // --------------------------------------------------------
+
+    private fun createRouteGeoJson(
+        points: List<LatLng>
+    ): String {
+
+        val coordinates = JSONArray()
+
+        for (point in points) {
+
+            val pair = JSONArray()
+            pair.put(point.longitude)
+            pair.put(point.latitude)
+
+            coordinates.put(pair)
+        }
+
+        val geometry = JSONObject()
+        geometry.put("type", "LineString")
+        geometry.put("coordinates", coordinates)
+
+        val feature = JSONObject()
+        feature.put("type", "Feature")
+        feature.put("properties", JSONObject())
+        feature.put("geometry", geometry)
+
+        val features = JSONArray()
+        features.put(feature)
+
+        val collection = JSONObject()
+        collection.put("type", "FeatureCollection")
+        collection.put("features", features)
+
+        return collection.toString()
+    }
+
+    // --------------------------------------------------------
+    // DRAW DASHED ROUTE
+    // --------------------------------------------------------
+
+    private fun drawPlannedRoute() {
+
+        val map = currentMap ?: return
+        val style = map.style ?: return
+
+        // Remove existing route before rendering again.
+        if (style.getLayer(routeLayerId) != null) {
+            style.removeLayer(routeLayerId)
+        }
+
+        if (style.getSource(routeSourceId) != null) {
+            style.removeSource(routeSourceId)
+        }
+
+        if (plannedRoute.size < 2) {
+            return
+        }
+
+        val geoJson = createRouteGeoJson(plannedRoute)
+
+        val source = GeoJsonSource(
+            routeSourceId,
+            geoJson
+        )
+
+        style.addSource(source)
+
+        val routeLayer = LineLayer(
+            routeLayerId,
+            routeSourceId
+        ).withProperties(
+
+            PropertyFactory.lineColor(
+                AndroidColor.rgb(21, 101, 192)
+            ),
+
+            PropertyFactory.lineWidth(4f),
+
+            PropertyFactory.lineOpacity(0.95f),
+
+            PropertyFactory.lineDasharray(
+                arrayOf(2f, 2f)
+            )
+        )
+
+        style.addLayer(routeLayer)
+    }
+
+    private fun clearPlannedRoute() {
+
+        routeRequestId++
+
+        plannedRoute = emptyList()
+
+        drawPlannedRoute()
+    }
+
+    // --------------------------------------------------------
+    // OSRM ROUTING
+    // --------------------------------------------------------
+
+    private fun requestOsrmRoute(destination: LatLng) {
+
+        val start = RosBridgeManager.robotPosition
+
+        if (start == null) {
+
+            robotStatus = "Chưa nhận GPS robot"
+
+            confirmedPoint = null
+
+            clearPlannedRoute()
+
+            return
+        }
+
+        clearPlannedRoute()
+
+        confirmedPoint = null
+
+        val requestId = routeRequestId
+
+        robotStatus = "Đang tìm tuyến đường OSRM..."
+
+        // OSRM uses longitude,latitude.
+        val urlText =
+            "https://router.project-osrm.org/route/v1/driving/" +
+                    "${start.longitude},${start.latitude};" +
+                    "${destination.longitude},${destination.latitude}" +
+                    "?overview=full&geometries=geojson"
+
+        Thread {
+
+            var connection: HttpURLConnection? = null
+
+            try {
+
+                connection = (
+                        URL(urlText).openConnection()
+                                as HttpURLConnection
+                        )
+
+                connection.requestMethod = "GET"
+                connection.connectTimeout = 15000
+                connection.readTimeout = 15000
+
+                connection.setRequestProperty(
+                    "User-Agent",
+                    "GPSRobot-Simulation/1.0"
+                )
+
+                if (
+                    connection.responseCode !=
+                    HttpURLConnection.HTTP_OK
+                ) {
+                    error(
+                        "HTTP ${connection.responseCode}"
+                    )
+                }
+
+                val response = connection.inputStream
+                    .bufferedReader()
+                    .use { it.readText() }
+
+                val result = JSONObject(response)
+
+                val status = result.optString("code")
+
+                if (status != "Ok") {
+                    error("OSRM: $status")
+                }
+
+                val routes = result.getJSONArray("routes")
+
+                if (routes.length() == 0) {
+                    error("Không có tuyến đường")
+                }
+
+                val route = routes.getJSONObject(0)
+
+                val distance = route.getDouble("distance")
+
+                val coordinates = route
+                    .getJSONObject("geometry")
+                    .getJSONArray("coordinates")
+
+                val newRoute = ArrayList<LatLng>()
+
+                for (i in 0 until coordinates.length()) {
+
+                    val pair = coordinates.getJSONArray(i)
+
+                    val longitude = pair.getDouble(0)
+                    val latitude = pair.getDouble(1)
+
+                    if (
+                        !latitude.isFinite() ||
+                        !longitude.isFinite() ||
+                        latitude !in -90.0..90.0 ||
+                        longitude !in -180.0..180.0
+                    ) {
+                        error("Tọa độ OSRM không hợp lệ")
+                    }
+
+                    newRoute.add(
+                        LatLng(latitude, longitude)
+                    )
+                }
+
+                if (newRoute.size < 2) {
+                    error("Tuyến có quá ít điểm")
+                }
+
+                mainHandler.post {
+
+                    if (
+                        isFinishing ||
+                        isDestroyed ||
+                        requestId != routeRequestId ||
+                        selectedPoint != destination
+                    ) {
+                        return@post
+                    }
+
+                    plannedRoute = newRoute
+                    val sent = RosBridgeManager.sendWaypoints(newRoute)
+                    confirmedPoint = destination
+
+                    drawPlannedRoute()
+
+                    robotStatus = String.format(
+                        Locale.US,
+                        "Tuyến %.1f m - %d điểm. %s",
+                        distance,
+                        newRoute.size,
+                        if (sent) "Đã gửi waypoint qua WebSocket"
+                        else "Chưa gửi được waypoint"
+                    )
+                }
+
+            } catch (e: Exception) {
+
+                mainHandler.post {
+
+                    if (
+                        isFinishing ||
+                        isDestroyed ||
+                        requestId != routeRequestId
+                    ) {
+                        return@post
+                    }
+
+                    confirmedPoint = null
+                    plannedRoute = emptyList()
+
+                    drawPlannedRoute()
+
+                    robotStatus =
+                        "Lỗi tìm tuyến: ${e.message ?: "Không xác định"}"
+                }
+
+            } finally {
+
+                connection?.disconnect()
+            }
+
+        }.start()
+    }
+
+    // --------------------------------------------------------
+    // ACTIVITY ON CREATE
+    // --------------------------------------------------------
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+
+        super.onCreate(savedInstanceState)
+
+        MapLibre.getInstance(this)
+
+        mapView = MapView(this)
+        mapView.onCreate(savedInstanceState)
+
+        mapView.getMapAsync { map ->
+
+            currentMap = map
+
+            map.setStyle(
+                Style.Builder().fromUri(
+                    "https://tiles.openfreemap.org/styles/positron"
+                )
+            ) {
+
+                map.cameraPosition = CameraPosition.Builder()
+                    .target(simulationStartPoint)
+                    .zoom(17.0)
+                    .build()
+
+                robotMarker = null
+                destinationMarker = null
+
+                drawPlannedRoute()
+                drawActualTrail()
+
+                RosBridgeManager.robotPosition?.let {
+                    updateRobotMarker(it)
+                }
+
+                selectedPoint?.let {
+                    updateDestinationMarker(it)
+                }
+            }
+
+            map.addOnMapClickListener { point ->
+
+                selectedPoint = point
+                confirmedPoint = null
+
+                clearPlannedRoute()
+
+                robotStatus =
+                    "Đã chọn điểm đích - chờ xác nhận"
+
+                updateDestinationMarker(point)
+
+                true
+            }
+        }
+
+        setContent {
+
+            GPSRobotTheme {
+
+                val robotPosition =
+                    RosBridgeManager.robotPosition
+
+                LaunchedEffect(robotPosition) {
+
+                    robotPosition?.let {
+                        updateRobotMarker(it)
+                    }
+                }
+
+                RobotApp(
+                    mapView = mapView,
+                    selectedPoint = selectedPoint,
+                    confirmedPoint = confirmedPoint,
+                    robotStatus = robotStatus,
+                    robotPosition = robotPosition,
+
+                    onOpenCampus2 = {
+
+                        robotStatus =
+                            "Đang xem khu vực xuất phát"
+
+                        mapView.getMapAsync { current ->
+
+                            current.cameraPosition =
+                                CameraPosition.Builder()
+                                    .target(simulationStartPoint)
+                                    .zoom(17.0)
+                                    .build()
+                        }
+                    },
+
+                    onConfirm = {
+
+                        selectedPoint?.let { destination ->
+                            requestOsrmRoute(destination)
+                        }
+                    },
+
+
+                    onStart = {
+
+                        val route = plannedRoute.orEmpty()
+
+                        when {
+                            RosBridgeManager.status != "CONNECTED" -> {
+                                robotStatus = "Chưa kết nối ROSBridge"
+                            }
+
+                            confirmedPoint == null || route.size < 2 -> {
+                                robotStatus = "Chưa có tuyến hợp lệ. Hãy xác nhận điểm đích."
+                            }
+
+                            else -> {
+                                val routeSent = RosBridgeManager.sendWaypoints(route)
+
+                                if (!routeSent) {
+                                    robotStatus = "Không gửi được waypoint"
+                                } else {
+                                    val startSent = RosBridgeManager.sendStart()
+
+                                    robotStatus = if (startSent) {
+                                        "Đã gửi lại ${route.size} waypoint và START qua WebSocket"
+                                    } else {
+                                        "Không gửi được START"
+                                    }
+                                }
+                            }
+                        }
+                    },
+
+
+                    onPause = {
+
+                        val sent = RosBridgeManager.sendStop()
+
+                        robotStatus = if (sent) {
+                            "Đã gửi PAUSE đến ROS 2"
+                        } else {
+                            "Không gửi được PAUSE"
+                        }
+                    },
+
+                    onStop = {
+
+                        val sent = RosBridgeManager.sendStop()
+
+                        robotStatus = if (sent) {
+                            "Đã gửi STOP đến ROS 2"
+                        } else {
+                            "Không gửi được STOP"
+                        }
+                    },
+
+                    onClear = {
+
+                        selectedPoint = null
+                        confirmedPoint = null
+
+                        clearPlannedRoute()
+                        clearDestinationMarker()
+
+                        robotStatus =
+                            "Sẵn sàng (Simulation)"
+                    }
+                )
+            }
+        }
+    }
+
+    // --------------------------------------------------------
+    // MAP LIFECYCLE
+    // --------------------------------------------------------
+
+    override fun onStart() {
+        super.onStart()
+        mapView.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mapView.onResume()
+    }
+
+    override fun onPause() {
+        mapView.onPause()
+        super.onPause()
+    }
+
+    override fun onStop() {
+        mapView.onStop()
+        super.onStop()
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+        mapView.onLowMemory()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        mapView.onSaveInstanceState(outState)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onDestroy() {
+        routeRequestId++
+        mapView.onDestroy()
+        super.onDestroy()
+    }
+}
+
+// ============================================================
+// MAIN APPLICATION
+// ============================================================
+
+@Composable
+fun RobotApp(
+    mapView: MapView,
+    selectedPoint: LatLng?,
+    confirmedPoint: LatLng?,
+    robotStatus: String,
+    robotPosition: LatLng?,
+    onOpenCampus2: () -> Unit,
+    onConfirm: () -> Unit,
+    onStart: () -> Unit,
+    onPause: () -> Unit,
+    onStop: () -> Unit,
+    onClear: () -> Unit
+) {
+
+    var selectedTab by rememberSaveable {
+        mutableIntStateOf(0)
+    }
+
+    var robotMode by rememberSaveable {
+        mutableStateOf("SIMULATION")
+    }
+
+    val tabs = listOf(
+        "Trang chủ",
+        "Bản đồ",
+        "Robot",
+        "Lịch sử",
+        "Cài đặt"
+    )
+
+    val symbols = listOf(
+        "⌂", "◎", "▣", "◷", "⚙"
+    )
+
+    Scaffold(
+        containerColor = Color.White,
+
+        bottomBar = {
+
+            NavigationBar(
+                containerColor = Color.White
+            ) {
+
+                tabs.forEachIndexed { index, title ->
+
+                    NavigationBarItem(
+                        selected = selectedTab == index,
+
+                        onClick = {
+                            selectedTab = index
+                        },
+
+                        icon = {
+                            Text(
+                                symbols[index],
+                                fontSize = 22.sp
+                            )
+                        },
+
+                        label = {
+                            Text(
+                                title,
+                                fontSize = 10.sp
+                            )
+                        },
+
+                        colors =
+                            NavigationBarItemDefaults.colors(
+                                indicatorColor = mintBackground,
+                                selectedIconColor =
+                                    Color(0xFF069978)
+                            )
+                    )
+                }
+            }
+        }
+
+    ) { innerPadding ->
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+
+            when (selectedTab) {
+
+                0 -> HomeScreen(
+                    robotStatus = robotStatus,
+                    selectedPoint = selectedPoint,
+                    robotPosition = robotPosition,
+
+                    onOpenMap = {
+                        selectedTab = 1
+                    },
+
+                    onOpenPreset = {
+                        onOpenCampus2()
+                        selectedTab = 1
+                    }
+                )
+
+                1 -> MapScreen(
+                    mapView = mapView,
+                    selectedPoint = selectedPoint,
+                    confirmedPoint = confirmedPoint,
+                    robotStatus = when (val navStatus = RosBridgeManager.navigationStatus) {
+                        "RUNNING" -> "RUNNING - Robot đang chạy"
+                        "STOPPED" -> "STOPPED - Robot đã dừng"
+                        "ARRIVED" -> "ARRIVED - Robot đã đến đích"
+                        "ERROR: OFF_ROUTE" -> "ERROR - Robot lệch khỏi tuyến đường"
+                        "ERROR: SENSOR_OR_ROUTE_LOST" -> "ERROR - Mất dữ liệu cảm biến hoặc tuyến đường"
+                        else -> if (navStatus.startsWith("ERROR:")) {
+                            navStatus
+                        } else {
+                            robotStatus
+                        }
+                    },
+                    robotPosition = robotPosition,
+                    onConfirm = onConfirm,
+                    onStart = onStart,
+                    onPause = onPause,
+                    onStop = onStop,
+                    onClear = onClear
+                )
+
+                2 -> {
+
+                    PageScreen("ROBOT") {
+
+                        RosConnectionCard()
+
+                        InfoCard(
+                            "Chế độ",
+                            robotMode
+                        )
+
+                        InfoCard(
+                            "Trạng thái",
+                            robotStatus
+                        )
+
+                        InfoCard(
+                            "GPS - vị trí robot",
+                            robotPosition?.let {
+                                formatPoint(it)
+                            } ?: "Chưa nhận GPS"
+                        )
+
+                        InfoCard(
+                            "GPS - điểm đích",
+                            confirmedPoint?.let {
+                                formatPoint(it)
+                            } ?: "Chưa chọn điểm đích"
+                        )
+                    }
+                }
+
+                3 -> {
+
+                    PageScreen("LỊCH SỬ") {
+
+                        InfoCard(
+                            "Hành trình",
+                            "Chưa có hành trình được ghi lại."
+                        )
+                    }
+                }
+
+                4 -> {
+
+                    PageScreen("CÀI ĐẶT") {
+
+                        Button(
+                            onClick = {
+                                robotMode = "SIMULATION"
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("SIMULATION - Gazebo")
+                        }
+
+                        OutlinedButton(
+                            onClick = {
+                                robotMode = "REAL GPS"
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("REAL GPS")
+                        }
+
+                        InfoCard(
+                            "Chế độ hiện tại",
+                            robotMode
+                        )
+
+                        InfoCard(
+                            "Bản đồ",
+                            "MapLibre + OpenFreeMap"
+                        )
+
+                        InfoCard(
+                            "ROS 2 Server",
+                            "Kiểm tra trạng thái tại tab Robot"
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ============================================================
+// HOME SCREEN
+// ============================================================
+
+@Composable
+fun HomeScreen(
+    robotStatus: String,
+    selectedPoint: LatLng?,
+    robotPosition: LatLng?,
+    onOpenMap: () -> Unit,
+    onOpenPreset: () -> Unit
+) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(pageBackground)
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+
+        verticalArrangement =
+            Arrangement.spacedBy(18.dp)
+    ) {
+
+        Spacer(
+            modifier = Modifier.height(16.dp)
+        )
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment =
+                Alignment.CenterHorizontally
+        ) {
+
+            Text(
+                "Autonomous System",
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                "GPS Robot",
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                color = mintColor
+            )
+
+            Text(
+                "SIMULATION - Gazebo",
+                fontSize = 12.sp,
+                color = Color.Gray
+            )
+        }
+
+        ElevatedCard(
+            onClick = onOpenMap,
+
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(65.dp),
+
+            shape = RoundedCornerShape(32.dp)
+        ) {
+
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 20.dp),
+
+                verticalAlignment =
+                    Alignment.CenterVertically
+            ) {
+
+                Text(
+                    "⌕",
+                    fontSize = 27.sp
+                )
+
+                Spacer(
+                    modifier = Modifier.width(12.dp)
+                )
+
+                Text(
+                    "Where to? - Chọn trên bản đồ",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+        }
+
+        ElevatedCard(
+            onClick = onOpenPreset,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp)
+        ) {
+
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement =
+                    Arrangement.spacedBy(9.dp)
+            ) {
+
+                Text(
+                    "ĐỊA ĐIỂM LƯU SẴN",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp
+                )
+
+                HorizontalDivider()
+
+                Text(
+                    "Đại học Vinh - Cơ sở 2",
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+
+                Text(
+                    "Nhấn để mở khu vực xuất phát",
+                    fontSize = 12.sp,
+                    color = Color.Gray
+                )
+            }
+        }
+
+        ElevatedCard(
+            onClick = onOpenMap,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(22.dp)
+        ) {
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+
+                horizontalAlignment =
+                    Alignment.CenterHorizontally,
+
+                verticalArrangement =
+                    Arrangement.spacedBy(12.dp)
+            ) {
+
+                Text(
+                    "◎",
+                    fontSize = 56.sp,
+                    color = mintColor
+                )
+
+                Text(
+                    "Mở bản đồ",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    "Chạm để mở OpenStreetMap và chọn tọa độ",
+                    fontSize = 13.sp,
+                    color = Color.Gray
+                )
+            }
+        }
+
+        InfoCard(
+            "Trạng thái robot",
+            robotStatus
+        )
+
+        InfoCard(
+            "Vị trí robot hiện tại",
+            robotPosition?.let {
+                formatPoint(it)
+            } ?: "Chưa nhận GPS"
+        )
+
+        InfoCard(
+            "Điểm đích hiện tại",
+            selectedPoint?.let {
+                formatPoint(it)
+            } ?: "Chưa chọn điểm đích"
+        )
+    }
+}
+
+// ============================================================
+// MAP SCREEN
+// ============================================================
+
+@Composable
+fun MapScreen(
+    mapView: MapView,
+    selectedPoint: LatLng?,
+    confirmedPoint: LatLng?,
+    robotStatus: String,
+    robotPosition: LatLng?,
+    onConfirm: () -> Unit,
+    onStart: () -> Unit,
+    onPause: () -> Unit,
+    onStop: () -> Unit,
+    onClear: () -> Unit
+) {
+
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+
+        AndroidView(
+            factory = {
+                mapView
+            },
+            modifier = Modifier.fillMaxSize()
+        )
+
+        Surface(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .padding(12.dp),
+
+            shape = RoundedCornerShape(30.dp),
+            color = Color.White,
+            shadowElevation = 5.dp
+        ) {
+
+            Row(
+                modifier = Modifier.padding(18.dp),
+                verticalAlignment =
+                    Alignment.CenterVertically
+            ) {
+
+                Text(
+                    "⌕",
+                    fontSize = 25.sp
+                )
+
+                Spacer(
+                    modifier = Modifier.width(12.dp)
+                )
+
+                Text(
+                    "Chạm lên bản đồ để chọn đích",
+                    fontSize = 14.sp
+                )
+            }
+        }
+
+        Text(
+            "© OpenMapTiles · © OpenStreetMap contributors",
+
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(
+                    start = 14.dp,
+                    top = 82.dp
+                ),
+
+            fontSize = 10.sp,
+            color = Color.DarkGray
+        )
+
+        Card(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(12.dp),
+
+            shape = RoundedCornerShape(20.dp),
+
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White
+            ),
+
+            elevation =
+                CardDefaults.cardElevation(5.dp)
+        ) {
+
+            Column(
+                modifier = Modifier.padding(15.dp),
+                verticalArrangement =
+                    Arrangement.spacedBy(10.dp)
+            ) {
+
+                Text(
+                    "CHỌN ĐIỂM ĐÍCH GPS",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp
+                )
+
+                if (robotPosition != null) {
+
+                    Text(
+                        "Robot: ${formatPointShort(robotPosition)}",
+                        fontSize = 12.sp,
+                        color = Color(0xFF1575E1)
+                    )
+
+                } else {
+
+                    Text(
+                        "Robot: Chưa nhận GPS",
+                        fontSize = 12.sp,
+                        color = Color.Gray
+                    )
+                }
+
+                HorizontalDivider()
+
+                if (selectedPoint == null) {
+
+                    Text(
+                        "Chưa chọn điểm đích.",
+                        fontSize = 13.sp
+                    )
+
+                    Text(
+                        "Chạm một vị trí trên bản đồ để đặt ghim đỏ.",
+                        fontSize = 12.sp,
+                        color = Color.Gray
+                    )
+
+                } else {
+
+                    Text(
+                        formatPoint(selectedPoint),
+                        fontSize = 14.sp
+                    )
+
+                    if (confirmedPoint == null) {
+
+                        Button(
+                            onClick = onConfirm,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("XÁC NHẬN ĐIỂM ĐÍCH")
+                        }
+
+                    } else {
+
+                        Row(
+                            horizontalArrangement =
+                                Arrangement.spacedBy(6.dp)
+                        ) {
+
+                            Button(
+                                onClick = onStart
+                            ) {
+                                Text("START")
+                            }
+
+                            OutlinedButton(
+                                onClick = onPause
+                            ) {
+                                Text("PAUSE")
+                            }
+
+                            OutlinedButton(
+                                onClick = onStop
+                            ) {
+                                Text("STOP")
+                            }
+                        }
+                    }
+
+                    TextButton(
+                        onClick = onClear
+                    ) {
+                        Text("XÓA ĐIỂM ĐÍCH")
+                    }
+                }
+
+                Text(
+                    robotStatus,
+                    fontSize = 12.sp,
+                    color = Color(0xFF008F75)
+                )
+
+                Text(
+                    "Tuyến nét đứt: chỉ xem trước. " +
+                            "Chưa gửi lệnh điều khiển tới ROS 2.",
+                    fontSize = 11.sp,
+                    color = Color.Gray
+                )
+            }
+        }
+    }
+}
+
+// ============================================================
+// GENERIC PAGE
+// ============================================================
+
+@Composable
+fun PageScreen(
+    title: String,
+    content: @Composable ColumnScope.() -> Unit
+) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(pageBackground)
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+
+        verticalArrangement =
+            Arrangement.spacedBy(14.dp)
+    ) {
+
+        Text(
+            title,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        content()
+    }
+}
+
+// ============================================================
+// INFO CARD
+// ============================================================
+
+@Composable
+fun InfoCard(
+    title: String,
+    description: String
+) {
+
+    Card(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+
+        Column(
+            modifier = Modifier.padding(17.dp),
+            verticalArrangement =
+                Arrangement.spacedBy(8.dp)
+        ) {
+
+            Text(
+                title,
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp
+            )
+
+            Text(
+                description,
+                fontSize = 14.sp
+            )
+        }
+    }
+}
+
+// ============================================================
+// GPS COORDINATE FORMATTING
+// ============================================================
+
+fun formatPoint(point: LatLng): String {
+
+    return String.format(
+        Locale.US,
+        "Vĩ độ: %.6f\nKinh độ: %.6f",
+        point.latitude,
+        point.longitude
+    )
+}
+
+fun formatPointShort(point: LatLng): String {
+
+    return String.format(
+        Locale.US,
+        "%.6f, %.6f",
+        point.latitude,
+        point.longitude
+    )
+}
+android/GPSRobot/app/src/main/java/com/example/gpsrobot/RosBridgeManager.kt
+
+package com.example.gpsrobot
+
+import android.os.Handler
+import android.os.Looper
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.WebSocket
+import okhttp3.WebSocketListener
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+import org.maplibre.android.geometry.LatLng
+
+import java.util.concurrent.TimeUnit
+
+object RosBridgeManager {
+
+    private val handler = Handler(Looper.getMainLooper())
+
+    private val client = OkHttpClient.Builder()
+        .connectTimeout(5, TimeUnit.SECONDS)
+        .build()
+
+    private var socket: WebSocket? = null
+
+    private const val SERVER_URL = "ws://192.168.1.10:9090"
+
+    private const val GPS_TOPIC = "/gpsrobot/sim/fix"
+    private const val MESSAGE_TOPIC = "/gpsrobot/from_ros"
+    private const val TEST_TOPIC = "/gpsrobot/test"
+
+    private const val WAYPOINT_TOPIC = "/gpsrobot/nav/waypoints"
+    private const val START_TOPIC = "/gpsrobot/nav/start"
+    private const val NAV_STATUS_TOPIC = "/gpsrobot/nav/status"
+
+    var status by mutableStateOf("DISCONNECTED")
+        private set
+
+    var receivedMessage by mutableStateOf("Chưa nhận dữ liệu")
+        private set
+
+    var robotPosition by mutableStateOf<LatLng?>(null)
+        private set
+
+    var commandStatus by mutableStateOf("Chưa gửi lệnh")
+        private set
+    var navigationStatus by mutableStateOf("UNKNOWN")
+        private set
+    // ========================================================
+    // CONNECT
+    // ========================================================
+
+    fun connect(serverUrl: String = SERVER_URL) {
+
+        if (status == "CONNECTED" || status == "CONNECTING") {
+            return
+        }
+
+        status = "CONNECTING"
+
+        val request = Request.Builder()
+            .url(serverUrl)
+            .build()
+
+        val newSocket = client.newWebSocket(
+            request,
+            object : WebSocketListener() {
+
+                override fun onOpen(
+                    ws: WebSocket,
+                    response: Response
+                ) {
+
+                    if (socket !== ws) {
+                        ws.close(1000, "Stale connection")
+                        return
+                    }
+
+                    val subscribedMessage = ws.send(
+                        JSONObject()
+                            .put("op", "subscribe")
+                            .put("topic", MESSAGE_TOPIC)
+                            .put("type", "std_msgs/msg/String")
+                            .toString()
+                    )
+
+                    val subscribedGps = ws.send(
+                        JSONObject()
+                            .put("op", "subscribe")
+                            .put("topic", GPS_TOPIC)
+                            .put("type", "sensor_msgs/msg/NavSatFix")
+                            .toString()
+                    )
+                    val subscribedNavStatus = ws.send(
+                        JSONObject()
+                            .put("op", "subscribe")
+                            .put("topic", NAV_STATUS_TOPIC)
+                            .put("type", "std_msgs/msg/String")
+                            .toString()
+                    )
+                    val advertisedTest = advertise(
+                        ws,
+                        TEST_TOPIC,
+                        "std_msgs/msg/String"
+                    )
+
+                    val advertisedWaypoints = advertise(
+                        ws,
+                        WAYPOINT_TOPIC,
+                        "std_msgs/msg/Float64MultiArray"
+                    )
+
+                    val advertisedStart = advertise(
+                        ws,
+                        START_TOPIC,
+                        "std_msgs/msg/Bool"
+                    )
+
+                    val success =
+                        subscribedMessage &&
+                                subscribedGps &&
+                                subscribedNavStatus &&
+                                advertisedTest &&
+                                advertisedWaypoints &&
+                                advertisedStart
+
+                    handler.post {
+
+                        if (socket !== ws) {
+                            return@post
+                        }
+
+                        status = if (success) {
+                            "CONNECTED"
+                        } else {
+                            "ERROR: WebSocket setup failed"
+                        }
+                    }
+                }
+
+                override fun onMessage(
+                    ws: WebSocket,
+                    text: String
+                ) {
+
+                    if (socket !== ws) {
+                        return
+                    }
+
+                    try {
+
+                        val json = JSONObject(text)
+
+                        if (json.optString("op") != "publish") {
+                            return
+                        }
+
+                        val topic = json.optString("topic")
+                        val msg = json.optJSONObject("msg") ?: return
+
+                        when (topic) {
+
+                            MESSAGE_TOPIC -> {
+
+                                val data = msg.optString("data")
+
+                                handler.post {
+                                    if (socket === ws) {
+                                        receivedMessage = data
+                                    }
+                                }
+                            }
+                            NAV_STATUS_TOPIC -> {
+                                val newStatus = msg.optString("data")
+
+                                if (newStatus == "RUNNING" ||
+                                    newStatus == "STOPPED" ||
+                                    newStatus == "ARRIVED" ||
+                                    newStatus.startsWith("ERROR:")
+                                ) {
+                                    handler.post {
+                                        if (socket == ws) {
+                                            navigationStatus = newStatus
+                                        }
+                                    }
+                                }
+                            }
+                            GPS_TOPIC -> {
+
+                                val latitude = msg.optDouble(
+                                    "latitude",
+                                    Double.NaN
+                                )
+
+                                val longitude = msg.optDouble(
+                                    "longitude",
+                                    Double.NaN
+                                )
+
+                                val gpsStatus = msg
+                                    .optJSONObject("status")
+                                    ?.optInt("status", -1)
+                                    ?: -1
+
+                                val validGps =
+                                    latitude.isFinite() &&
+                                            longitude.isFinite() &&
+                                            latitude in -90.0..90.0 &&
+                                            longitude in -180.0..180.0 &&
+                                            gpsStatus >= 0
+
+                                if (validGps) {
+
+                                    handler.post {
+
+                                        if (socket === ws) {
+
+                                            robotPosition = LatLng(
+                                                latitude,
+                                                longitude
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                    } catch (e: Exception) {
+
+                        handler.post {
+
+                            if (socket === ws) {
+
+                                receivedMessage =
+                                    "ERROR: ${e.message}"
+                            }
+                        }
+                    }
+                }
+
+                override fun onFailure(
+                    ws: WebSocket,
+                    t: Throwable,
+                    response: Response?
+                ) {
+
+                    handler.post {
+
+                        if (socket === ws) {
+
+                            socket = null
+
+                            status = "ERROR: ${t.message}"
+
+                            commandStatus =
+                                "Mất kết nối ROSBridge"
+                        }
+                    }
+                }
+
+                override fun onClosed(
+                    ws: WebSocket,
+                    code: Int,
+                    reason: String
+                ) {
+
+                    handler.post {
+
+                        if (socket === ws) {
+
+                            socket = null
+
+                            status = "DISCONNECTED"
+                        }
+                    }
+                }
+            }
+        )
+
+        socket = newSocket
+    }
+
+    // ========================================================
+    // ADVERTISE TOPIC
+    // ========================================================
+
+    private fun advertise(
+        ws: WebSocket,
+        topic: String,
+        type: String
+    ): Boolean {
+
+        val request = JSONObject()
+            .put("op", "advertise")
+            .put("topic", topic)
+            .put("type", type)
+
+        return ws.send(request.toString())
+    }
+
+    // ========================================================
+    // DISCONNECT
+    // ========================================================
+
+    fun disconnect() {
+
+        status = "DISCONNECTING"
+
+        val oldSocket = socket
+
+        socket = null
+
+        oldSocket?.close(1000, "Disconnect")
+
+        status = "DISCONNECTED"
+    }
+
+    // ========================================================
+    // PUBLISH ROS MESSAGE
+    // ========================================================
+
+    private fun publish(
+        topic: String,
+        message: JSONObject
+    ): Boolean {
+
+        if (status != "CONNECTED") {
+            commandStatus = "Chưa kết nối ROS 2"
+            return false
+        }
+
+        val ws = socket ?: run {
+
+            commandStatus = "WebSocket không tồn tại"
+            return false
+        }
+
+        val request = JSONObject()
+            .put("op", "publish")
+            .put("topic", topic)
+            .put("msg", message)
+
+        return ws.send(request.toString())
+    }
+
+    // ========================================================
+    // SEND TEST MESSAGE
+    // ========================================================
+
+    fun sendTest(): Boolean {
+
+        val message = JSONObject()
+            .put("data", "Hello from Android GPS Robot")
+
+        val sent = publish(
+            TEST_TOPIC,
+            message
+        )
+
+        commandStatus = if (sent) {
+            "Đã gửi tin nhắn thử nghiệm"
+        } else {
+            "Không gửi được tin nhắn thử nghiệm"
+        }
+
+        return sent
+    }
+
+    // ========================================================
+    // SEND WAYPOINTS
+    //
+    // Data format:
+    // [lat1, lon1, lat2, lon2, ...]
+    //
+    // This only publishes route data.
+    // It does not start robot motion.
+    // ========================================================
+
+    fun sendWaypoints(
+        points: List<LatLng>
+    ): Boolean {
+
+        if (points.size < 2) {
+
+            commandStatus = "Tuyến phải có ít nhất 2 điểm"
+            return false
+        }
+
+        val data = JSONArray()
+
+        for (point in points) {
+
+            val latitude = point.latitude
+            val longitude = point.longitude
+
+            if (
+                !latitude.isFinite() ||
+                !longitude.isFinite() ||
+                latitude !in -90.0..90.0 ||
+                longitude !in -180.0..180.0
+            ) {
+
+                commandStatus = "Tuyến chứa tọa độ không hợp lệ"
+                return false
+            }
+
+            data.put(latitude)
+            data.put(longitude)
+        }
+
+        val layout = JSONObject()
+            .put("dim", JSONArray())
+            .put("data_offset", 0)
+
+        val message = JSONObject()
+            .put("layout", layout)
+            .put("data", data)
+
+        val sent = publish(
+            WAYPOINT_TOPIC,
+            message
+        )
+
+        commandStatus = if (sent) {
+
+            "Đã gửi ${points.size} waypoint qua WebSocket"
+
+        } else {
+
+            "Không gửi được waypoint"
+        }
+
+        return sent
+    }
+
+    // ========================================================
+    // SEND START
+    //
+    // Warning:
+    // The current Pure Pursuit node uses a fixed route file.
+    // Do not call START until the node accepts the
+    // Android route and localization is verified.
+    // ========================================================
+
+    fun sendStart(): Boolean {
+
+        val message = JSONObject()
+            .put("data", true)
+
+        val sent = publish(
+            START_TOPIC,
+            message
+        )
+
+        commandStatus = if (sent) {
+
+            "Đã gửi START qua WebSocket"
+
+        } else {
+
+            "Không gửi được START"
+        }
+
+        return sent
+    }
+
+    // ========================================================
+    // SEND STOP
+    // ========================================================
+
+    fun sendStop(): Boolean {
+
+        val message = JSONObject()
+            .put("data", false)
+
+        val sent = publish(
+            START_TOPIC,
+            message
+        )
+
+        commandStatus = if (sent) {
+
+            "Đã gửi STOP qua WebSocket"
+
+        } else {
+
+            "Không gửi được STOP"
+        }
+
+        return sent
+    }
+}

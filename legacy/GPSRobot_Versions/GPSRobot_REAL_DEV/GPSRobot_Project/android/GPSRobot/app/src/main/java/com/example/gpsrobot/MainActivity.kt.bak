@@ -1,0 +1,563 @@
+
+package com.example.gpsrobot
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.example.gpsrobot.ui.theme.GPSRobotTheme
+import org.maplibre.android.MapLibre
+import org.maplibre.android.annotations.MarkerOptions
+import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.maps.MapLibreMap
+import org.maplibre.android.maps.MapView
+import org.maplibre.android.maps.Style
+import java.util.Locale
+
+val mintColor = Color(0xFF35D2AE)
+val mintBackground = Color(0xFFE0FAF2)
+val pageBackground = Color(0xFFF8F9FA)
+
+// Reference location for the saved place, not the robot's live GPS position.
+val vinhUniversityCampus2 = LatLng(18.758896, 105.694358)
+
+class MainActivity : ComponentActivity() {
+    private lateinit var mapView: MapView
+    private var currentMap: MapLibreMap? = null
+    private var selectedPoint by mutableStateOf<LatLng?>(null)
+    private var confirmedPoint by mutableStateOf<LatLng?>(null)
+    private var robotStatus by mutableStateOf("Sẵn sàng (Demo)")
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        MapLibre.getInstance(this)
+        mapView = MapView(this)
+        mapView.onCreate(savedInstanceState)
+
+        mapView.getMapAsync { map ->
+            currentMap = map
+            map.setStyle(
+                Style.Builder().fromUri(
+                    "https://tiles.openfreemap.org/styles/positron"
+                )
+            )
+            map.cameraPosition = CameraPosition.Builder()
+                .target(LatLng(16.0, 108.0))
+                .zoom(5.5)
+                .build()
+
+            map.addOnMapClickListener { point ->
+                selectedPoint = point
+                confirmedPoint = null
+                robotStatus = "Đã chọn điểm đích - chờ xác nhận"
+                map.clear()
+                map.addMarker(
+                    MarkerOptions()
+                        .position(point)
+                        .title("Điểm đích GPS")
+                )
+                true
+            }
+        }
+
+        setContent {
+            GPSRobotTheme {
+                RobotApp(
+                    mapView = mapView,
+                    selectedPoint = selectedPoint,
+                    confirmedPoint = confirmedPoint,
+                    robotStatus = robotStatus,
+                    onOpenCampus2 = {
+                        selectedPoint = vinhUniversityCampus2
+                        confirmedPoint = null
+                        robotStatus = "Đã chọn Đại học Vinh - Cơ sở 2 (Demo)"
+                        mapView.getMapAsync { map ->
+                            map.cameraPosition = CameraPosition.Builder()
+                                .target(vinhUniversityCampus2)
+                                .zoom(16.0)
+                                .build()
+                            map.clear()
+                            map.addMarker(
+                                MarkerOptions()
+                                    .position(vinhUniversityCampus2)
+                                    .title("Đại học Vinh - Cơ sở 2")
+                            )
+                        }
+                    },
+                    onConfirm = {
+                        if (selectedPoint != null) {
+                            confirmedPoint = selectedPoint
+                            robotStatus = "Đã xác nhận điểm đích (Demo)"
+                        }
+                    },
+                    onStart = {
+                        robotStatus = "START Demo - chưa gửi ROS 2"
+                    },
+                    onPause = {
+                        robotStatus = "PAUSE Demo"
+                    },
+                    onStop = {
+                        robotStatus = "STOP Demo"
+                    },
+                    onClear = {
+                        selectedPoint = null
+                        confirmedPoint = null
+                        robotStatus = "Sẵn sàng (Demo)"
+                        currentMap?.clear()
+                    }
+                )
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        mapView.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mapView.onResume()
+    }
+
+    override fun onPause() {
+        mapView.onPause()
+        super.onPause()
+    }
+
+    override fun onStop() {
+        mapView.onStop()
+        super.onStop()
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+        mapView.onLowMemory()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        mapView.onSaveInstanceState(outState)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onDestroy() {
+        mapView.onDestroy()
+        super.onDestroy()
+    }
+}
+
+@Composable
+fun RobotApp(
+    mapView: MapView,
+    selectedPoint: LatLng?,
+    confirmedPoint: LatLng?,
+    robotStatus: String,
+    onOpenCampus2: () -> Unit,
+    onConfirm: () -> Unit,
+    onStart: () -> Unit,
+    onPause: () -> Unit,
+    onStop: () -> Unit,
+    onClear: () -> Unit
+) {
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+    var robotMode by rememberSaveable { mutableStateOf("SIMULATION") }
+
+    val tabs = listOf("Trang chủ", "Bản đồ", "Robot", "Lịch sử", "Cài đặt")
+    val symbols = listOf("⌂", "◎", "▣", "◷", "⚙")
+
+    Scaffold(
+        containerColor = Color.White,
+        bottomBar = {
+            NavigationBar(containerColor = Color.White) {
+                tabs.forEachIndexed { index, title ->
+                    NavigationBarItem(
+                        selected = selectedTab == index,
+                        onClick = { selectedTab = index },
+                        icon = { Text(symbols[index], fontSize = 22.sp) },
+                        label = { Text(title, fontSize = 10.sp) },
+                        colors = NavigationBarItemDefaults.colors(
+                            indicatorColor = mintBackground,
+                            selectedIconColor = Color(0xFF069978)
+                        )
+                    )
+                }
+            }
+        }
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            when (selectedTab) {
+                0 -> HomeScreen(
+                    robotStatus = robotStatus,
+                    selectedPoint = selectedPoint,
+                    onOpenMap = { selectedTab = 1 },
+                    onOpenPreset = {
+                        onOpenCampus2()
+                        selectedTab = 1
+                    }
+                )
+                1 -> MapScreen(
+                    mapView = mapView,
+                    selectedPoint = selectedPoint,
+                    confirmedPoint = confirmedPoint,
+                    robotStatus = robotStatus,
+                    onConfirm = onConfirm,
+                    onStart = onStart,
+                    onPause = onPause,
+                    onStop = onStop,
+                    onClear = onClear
+                )
+                2 -> {
+                    PageScreen("ROBOT") {
+                        RosConnectionCard()
+                        InfoCard("Chế độ", robotMode)
+                        InfoCard("Trạng thái", robotStatus)
+                        InfoCard(
+                            "GPS - điểm đích",
+                            selectedPoint?.let { formatPoint(it) }
+                                ?: "Chưa chọn tọa độ"
+                        )
+                    }
+                }
+                3 -> {
+                    PageScreen("LỊCH SỬ") {
+                        InfoCard(
+                            "Hành trình",
+                            "Chưa có hành trình được ghi lại."
+                        )
+                    }
+                }
+                4 -> {
+                    PageScreen("CÀI ĐẶT") {
+                        Button(
+                            onClick = { robotMode = "SIMULATION" },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("SIMULATION - Gazebo")
+                        }
+                        OutlinedButton(
+                            onClick = { robotMode = "REAL GPS" },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("REAL GPS - NEO-M10N")
+                        }
+                        InfoCard("Chế độ hiện tại", robotMode)
+                        InfoCard("Bản đồ", "MapLibre + OpenFreeMap")
+                        InfoCard("ROS 2 Server", "Kiểm tra trạng thái tại tab Robot")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun HomeScreen(
+    robotStatus: String,
+    selectedPoint: LatLng?,
+    onOpenMap: () -> Unit,
+    onOpenPreset: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(pageBackground)
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
+    ) {
+        Spacer(modifier = Modifier.height(16.dp))
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                "Autonomous System",
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                "Ready - Demo",
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                color = mintColor
+            )
+            Text(
+                "Chưa có kết nối điều khiển robot",
+                fontSize = 12.sp,
+                color = Color.Gray
+            )
+        }
+
+        ElevatedCard(
+            onClick = onOpenMap,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(65.dp),
+            shape = RoundedCornerShape(32.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 20.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("⌕", fontSize = 27.sp)
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    "Where to? - Chọn trên bản đồ",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+        }
+
+        ElevatedCard(
+            onClick = onOpenPreset,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(9.dp)
+            ) {
+                Text(
+                    "ĐỊA ĐIỂM LƯU SẴN",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp
+                )
+                HorizontalDivider()
+                Text(
+                    "Đại học Vinh - Cơ sở 2",
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    "Nghi Phong, Nghệ An - Nhấn để mở bản đồ",
+                    fontSize = 12.sp,
+                    color = Color.Gray
+                )
+            }
+        }
+
+        ElevatedCard(
+            onClick = onOpenMap,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(22.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text("◎", fontSize = 56.sp, color = mintColor)
+                Text(
+                    "Mở bản đồ",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "Chạm để mở OpenStreetMap và chọn tọa độ",
+                    fontSize = 13.sp,
+                    color = Color.Gray
+                )
+            }
+        }
+
+        InfoCard("Trạng thái robot", robotStatus)
+        InfoCard(
+            "Điểm đích hiện tại",
+            selectedPoint?.let { formatPoint(it) }
+                ?: "Chưa chọn điểm đích"
+        )
+    }
+}
+
+@Composable
+fun MapScreen(
+    mapView: MapView,
+    selectedPoint: LatLng?,
+    confirmedPoint: LatLng?,
+    robotStatus: String,
+    onConfirm: () -> Unit,
+    onStart: () -> Unit,
+    onPause: () -> Unit,
+    onStop: () -> Unit,
+    onClear: () -> Unit
+) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        AndroidView(
+            factory = { mapView },
+            modifier = Modifier.fillMaxSize()
+        )
+
+        Surface(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .padding(12.dp),
+            shape = RoundedCornerShape(30.dp),
+            color = Color.White,
+            shadowElevation = 5.dp
+        ) {
+            Row(
+                modifier = Modifier.padding(18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("⌕", fontSize = 25.sp)
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    "Chạm lên bản đồ để chọn đích",
+                    fontSize = 14.sp
+                )
+            }
+        }
+
+        Text(
+            "© OpenMapTiles · © OpenStreetMap contributors",
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(start = 14.dp, top = 82.dp),
+            fontSize = 10.sp,
+            color = Color.DarkGray
+        )
+
+        Card(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(12.dp),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White
+            ),
+            elevation = CardDefaults.cardElevation(5.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(15.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    "CHỌN ĐIỂM ĐÍCH GPS",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp
+                )
+
+                if (selectedPoint == null) {
+                    Text(
+                        "Chạm một vị trí trên bản đồ để đặt ghim.",
+                        fontSize = 13.sp
+                    )
+                } else {
+                    Text(formatPoint(selectedPoint), fontSize = 14.sp)
+
+                    if (confirmedPoint == null) {
+                        Button(
+                            onClick = onConfirm,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("XÁC NHẬN ĐIỂM ĐÍCH")
+                        }
+                    } else {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Button(onClick = onStart) {
+                                Text("START")
+                            }
+                            OutlinedButton(onClick = onPause) {
+                                Text("PAUSE")
+                            }
+                            OutlinedButton(onClick = onStop) {
+                                Text("STOP")
+                            }
+                        }
+                    }
+                    TextButton(onClick = onClear) {
+                        Text("XÓA ĐIỂM ĐÍCH")
+                    }
+                }
+
+                Text(
+                    robotStatus,
+                    fontSize = 12.sp,
+                    color = Color(0xFF008F75)
+                )
+                Text(
+                    "Demo: chưa gửi tọa độ hoặc lệnh điều khiển tới ROS 2.",
+                    fontSize = 11.sp,
+                    color = Color.Gray
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun PageScreen(
+    title: String,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(pageBackground)
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Text(
+            title,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold
+        )
+        content()
+    }
+}
+
+@Composable
+fun InfoCard(title: String, description: String) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(17.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                title,
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp
+            )
+            Text(description, fontSize = 14.sp)
+        }
+    }
+}
+
+fun formatPoint(point: LatLng): String {
+    return String.format(
+        Locale.US,
+        "Vĩ độ: %.6f\nKinh độ: %.6f",
+        point.latitude,
+        point.longitude
+    )
+}

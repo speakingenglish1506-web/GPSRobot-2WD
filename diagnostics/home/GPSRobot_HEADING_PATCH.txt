@@ -1,0 +1,1300 @@
+===== RELATIVE COORDINATES =====
+                time.sleep(.25)
+            else:print("No confirmed GSV burst. No GSV change.",flush=True)
+            self.ser.reset_input_buffer()
+    g.rclpy.init(args=[])
+    n=G()
+    try:
+        n.probe()
+        g.rclpy.spin(n)
+    finally:
+        try:
+            if getattr(n,'changed',False) and n.ser.is_open:
+                n.ser.write(b'GPGSV 1\r\n');n.ser.flush()
+                print("GPGSV 1 restore requested.",flush=True)
+        finally:
+            n.ser.close();n.destroy_node()
+            if g.rclpy.ok():g.rclpy.shutdown()
+
+# Validate the manual-stage S2 wire constraints including the firmware's grid.
+def s2pair(v,w,state):
+    ok(finite(v,w) and 0<=v<=MAX_V+1e-8 and abs(w)<=MAX_W+1e-8,"RPP_RANGE")
+    ok(state in RUN,'RPP_STATE')
+    if state in ('ALIGN','TURN_CORNER'):
+        ok(v==0.,'PIVOT_WHILE_MOVING')
+        if abs(w)<.001:return ZERO
+        return 0.,math.copysign(min(30,max(20,round(100*abs(w))))/100.,w)
+    if state!='TRACK' or v<.08-1e-8:return ZERO
+    cm=min(10,math.floor(v*100+1e-7))
+    # Reduce both components before clipping the steering command. Reject
+    # a requested curve that the bridge cannot track at its minimum speed.
+    k=w/v
+    if abs(k)>.00001:cm=min(cm,math.floor(15/abs(k)+1e-7))
+    ok(8<=cm<=10,'CURVE_OUTSIDE_S2')
+    return cm/100.,round(max(-.15,min(.15,k*cm/100.)),4)
+
+def validate_gps(d,t):
+    return (d.get("valid") is True and d.get("epoch_ready") is True and
+            d.get('reason')=='ENU_PREVIEW' and d.get('transport_revision')=='V8' and
+            d.get('transport_version')=='GNSS_FRESHNESS_V1' and d.get('position_type') in ('PPP','SINGLE','PPP_CONVERGING') and d.get('doppler_valid') is True and
+            finite(*(d.get(k) for k in ('sigma_e','sigma_n','x','y','speed','doppler_sd','gnss_epoch_s','epoch_lag_growth_s'))) and
+            0<d['sigma_e']<=MAX_SIGMA and 0<d['sigma_n']<=MAX_SIGMA and
+            0<=d['speed']<=.5 and 0<d['doppler_sd']<=.1 and
+            0<=d['epoch_lag_growth_s']<=.35 and age(d.get('sample_monotonic_s'),t,.35-d['epoch_lag_growth_s']))
+def state_line(s):
+    d=dict(e.split('=',1) for e in s.split(',')[1:])
+    z=tuple(int(d[k]) for k in ('mode','count1','count2','pwm1','pwm2'))
+    r=tuple(float(d[k]) for k in ('rpm1','rpm2'))
+    ok(z[0] in (0,1,2) and all(abs(v)<=60 for v in z[3:]) and finite(*r),'BAD_ESP_STATE')
+    return z[:3]+(z[0]==0 and z[3:]==(0,0) and max(map(abs,r))<.01,)
+def to_start_frame(x,y,x0,y0,theta0):
+    c,s=math.cos(theta0),math.sin(theta0)
+    return c*(x-x0)+s*(y-y0), -s*(x-x0)+c*(y-y0)
+
+def relative_pose(local,anchor):
+    x,y=to_start_frame(local['x'],local['y'],*anchor[:3])
+    return [x,y,wrap(local['yaw']-anchor[2]),local['v'],local['w']]
+
+def relative_route(core,points):
+    """Translate and rotate only. No scale, reflection, synthetic GPS or absolute yaw."""
+    ok(2<=len(points)<=1000 and all(len(p)==2 and finite(*p) and math.hypot(*p)<5000
+                                 for p in points),'ROUTE_OUTSIDE_ENU')
+    a=points[0]
+    first=next((p for p in points[1:] if math.dist(a,p)>.25),None)
+    ok(first is not None,'NO_FIRST_LEG')
+    theta=math.atan2(first[1]-a[1],first[0]-a[0])
+    local=[to_start_frame(*p,*a,theta) for p in points]
+    plan=core.build_plan(local)
+    stops=[0.]+[z[0] for z in plan.corners]+[plan.s[-1]]
+    ok(2.<=plan.s[-1]<=MAX_LEN,'ROUTE_LENGTH')
+    ok(min(b-a for a,b in zip(stops,stops[1:]))>=1.,'CORNERS_TOO_CLOSE')
+    return plan,theta
+
+def map_start_distance(r,g):
+    p=r.get('map_start')
+    if isinstance(p,(list,tuple)) and len(p)==2 and finite(*p,g.get('x'),g.get('y')):
+        return math.dist(p,(g['x'],g['y']))
+    return None
+
+def relative_step(control,plan,pose,dt):
+    ok(isinstance(pose,(list,tuple)) and len(pose)==5 and finite(*pose),'BAD_LOCAL_POSE')
+    x,y,yaw,vm,wm=pose
+    v,w,state=control.step(plan,(x,y),yaw,vm,wm,dt)
+    if control.deviation is not None and control.deviation>MAX_DEVIATION:
+        return control.halt('DEVIATION')
+    return v,w,state
+
+def run_rpp():
+    # No global pose subscription. Only the driver holding a fresh START can
+    # supply an anchored local pose. This node has no motor command publisher.
+    mod=load('_v8preview',ROOT/'navigation/real/gpsrobot_rpp_real_v4.py')
+    core=getcore()
+    origin=ROOT/'localization/enu_origin_v3_trial.json'
+    initial=sha(origin)
+    class Preview(mod.Node):
+        def __init__(self):
+            super().__init__('gpsrobot_rpp_real_v4')
+            self.origin=obj(origin.read_text())
+            self.permit={}
+            self.reset()
+            self.create_subscription(mod.Float64MultiArray,'/gpsrobot/nav/waypoints_v8',self.on_route,10)
+            self.create_subscription(mod.String,HUD,self.receive,1)
+            self.cmd=self.create_publisher(mod.TwistStamped,'/gpsrobot/diagnostics/rpp_real_candidate_v4',10)
+            self.status=self.create_publisher(mod.String,'/gpsrobot/diagnostics/rpp_real_status_v4',10)
+            self.create_timer(.1,self.tick)
+        def reset(self):
+            self.ticket=secrets.token_hex(12)
+            self.binding=None
+===== ROUTE VALIDATION =====
+        self.note='WAIT_ROUTE';self.token='';self.binding=None;self.key=None
+        self.session=None;self.started=self.beat=-1e9
+        self.guard_since=None;self.release=False;self.number=-1
+    def drop(self,why):
+        if self.run:
+            self.blocked.add(self.binding[0])
+            self.used_routes.add(self.binding[-1])
+            self.release=True
+        self.note=why;self.run=None;self.token='';self.guard_since=None
+        self.key=None
+    def sync(self,now,binding,why):
+        if self.run:
+            if why:self.drop(why)
+            elif self.binding!=binding:self.drop('ROUTE_OR_IMU_CHANGED')
+            elif not age(self.beat,now,LINK_TTL):self.drop('APP_TIMEOUT')
+            elif not age(self.started,now,getattr(self,"route_timeout",MAX_AUTO_SEC)):self.drop('ROUTE_TIMEOUT')
+            return
+        if why or not binding or self.release or binding[0] in self.blocked or binding[-1] in self.used_routes:
+            self.token='';self.key=None;self.guard_since=None
+            return
+        if binding!=self.key:
+            self.guard_since=now;self.key=binding;self.token=''
+        if self.guard_since is not None and now-self.guard_since>=1. and not self.token:
+            self.token=secrets.token_hex(12)
+    def input(self,now,session,action,number,token,stamp,binding,why):
+        self.sync(now,binding,why)
+        valid=(type(number) is int and 0<number<2**53 and isinstance(session,str) and
+               len(binding)==7 and session==binding[-2] and age(stamp,now,.2) and
+               self.token and token==self.token and not why)
+        if self.run:
+            if action=='IDLE':self.drop('APP_STOP')
+            elif not valid or session!=self.session or number!=self.number or action!='PING':
+                self.drop('LINK_OR_TAKEOVER')
+            elif stamp>=self.beat:self.beat=stamp
+        elif action=='START' and valid and number>self.last_id.get(session,0) and binding==self.key:
+            self.last_id[session]=number
+            self.number=number;self.session=session;self.binding=binding
+            self.started=now;self.beat=stamp;self.run=secrets.token_hex(12);self.note='AUTO'
+
+
+def check_route(r,c,t):
+    if str(r.get('state','')).startswith('ROUTE_REJECTED_'):return r['state'][:60]
+    if c.get('ok') is False:return str(c.get('reason','WAIT_NEW_ROUTE'))[:45]
+    if not c or c.get('ok') is not True:return 'WAIT_NEW_ROUTE'
+    if not age(c.get('at'),t,2.):return 'ROUTE_LEASE_EXPIRED'
+    if not age(r.get('sample_monotonic_s'),t,.22):return 'RPP_STALE'
+    if r.get('controller')!=REL_CONTROLLER or r.get('route_ready') is not True:return 'NO_RPP_ROUTE'
+    if r.get('route_digest')!=c.get('digest') or r.get('ticket')!=c.get('ticket'):return 'ROUTE_CHANGED'
+    if not all(isinstance(c.get(k),str) and re.fullmatch(pat,c[k]) for k,pat in (
+        ('ticket','[a-f0-9]{24}'),('digest','[a-f0-9]{64}'),('request','[a-f0-9-]{36}'),('route_id','[a-f0-9]{32}'))):return 'BAD_ROUTE'
+    if r.get('rearm_required') is not False or r.get('state') not in RUN:return str(r.get('state','RPP_HALT'))[:55]
+    if not finite(r.get('length_m')) or not 2<=r['length_m']<=MAX_LEN:return 'ROUTE_LENGTH'
+    if not finite(r.get('route_bearing_deg')) or not 0<=r['route_bearing_deg']<360:return 'BAD_ROUTE_BEARING'
+    if type(r.get('corners_total')) is not int or not 0<=r['corners_total']<=1000:return 'BAD_CORNER_COUNT'
+    return ''
+def ai_ok(d,t):
+    points=d.get('centers')
+    visible=d.get('edges')
+    return (d.get('ok') is True and d.get('road') is True and d.get('reason')=='ROAD'
+            and d.get('hazard') is False and age(d.get('capture'),t,.50)
+            and age(d.get('at'),t,.35) and d['capture']<=d['at']
+            and isinstance(points,(list,tuple)) and len(points)==4
+            and isinstance(visible,(list,tuple)) and len(visible)==4 and all(type(b) is bool for b in visible)
+            and all(isinstance(p,(list,tuple)) and len(p)==2 and finite(*p) and 0<=p[0]<640 and p[1]==y
+                    for p,y in zip(points,(432,384,336,288))))
+
+def vision_command(r,ai,t):
+    """A clear road is necessary. Vision cannot start, accelerate, pivot or cancel braking."""
+    ok(ai_ok(ai,t),'AI_BLOCKED')
+    v,w=s2pair(r['preview_v'],r['preview_w'],r['state'])
+    if r['state']!='TRACK' or not v or abs(w)>=.065 or r['deviation_m']>=.18:
+        return (v,w),0.
+    if r['remaining_m']<.60:return (v,w),0.
+    # On an unmirrored C920, x grows right and positive base_link yaw is left.
+    seen=[(p[0]-319.5)/320. for p,good in zip(ai['centers'],ai['edges']) if good]
+    if len(seen)<2 or max(seen)-min(seen)>.22:return (v,w),0.
+    e=sum(seen)/len(seen)
+    if abs(e)<.035:return (v,w),0.
+    dw=max(-.025,min(.025,-.12*e))
+    if abs(w)>.02 and dw*w<0:dw=0.
+    final=round(max(-.15,min(.15,w+dw)),4)
+    return (v,final),round(final-w,4)
+
+def pose_variances(cov):
+    # ROS fixed-length float64 arrays may expose NumPy scalars. Normalize
+    # only the three pose variances, preserving strict checks on all packets.
+    ok(len(cov)==36,'ODOM_COV')
+    diag=(cov[0],cov[7],cov[35])
+    ok(all(isinstance(x,Real) and not isinstance(x,bool) for x in diag),'ODOM_COV')
+    values=tuple(float(x) for x in diag)
+    ok(finite(*values) and min(values)>=0.,'ODOM_COV')
+    return values
+
+def odometry(node,m,frame,limit):
+    stamp=fresh_header(node,m,limit)
+    ok(m.header.frame_id==frame and m.child_frame_id=='base_link','ODOM_FRAME')
+===== AUTO CONTROLLER =====
+IMU='/gpsrobot/real/imu_status'
+BIAS='/gpsrobot/real/imu_corrected_v3'
+ESP='/gpsrobot/real/esp32_status'
+def lease_good(path,now):
+    try:return age(float(path.read_text()),now,LOG_HEARTBEAT)
+    except (OSError,ValueError):return False
+def run_manager(work):
+    b=load('_v8manual',VISION/'gpsrobot_manual_mode_manager_speed_s2.py')
+    from nav_msgs.msg import Odometry
+    from sensor_msgs.msg import Imu,CompressedImage
+    from rclpy.qos import qos_profile_sensor_data
+    class Driver(b.ManualManager):
+        def __init__(self):
+            super().__init__()
+            self.auto=AutoSession();self.box={};self.locked=''
+            self.odom_issues={}
+            self.zero_since=None;self.counts=None;self.esp_at=-1e9;self.enc_still=False
+            self.corr=None;self.corr_since=None;self.raw_ns=0;self.bias_ns=0
+            self.last_ctrl=None;self.last_log=-1e9;self.logged=None;self.last_graph=-1e9
+            self.graph='DISCOVERY';self.auto_graph='DISCOVERY';self.prev_gps=None
+            self.prev_rpp=0.;self.motion_since=None;self.anchor=None
+            self.last_beat=-1e9;self.cv_seq=0.;self.travel=0.;self.ai_dw=0.;self.mismatch_since=None
+            self.braking=False;self.last_nonzero=-1e9;self.still_after=-1e9
+            self.report=self.create_publisher(b.String,HUD,5)
+            self.incoming=dict(INBOX)
+            if AI:self.incoming['ai']=(ROAD,'gpsrobot_vision_v8')
+            for k,(topic,_) in self.incoming.items():
+                self.create_subscription(b.String,topic,lambda m,key=k:self.receive(key,m),10)
+            for k,(topic,_,frame) in ODOM.items():
+                self.create_subscription(Odometry,topic,lambda m,key=k,f=frame:self.odom(key,f,m),4)
+            self.create_subscription(Imu,BIAS,self.corrected,qos_profile_sensor_data)
+            self.create_subscription(CompressedImage,RAW,self.camera,qos_profile_sensor_data)
+            self.create_subscription(b.String,ESP,self.esp,10)
+            self.eventfile=(work/'motion.jsonl').open('a',buffering=1)
+            self.rescan()
+        def rescan(self):
+            self.last_graph=clock()
+            required=[(MAN,'gpsrobot_webrtc_server'),(IMU,'gpsrobot_imu_ros_bridge'),
+                      (ESP,'gpsrobot_serial_bridge'),(S2,'gpsrobot_serial_bridge'),
+                      (BIAS,'gpsrobot_imu_bias_v3'),(RAW,'gpsrobot_camera_node'),
+                      (self.pub.topic_name,'gpsrobot_manual_mode_manager'),(HUD,'gpsrobot_manual_mode_manager')]
+            auto=[(v[0],v[1]) for v in list(self.incoming.values())+list(ODOM.values())]
+            auto.append(('/gpsrobot/nav/waypoints_v8','gpsrobot_firebase_real_preview_v4'))
+            self.graph=next(('SOURCE_'+n for p,n in required if not check_unique(self,p,n)),'')
+            self.auto_graph=next(('SOURCE_'+n for p,n in auto if not check_unique(self,p,n)),'')
+        def estop(self,why):
+            # A guard notification also produces a STOP from WebRTC.
+            # Latch the first cause and never reflect that response in a loop.
+            if self.locked:
+                self.emit(ZERO)
+                return
+            self.locked=why
+            self.gate.stop(True,why)
+            self.fail(why)
+        def fail(self,why):
+            if self.auto.run or (self.auto.release and not self.braking):
+                if self.auto.run:self.auto.drop(why)
+                self.braking=True;self.still_after=clock()
+                self.gate.stop()
+                self.get_logger().warning('AUTO STOP '+why)
+            self.emit(ZERO)
+        def fault(self,reason):
+            if self.auto.run:self.fail(reason)
+        def esp(self,m):
+            if m.data.startswith(('ERR','FAULT','WATCHDOG')):self.estop('S2_FAULT');return
+            if not m.data.startswith('STATE,'):return
+            now=clock()
+            try:
+                mode,c1,c2,stopped=state_line(m.data)
+                if not age(self.esp_at,now,.45) or self.counts!=(c1,c2) or not stopped:
+                    self.zero_since=None
+                elif self.zero_since is None:self.zero_since=now
+                self.enc_still=stopped;self.counts=(c1,c2);self.esp_at=now
+            except Exception:self.estop('BAD_STATE')
+        def corrected(self,m):
+            try:
+                ns=fresh_header(self,m,.20)
+                wz=m.angular_velocity.z
+                ok(m.header.frame_id=='base_link' and ns>self.bias_ns and finite(wz) and
+                   m.angular_velocity_covariance[0]>=0 and 0<m.angular_velocity_covariance[8]<1.,'CORR_DATA')
+                if ns-self.bias_ns>220000000 or self.corr_since is None:self.corr_since=clock()
+                self.bias_ns=ns;self.corr=wz
+            except Exception:
+                self.corr=None;self.corr_since=None;self.fault('CORR_DATA')
+        def camera(self,m):
+            try:
+                st=fresh_header(self,m,.4)
+                ok(st>self.raw_ns and len(m.data)>100 and 'jpeg' in m.format.lower(),'C920_FRAME')
+                self.raw_ns=st
+            except Exception:
+                self.raw_ns=0;self.fault('C920_FRAME')
+        def odom(self,k,f,m):
+            try:
+                d=odometry(self,m,f,.42)
+                prev=self.box.get(k)
+                if prev:
+                    ok(d['stamp']>prev['stamp'],'ODOM_REPLAY')
+                    if self.auto.run:
+                        delta=math.hypot(d['x']-prev['x'],d['y']-prev['y'])
+                        ok(delta<.15 and abs(wrap(d['yaw']-prev['yaw']))<.22,'ODOM_JUMP')
+                        if k=='wheel':self.travel+=delta
+                self.box[k]=d
+                self.odom_issues.pop(k,None)
+            except Exception as exc:
+                self.box.pop(k,None);self.fault(k+'_ODOM')
+                code=str(exc) if isinstance(exc,ValueError) else ''
+                self.odom_issues[k]=code if code in ('STAMP','ODOM_FRAME','ODOM_COV',
+                    'ODOM_BAD','ODOM_REPLAY','ODOM_JUMP') else 'ODOM_DECODE'
+        def on_imu(self,m):
+            previous=self.imu
+            super().on_imu(m)
+            if self.imu is None or (previous and (previous[3]!=self.imu[3] or self.imu[2]<=previous[2] or self.imu[2]-previous[2]>.25)):
+                self.fault('IMU_RESET')
+                self.corr_since=None
+        def receive(self,k,m):
+            try:
+                d=obj(m.data);now=clock()
+                old=self.box.get(k,{})
+                if k=='gps':
+                    if not validate_gps(d,now):self.fault('GPS_INVALID_OR_SIGMA')
+                    if d.get('valid') is True:
+                        ep=d['gnss_epoch_s'];t=d['sample_monotonic_s']
+                        if self.prev_gps:
+                            et,tt=self.prev_gps
+                            if not (0<ep-et<=.350001 and 0<t-tt<=.35):self.fault('GPS_EPOCH_GAP')
+                        self.prev_gps=ep,t
+                    else:self.prev_gps=None
+                if k=='ai':
+                    ok(finite(d.get('capture')) and d['capture']>self.cv_seq,'AI_REPLAY')
+                    if not ai_ok(d,now):self.fault('AI_BLOCKED')
+                    self.cv_seq=d['capture']
+                if k=='link' and d.get('fault') is not False:self.estop('S2_LATCH')
+                if k=='cloud' and (d.get('ok') is not True or d.get('request')!=old.get('request')):self.fault('CLOUD_STOP_OR_CHANGE')
+                if k=='rpp':
+                    ok(d['sample_monotonic_s']>self.prev_rpp,'RPP_ORDER')
+                    self.prev_rpp=d['sample_monotonic_s']
+                    if self.auto.run and (d.get('ticket')!=old.get('ticket') or d.get('state') not in RUN
+                                          or d.get('rearm_required') is not False):
+                        self.fault(str(d.get('state','RPP_BLOCKED')))
+                self.box[k]=d
+            except Exception:
+                self.box.pop(k,None);self.fault('INVALID_'+k)
+        def on_stop(self,m):self.estop('GLOBAL_STOP')
+        def still(self,t):
+            return (self.enc_still and self.zero_since is not None and t-self.zero_since>=.55
+                    and self.esp_at>self.still_after and t-self.still_after>=.6 and
+                    age(self.esp_at,t,.45) and self.corr is not None and abs(self.corr)<.04)
+        def base_reason(self,t,ns):
+            if self.locked or self.gate.locked:return self.locked or 'GLOBAL_STOP'
+            if not lease_good(work/'alive',t):return 'WAIT_LAUNCH'
+            if self.graph:return self.graph
+            a=self.box.get('link',{})
+            if not (a.get('verified') is True and a.get('fault') is False and a.get('stage')=='4'
+                    and a.get('live') is self.live and (not self.live or a.get('zero') is True)
+                    and age(a.get('at'),t,.32) and age(a.get('state_at'),t,.45) and age(self.esp_at,t,.45)):
+                return 'S2_WAIT_PONG_OR_STATE'
+            if not self.imu or not age(self.imu[2],t,.25) or not age(self.imu_rx,t,.25):return 'IMU_WAIT'
+            if self.corr is None or self.corr_since is None or t-self.corr_since<1. or not 0<=ns-self.bias_ns<=220000000:
+                return 'WAIT_IMU_BIAS'
+            if not 0<=ns-self.raw_ns<=450000000:return 'C920_STALE'
+            return ''
+        def reasons(self,t,base,ns):
+            if base:return base
+            if self.auto_graph:return self.auto_graph
+            g=self.box.get('gps',{})
+            if not validate_gps(g,t):
+                if g.get('valid') and finite(g.get('sigma_e'),g.get('sigma_n')) and max(g['sigma_e'],g['sigma_n'])>MAX_SIGMA:
+                    return 'GPS_SIGMA_HIGH'
+                return 'GPS_'+str(g.get('reason','STALE'))[:42] if not g.get('valid') else 'GPS_AGE_OR_QUALITY'
+            for k in ODOM:
+                if stale_odom(self.box.get(k),ns,.42):return k+'_STALE'
+            loc=self.box['local']
+            wheel=self.box['wheel']
+            if not finite(*self.imu[:3],self.corr) or abs(self.imu[1]-self.corr)>.08:return 'IMU_BIAS_MISMATCH'
+            if abs(loc['vy'])>.08 or abs(wheel['vy'])>.08:return 'LATERAL_VELOCITY'
+            if abs(loc['v']-wheel['v'])>.14:return 'EKF_SPEED_MISMATCH'
+            a=self.box.get('ai',{})
+            if not ai_ok(a,t):
+                return 'AI_STALE_OR_INVALID' if a.get('ok') is True else 'AI_'+str(a.get('reason','WAIT'))[:38]
+            r=self.box.get('rpp',{})
+            c=self.box.get('cloud',{})
+            why=check_route(r,c,t)
+            if why:return why
+            if c['request'] in self.auto.blocked or c['route_id'] in self.auto.used_routes:return 'NEW_ROUTE_REQUIRED'
+            if self.auto.run:
+                if not self.live or self.anchor is None:return 'ANCHOR_MISSING'
+                if (abs(loc['v'])>.20 or abs(wheel['v'])>.25 or max(abs(self.corr),abs(loc['w']))>.53
+                    or min(loc['v'],wheel['v'])<-.08):return 'MOTION_OVERSPEED_OR_REVERSE'
+                x,y,y0,w0,i0,gx,gy=self.anchor
+                dyaw=wrap(loc['yaw']-y0)
+                if abs(wrap((wheel['yaw']-w0)-(self.imu[0]-i0)))>math.radians(10):return 'ENCODER_IMU_MISMATCH'
+                if abs(wrap(dyaw-(self.imu[0]-i0)))>math.radians(8):return 'EKF_IMU_MISMATCH'
+                if self.travel>self.route_length+1. or math.hypot(loc['x']-x,loc['y']-y)>self.route_length+1.:
+                    return 'TRAVEL_LIMIT'
+                # GNSS is a coarse consistency check only. Never inject the
+                # direction of the App's first leg into either EKF.
+                rx,ry=to_start_frame(loc['x'],loc['y'],x,y,y0)
+                sx,sy=to_start_frame(g['x'],g['y'],gx,gy,self.route_theta)
+                if math.hypot(sx-rx,sy-ry)>max(3.,3.*max(g['sigma_e'],g['sigma_n'])):
+                    return 'GNSS_DISPLACEMENT_CONFLICT'
+                if self.heading_conflict(g,dyaw,loc,t):return 'CHECK_FIRST_DIRECTION'
+                return ''
+            if r.get('run') is not None:return 'NEW_ROUTE_REQUIRED'
+            dist=map_start_distance(r,g)
+            if not finite(dist) or dist>MAX_START:return 'START_DISTANCE'
+            if not self.still(t) or self.box['link'].get('armed') is not False:
+                return 'WAIT_STANDSTILL'
+            if max(abs(loc['v']),abs(wheel['v']))>.025 or max(abs(loc['w']),abs(wheel['w']))>.07 or g['speed']>.055:
+                return 'WAIT_STOP'
+            if not self.live:return 'DRY_ROUTE_OK'
+            # With the last tab closed no new neutral heartbeat is possible
+            # until a new map request opens video. Require a fresh neutral
+            # packet from that session before issuing a READY token.
+            if self.auto.release or self.braking or self.gate.needs_release or self.gate.command!=ZERO or not age(self.last_beat,t,.25):
+                return 'WAIT_VIDEO_RELEASE'
+            return ''
+        def heading_conflict(self,g,dyaw,loc,t):
+            # Veto sustained gross disagreement only when moving forward and
+            # Doppler is informative. A stationary sample never defines yaw.
+            if (loc['v']>.06 and abs(loc['w'])<.08 and abs(self.corr)<.08 and
+                g['speed']>=max(.06,4*g['doppler_sd']) and finite(g.get('course_enu_rad')) and
+                abs(wrap(g['course_enu_rad']-self.route_theta-dyaw))>math.radians(55)):
+                if self.mismatch_since is None:self.mismatch_since=t
+                return t-self.mismatch_since>=.75
+            self.mismatch_since=None
+            return False
+        def binding(self):
+            c=self.box.get('cloud',{})
+            return (c.get('request'),c.get('digest'),c.get('ticket'),self.imu[3] if self.imu else None,
+                    REL_CONTROLLER,self.gate.session,c.get('route_id'))
+        def sync(self,t,why):
+            running=self.auto.run
+            self.auto.sync(t,self.binding(),why)
+            if running and not self.auto.run:self.fail(self.auto.note)
+        def on_manual(self,m):
+            t=clock()
+            try:
+                ok(len(m.data)<800,'MANUAL_SIZE')
+                d=obj(m.data);z=d.pop('v8',None)
+                ok(isinstance(z,list) and len(z)==6 and z[0] in ('IDLE','START','PING') and isinstance(z[2],str),'BAD_SESSION')
+                seq=self.gate.seq;session=self.gate.session
+                self.gate.accept(d,time.monotonic_ns())
+                if self.gate.locked:
+                    if not self.locked:self.estop('BAD_MANUAL')
+                    return
+                if self.gate.session!=d['session'] or self.gate.seq!=d['seq'] or (session==d['session'] and seq>=d['seq']):
+                    self.fault('MANUAL_REPLAY');return
+                released=d['dir']=='STOP' and d['released'] is True and age(d['stamp_ns']/1e9,clock(),.2)
+                if released and not self.gate.needs_release:self.last_beat=t
+                if not released and (self.auto.run or self.braking or self.auto.release):
+                    self.fail('MANUAL_TAKEOVER' if d['dir']!='STOP' else 'VIDEO_OR_LINK_LOST');self.gate.stop();return
+                cloud=self.box.get('cloud',{})
+                if z[0]!='IDLE' and (not released or not self.live or z[4]!=cloud.get('route_id') or z[5]!=cloud.get('digest')):
+                    self.gate.stop();self.fail('CONFLICT');return
+                if z[0]=='IDLE' and released and not self.auto.run and self.still(t):
+                    self.auto.release=False;self.braking=False
+                if z[0]!='IDLE' or self.auto.run:
+                    ns=self.get_clock().now().nanoseconds;t=clock()
+                    why=self.reasons(t,self.base_reason(t,ns),ns)
+                    prior=self.auto.run
+                    if not prior and not why and z[0]=='START':
+                        length=self.box.get('rpp',{}).get('length_m')
+                        ok(finite(length) and length>=2.,'ROUTE_LENGTH')
+                        self.route_length=length
+                        self.auto.route_timeout=max(MAX_AUTO_SEC,length/.08+60.+20.*self.box['rpp']['corners_total'])
+                    self.auto.input(t,d['session'],z[0],z[1],z[2],z[3],self.binding(),why)
+                    if prior and not self.auto.run:
+                        self.fail(self.auto.note);self.gate.stop();return
+                    if self.auto.run and not prior:
+                        a=self.box['local']
+                        g=self.box['gps']
+                        self.anchor=(a['x'],a['y'],a['yaw'],self.box['wheel']['yaw'],self.imu[0],g['x'],g['y'])
+                        self.route_theta=math.radians(90.-self.box['rpp']['route_bearing_deg'])
+                        self.travel=0.
+                        self.mismatch_since=None
+                        self.last_nonzero=-1e9
+                        self.motion_since=None
+                        self.heading_ref=None
+                if not self.auto.run and d['dir']=='STOP':self.emit(ZERO)
+            except Exception:
+                self.estop('INVALID_OPERATOR_INPUT')
+        def emit(self,cmd):
+            # AUTO only. The S2 operator channel still supplies STOP and heartbeats.
+            if not self.live or not self.auto.run:cmd=ZERO
+            v,w=cmd
+            msg=b.TwistStamped();msg.header.frame_id='base_link'
+            msg.header.stamp=self.get_clock().now().to_msg()
+            msg.twist.linear.x=float(v);msg.twist.angular.z=float(w)
+            self.pub.publish(msg)
+            if cmd!=ZERO:self.last_nonzero=clock()
+            self.last=cmd
+            if self.gate.event is not None:
+                event,self.gate.event=self.gate.event,None
+                self.guard.publish(message(b.String,event))
+        def auto_cmd(self,t):
+            r=self.box['rpp'];h=self.auto
+            if r.get('run')!=h.run:
+                ok(t-h.started<.32 and r.get('run') is None,'RPP_NOT_BOUND')
+                return ZERO
+            ok(r['sample_monotonic_s']>=h.started and r.get('v8_authorized') is True,'RPP_BINDING')
+            if r['state']=='WAIT_STOP':
+                ok(t-h.started<1.,'WAIT_STOP_TIMEOUT')
+                return ZERO
+            ok(finite(r.get('deviation_m'),r.get('remaining_m')) and
+               0<=r['deviation_m']<=MAX_DEVIATION and 0<=r['remaining_m']<=self.route_length,'RPP_GEOMETRY')
+            cmd,self.ai_dw=vision_command(r,self.box['ai'],t)
+            if cmd!=ZERO:
+                mode='DRIVE' if cmd[0] else 'LEFT' if cmd[1]>0 else 'RIGHT'
+                if not self.motion_since or self.motion_since[0]!=mode:
+                    self.motion_since=(mode,t,self.counts,self.imu[0])
+                else:
+                    _,begun,(a,b1),yaw=self.motion_since
+                    left=a-self.counts[0]
+                    right=b1-self.counts[1]
+                    moved=min(abs(left),abs(right))>=6
+                    if mode=='DRIVE':
+                        if moved:ok(min(left,right)>0,'ENCODER_SIGN')
+                        response=moved
+                    else:
+                        delta=wrap(self.imu[0]-yaw)*math.copysign(1,cmd[1])
+                        ok(delta>-.05,'TURN_RESPONSE')
+                        response=moved and delta>.035
+                    # Rolling windows: a few good counts before a stall must
+                    # not buy an additional full timeout.
+                    if response:self.motion_since=(mode,t,self.counts,self.imu[0])
+                    elif t-begun>1.6:raise ValueError('TURN_RESPONSE' if moved else 'ENCODER_STALL')
+            else:self.motion_since=None
+            if t-h.started>4 and t-max(h.started,self.last_nonzero)>3:raise ValueError('NO_PROGRESS')
+            return cmd
+        def tick(self):
+            try:self.cycle()
+            except Exception:
+                self.estop('MANAGER_EXCEPTION')
+                raise
+        def cycle(self):
+            t=clock()
+            if self.last_ctrl is not None and not age(self.last_ctrl,t,.18):
+                self.fault('CONTROL_WATCHDOG')
+                self.gate.stop(reason='V8 watchdog')
+            self.last_ctrl=t
+            if t-self.last_graph>.25:self.rescan()
+            ns=self.get_clock().now().nanoseconds;t=clock()
+            base=self.base_reason(t,ns)
+            why=self.reasons(t,base,ns)
+            self.sync(t,why)
+            cmd=ZERO
+            self.ai_dw=0.
+            if self.auto.run:
+                try:cmd=self.auto_cmd(t)
+                except Exception as exc:
+                    why=str(exc)[:44] or 'AUTO_ERROR'
+                    self.fail(why)
+                    cmd=ZERO
+            else:
+                if self.gate.output(time.monotonic_ns())!=ZERO:
+                    self.gate.stop(reason='AUTO only')
+            if not age(self.last_ctrl,clock(),.12):
+                self.fault('CONTROL_LATE');self.gate.stop();cmd=ZERO
+            self.emit(cmd)
+            r=self.box.get('rpp',{});a=self.box.get('ai',{});g=self.box.get('gps',{})
+            note=self.auto.note
+            if why in ('WAIT_VIDEO_RELEASE','DRY_ROUTE_OK') or (not why and not self.auto.run):
+                note=''
+            mode='DRY' if not self.live else 'AUTO' if self.auto.run else 'READY' if self.auto.token else 'IDLE'
+            d=dict(at=clock(),mode=mode,reason='READY' if mode=='READY' else r.get('state') if mode=='AUTO' else why or 'STABILIZING',
+                   manual=base or ('DRY_NO_MOTORS' if not self.live else 'WAIT_RELEASE' if self.braking or self.auto.release else 'AUTO_ONLY'),
+                   live=self.live,ai=AI,straight=STRAIGHT,ai_state=self.box.get('ai',{}).get('reason'),stop=note,
+                   token=self.auto.token,run=self.auto.run,ticket=r.get('ticket'),digest=r.get('route_digest'),
+                   route_id=self.box.get('cloud',{}).get('route_id'),operator=self.gate.session,
+                   length=r.get('length_m'),remaining=r.get('remaining_m'),deviation=r.get('deviation_m'),
+                   relative=True,relative_pose=relative_pose(self.box['local'],self.anchor) if self.auto.run else None,
+                   head='RELATIVE',sigma=[g.get('sigma_e'),g.get('sigma_n')],fix=g.get('position_type'),
+                   ai_dw=self.ai_dw,edge_rows=sum(b is True for b in a['edges']) if isinstance(a.get('edges'),list) else 0,
+                   course=r.get('route_bearing_deg'),start_dist=map_start_distance(r,g) if not self.auto.run else None,
+                   v=cmd[0],w=cmd[1],gps=g.get('reason'),gps_lag=g.get('epoch_lag_growth_s'),
+                   gps_warm=g.get('warm_count'),gap_s=g.get('last_gap_s'),gaps=g.get('gaps'),
+                   reduced_gsv=g.get('gsv_suppression_requested'))
+            if why in ('local_STALE','wheel_STALE'):
+                d['odom_note']=odom_note(why,self.box,self.odom_issues,ns)
+            if AI and d['ai_state']=='ROAD' and not ai_ok(self.box['ai'],t):d['ai_state']='STALE'
+            self.report.publish(message(b.String,d))
+            if t-self.last_log>=.20 or self.logged!=mode:
+                self.last_log=t;self.logged=mode
+                record={k:v for k,v in d.items() if k not in ('token','run','ticket','operator')}
+                self.eventfile.write(wire(dict(record,local=self.box.get('local'),wheel=self.box.get('wheel'),
+                          travel=self.travel,counts=self.counts,corrected=self.corr,imu=self.imu))+'\n')
+                tmp=work/'next.json';tmp.write_text(wire(record));tmp.replace(work/'status.json')
+        def close(self):
+            if b.rclpy.ok():self.estop('SHUTDOWN')
+            self.eventfile.close()
+    spin_one(b.rclpy,Driver)
+
+
+WEB_BOX="""<section id="v8box" aria-label="Điều khiển tự động">
+<div id="v8info" aria-live="polite">
+<div id="v8line">Đang chờ dữ liệu xe</div>
+===== ANDROID PATCH =====
+    "heading": "762a2d292d3b78ca09042fc4aaa65de9e1618700d0cc5aec9ed81796b9b3659f",
+    "global": "e2de771df78b4d4a0e621632485d2ea115132a3ca36b627404d70410055616c1",
+    "rpp": "fe0bdff5dc23f3651589f6724c55e79bd49fe12a0e86246eddb4d9ce17c86092",
+    "supervisor": "ad787ea27ab094aef0ca08470947e07d16907f1dfdfb5271d69eb1bca533f4ba",
+    "live_firebase": "4a134c14789a53954061e211e743fbe8cb5dccdcf423456dc57e340333a6e56a",
+    "command_firebase": "988c2bd6d2bccc36a96b3559431c2ab7b0779ed2c203cf6f148a78363e6f8321"
+}
+KNOWN_DEPS={
+    "gpsrobot_manual_speed_s2.launch.py": "23dfdeb308d960ed67408e197fee13a2f1e4f26bd040859eb54a0140c1b84f7f",
+    "gpsrobot_camera_node.py": "be2367fc3e10183016cd86a5d8421aefb1c1f1f0b146ef69d356bfdef0fd06da",
+    "gpsrobot_manual_mode_manager_speed_s2.py": "2f74fd34e8e86453c7f85731cb01bfa60d0b6499dd3802bb0e42cbfbdde34ed9",
+    "gpsrobot_webrtc_server_speed_s2.py": "d523aaca254180052acf3dfac793d2fadc266afbdc2498399801a0c31640b8ec",
+    "rpp_core_v4.py": "7e5bfc0970f99dd98dc3d7bad461651976e476cbf93a71de1cc6e218a579977f",
+    "path_geometry.py": "222b6443f7fb1588090f0471a59ed3c33eebd2f5bf5fdaf56e632b77f9fccdc7",
+    "speed_plan.py": "609e8ac7449381d67b0e3672931e95b0d366e3777c95c430e0451a7de63cebb2",
+    "gpsrobot_serial_bridge_speed_s2.py": "cc5f6b441944a82ce99af89fd5abff3d123a27ac6da5839d9bb07fedcd2a1f12",
+    "wheel_odom_v3_trial.yaml": "216e739d251b48835fdab5e198d8da66b539057abe0c1a8a05941b2c5f90efc2",
+    "ekf_local_v2.yaml": "302949e681176f4b268db2aa23f1f05bdca5d75bdc3e0cb8867e8b29e33a155e",
+    "ekf_local_v3_trial.yaml": "9e3d3d5c69aa7153ddbdcba5f95e37afb85b2df7bbf7715cfef037321748d347",
+    "ekf_local_v3_integrated.yaml": "9134f30d0fa067537ceeeac9a7752cf239e867e7297c2563ce3228396aa28f11",
+    "ekf_global_v3.yaml": "e2de771df78b4d4a0e621632485d2ea115132a3ca36b627404d70410055616c1"
+}
+
+# Road segmentation can trim forward steering only. No estimator input.
+def corridor(mask):
+    import numpy as np
+    h,w=mask.shape
+    pts=[]
+    for y in [int(h*f) for f in (.90,.8,.7,.60)]:
+        ix=np.flatnonzero(np.diff(np.r_[0,mask[y].astype('int8'),0]))
+        runs=[(int(l),int(r)) for l,r in zip(ix[::2],ix[1::2]) if r-l>=.06*w]
+        if len(runs)!=1:return ('AMBIGUOUS' if runs else 'NO_ROAD'),[]
+        l,r=runs[0]
+        if r-l<.10*w:return 'TOO_NARROW',[]
+        if not (l<.46*w and r>.54*w):return 'OFF_CENTER',[]
+        pts.append((int((l+r-1)/2),y))
+    if any(abs(a[0]-b[0])>.30*w for a,b in zip(pts,pts[1:])):return 'SPLIT',[]
+    return 'ROAD',pts
+def risk(area,hole,boxes):
+    import numpy as np
+    h,w=area.shape
+    ok(hole.shape==area.shape and h>=60 and w>=80,'MASK_SHAPE')
+    y,x=np.ogrid[:h,:w]
+    front=(y>=.48*h)&(abs(x/w-.5)<(.12+.29*(y/h-.48)/.52))
+    danger=bool((hole&front).any())
+    hit=False
+    for box in boxes:
+        ok(len(box)==4 and finite(*box),'BOX')
+        a,b,c,d=box
+        ok(0<=a<c<=w and 0<=b<d<=h,'BOX_SIZE')
+        if d>.42*h and a<w*.78 and c>w*.22:hit=True
+    why,points=corridor(area)
+    # A row clipped by either frame edge gives no reliable midline.
+    edges=[not bool(area[row,:max(1,w//50)].any() or area[row,-max(1,w//50):].any())
+           for _,row in points]
+    if hit or danger:why='OBSTACLE' if hit else 'POTHOLE'
+    return dict(ok=why=='ROAD',road=bool(points),hazard=hit or danger,
+                reason=why,obstacles=len(boxes),centers=points,edges=edges)
+def models():
+    road=AIROOT/'models/best_landuong.pt';obs=AIROOT/'models/best_vatcan.pt'
+    for p in (AIPY,road,obs):
+        ok(p.is_file(),'Thiếu '+str(p))
+    ok(sha(road)=='0672bfe88f986060f6c4f837ff5f6b532803bd040ad24928da3d5a765c7debcf',
+       'best_landuong.pt khác trọng số đã kiểm tra')
+    ok(obs.stat().st_size>10000 and obs.stat().st_uid==os.getuid() and not (obs.stat().st_mode & 2),'Kiểm tra quyền file best_vatcan.pt')
+    return road,obs
+def infer(models_pair,im):
+    import cv2,numpy as np
+    road,obstacle=models_pair
+    ok(im is not None and im.shape==(480,640,3),'C920_RESOLUTION')
+    r=road.predict(im,device='cpu',imgsz=640,retina_masks=True,conf=.25,verbose=False)[0]
+    seg=np.zeros(im.shape[:2],bool);hole=seg.copy()
+    if r.masks is not None:
+        classes=r.boxes.cls.cpu().numpy().astype(int)
+        masks=r.masks.data.cpu().numpy()
+        ok(len(classes)==len(masks) and masks.shape[1:]==seg.shape,'MASK_SHAPE')
+        for c,m in zip(classes,masks):
+            label=str(r.names[int(c)]).lower()
+            if label=='road':seg|=m>.5
+            elif label=='pothole':hole|=m>.5
+            else:raise ValueError("AI_CLASS")
+    o=obstacle.predict(im,device='cpu',imgsz=480,conf=.35,verbose=False)[0]
+    ok(o.boxes is not None,'OBJECT_OUTPUT')
+    boxes=o.boxes.xyxy.cpu().tolist()
+    info=risk(seg,hole,boxes)
+    layer=im.copy();layer[seg]=(60,179,44);layer[hole]=(45,36,255)
+    canvas=cv2.addWeighted(im,.66,layer,.34,0)
+    for box,c in zip(boxes,o.boxes.cls.cpu().tolist()):
+        a,b,x,y=map(int,box)
+        cv2.rectangle(canvas,(a,b),(x,y),(18,130,255),2)
+        cv2.putText(canvas,str(o.names[int(c)])[:30],(a,max(46,b-3)),0,.48,(255,255,255),1)
+    if info['centers'] and sum(info['edges'])>=2:
+        cv2.polylines(canvas,[np.asarray(info['centers'],dtype=np.int32)],False,(255,242,45),2)
+    cv2.rectangle(canvas,(0,0),(639,29),(29,34,40),-1)
+    color=(85,235,155) if info['ok'] else (108,138,255)
+    cv2.putText(canvas,'V8  '+info['reason']+'   |   ROAD / POTHOLE   |   OBJ '+str(len(boxes)),(8,21),0,.54,color,1,cv2.LINE_AA)
+    good,buf=cv2.imencode('.jpg',canvas,[cv2.IMWRITE_JPEG_QUALITY,79])
+    ok(good,'JPEG_ENCODE')
+    return info,buf.tobytes()
+
+def packet(pipe,meta,data):
+    head=wire(meta).encode()
+    ok(0<len(head)<65536 and len(data)<2000000,'FRAME_SIZE')
+    pipe.write(struct.pack('!II',len(head),len(data))+head+data);pipe.flush()
+def read_packet(pipe):
+    size=pipe.read(8)
+    if not size:raise EOFError('AI worker EOF')
+    a,b=struct.unpack('!II',size)
+    ok(0<a<65536 and b<2000000,'AI_SIZE')
+    meta=obj(pipe.read(a).decode());data=pipe.read(b)
+    ok(len(data)==b,'AI_READ')
+    return meta,data
+
+def worker():
+    # Route library logging away from the framed data stream.
+    out=os.fdopen(os.dup(1),'wb')
+    os.dup2(2,1)
+    os.environ.update(YOLO_OFFLINE='true',YOLO_AUTOINSTALL='false',OMP_NUM_THREADS='2',MKL_NUM_THREADS='2')
+    import cv2,numpy as np,torch
+    from ultralytics import YOLO
+    torch.set_num_threads(2);cv2.setNumThreads(1)
+    road,obs=[YOLO(str(f)) for f in models()]
+    ok(road.task=='segment' and {str(v).lower() for v in road.names.values()}=={'pothole','road'},'ROAD_LABELS')
+    ok(obs.task in ('detect','segment') and len(obs.names)>0,'OBSTACLE_MODEL')
+    infer((road,obs),np.zeros((480,640,3),dtype='uint8'))
+    packet(out,dict(ready=True),b'')
+    while True:
+        try:meta,data=read_packet(sys.stdin.buffer)
+        except EOFError:break
+        im=cv2.imdecode(np.frombuffer(data,np.uint8),cv2.IMREAD_COLOR)
+        result,frame=infer((road,obs),im)
+        packet(out,result,frame)
+def run_ai(work):
+    import rclpy
+    from rclpy.node import Node
+    from rclpy.qos import qos_profile_sensor_data
+    from std_msgs.msg import String
+    from sensor_msgs.msg import CompressedImage
+    import threading,queue
+    models()
+    with (work/'ai_worker.log').open('ab') as log:
+        proc=subprocess.Popen([str(AIPY),str(SELF),'--worker-v8'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                              stderr=log,cwd=AIROOT)
+    class AI8(Node):
+        def __init__(self):
+            super().__init__('gpsrobot_vision_v8')
+            self.pub=self.create_publisher(String,ROAD,5)
+            self.preview=self.create_publisher(CompressedImage,OVERLAY,qos_profile_sensor_data)
+            self.q=queue.Queue(maxsize=1);self.results=queue.Queue(maxsize=2)
+            self.ready=False;self.birth=clock();self.last=self.birth;self.start=None
+            self.create_subscription(CompressedImage,RAW,self.frame,qos_profile_sensor_data)
+            self.create_timer(.022,self.poll)
+            self.io=threading.Thread(target=self.loop,daemon=True);self.io.start()
+        def frame(self,m):
+            try:
+                st=fresh_header(self,m,.18)
+                ok(m.header.frame_id=='camera_link' and 'jpeg' in m.format.lower(),'FRAME')
+                if not self.ready:return
+                item=(m.header,clock()-(self.get_clock().now().nanoseconds-st)/1e9,bytes(m.data))
+                with contextlib.suppress(queue.Empty):self.q.get_nowait()
+                self.q.put_nowait(item)
+            except Exception:self.block('CAMERA_AGE')
+        def block(self,why):
+            self.pub.publish(message(String,dict(ok=False,reason=why,hazard=True,road=False,at=clock(),capture=clock())))
+        def loop(self):
+            try:
+                ok(read_packet(proc.stdout)[0].get('ready') is True,'WORKER_INIT')
+                self.results.put(('boot',))
+                while True:
+                    item=self.q.get()
+                    if item is None:break
+                    h,t,data=item
+                    if not age(t,clock(),.2):continue
+                    packet(proc.stdin,{},data)
+                    d,b=read_packet(proc.stdout)
+                    self.results.put(('result',h,t,d,b))
+            except Exception as exc:self.results.put(('error',type(exc).__name__))
+        def poll(self):
+            ok(proc.poll() is None and (self.ready or clock()-self.birth<90),'AI_WORKER_EXIT_OR_TIMEOUT')
+            if self.ready and clock()-self.last>.45:
+                self.block('AI_TIMEOUT');self.last=clock()
+            try:item=self.results.get_nowait()
+            except queue.Empty:return
+            if item[0]=='boot':
+                self.ready=True
+                (work/'model_ready').write_text('V8')
+                return
+            if item[0]=='error':raise ValueError("AI_IO_"+item[1])
+            _,h,t,d,frame=item
+            now=clock();self.last=now
+            if not age(t,now,.45):self.block('SLOW_FRAME');return
+            d.update(at=now,capture=t,latency=now-t)
+            self.pub.publish(message(String,d))
+            jpg=CompressedImage();jpg.header=h;jpg.data=frame;jpg.format='jpeg'
+            self.preview.publish(jpg)
+    try:spin_one(rclpy,AI8)
+    finally:
+        if proc.poll() is None:proc.terminate()
+        try:proc.wait(timeout=2)
+        except subprocess.TimeoutExpired:proc.kill();proc.wait()
+def test_ai():
+    import numpy as np,io
+    a=np.zeros((480,640),bool);a[:,100:540]=True
+    empty=np.zeros_like(a)
+    ok(risk(a,empty,[])['ok'],'AI_ROAD')
+    ok(not risk(empty,empty,[])['ok'],'AI_MISSING')
+    ok(risk(a,empty,[[310,96,445,395]])['reason']=='OBSTACLE','AI_BOX')
+    h=empty.copy();h[385,320]=True
+    ok(risk(a,h,[])['reason']=='POTHOLE','AI_POTHOLE')
+    a[:,300:318]=False
+    ok(risk(a,empty,[])['reason']=='AMBIGUOUS','AI_SPLIT')
+    f=io.BytesIO();packet(f,dict(test=3),b'jpeg');f.seek(0)
+    ok(read_packet(f)==({'test':3},b'jpeg'),'AI_PACKET')
+    print('PASS AI · mask giả lập, vùng rủi ro, giao thức ảnh')
+
+
+# Android is built on the operator's laptop using a temporary project copy.
+def patch_android(main, camera, sender):
+    def change(s,old,new,label):
+        ok(s.count(old)==1,'Mã Android khác V5 ở '+label+'. Chưa thay đổi dự án gốc.')
+        return s.replace(old,new,1)
+    for marker in ('// LIVE_PREVIEW_ACK_V5','"PREVIEW_ROUTE_V5" -> outcome == "PREVIEW_ROUTE_CONFIRMED"',
+                   'snapshot.child("route_id")','snapshot.child("motor_enabled")','snapshot.child("executed")',
+                   'complete(safe && valid && expected,'):
+        ok(marker in sender,'Thiếu xác nhận tuyến trong FirebaseCommandSender.kt')
+    for marker in ('LaunchedEffect(liveStartRouteId)','if (selectedTab == 1) selectedTab = 5 else onCancelPendingStart()',
+                   'onStartConsumed = { startRouteId = null }','onStop = { stopLivePreview() }',
+                   'liveRouteId == id && selectedPoint == destination','"waypoints" to newRoute.flatMap { listOf(it.latitude, it.longitude) }',
+                   'FirebaseCommandSender.sendAutoPreview("PREVIEW_ROUTE_V5", id)',
+                   'FirebaseCommandSender.sendAutoPreview("PREVIEW_STOP_V5", id)',
+                   'requestGeneration == previewRequestGeneration'):
+        ok(marker in main,'Không khớp MainActivity V5 ở '+marker[:40])
+    for marker in ('val launchRoute = remember','mutableStateOf(activeUrl == null)',
+                   'Lifecycle.Event.ON_PAUSE','onRelease = { view ->','if (!started && finishedUrl == url)',
+                   'LaunchedEffect(Unit) { if (launchRoute != null) onStartConsumed() }'):
+        ok(marker in camera,'Không khớp CameraPreviewScreen V5 ở '+marker[:40])
+    ok('AUTO_TAP_V8' not in main+camera,'Đã có mã V8. Hãy dùng mã gốc V5 làm đầu vào.')
+    main=change(main,'    private var pendingStartUntil = 0L',r'''    // AUTO_TAP_V8. Kept in RAM only. No durable START in Firebase.
+    private var tapKey8: String? = null
+    private var sentHash8: String? = null
+    private fun hex8(data: ByteArray): String = data.joinToString("") {
+        (it.toInt() and 255).toString(16).padStart(2, '0')
+    }
+    private fun hashRoute8(route: List<LatLng>): String {
+        val md = java.security.MessageDigest.getInstance("SHA-256")
+        val buf = java.nio.ByteBuffer.allocate(8).order(java.nio.ByteOrder.BIG_ENDIAN)
+        for (point in route) {
+            for (coord in doubleArrayOf(point.latitude, point.longitude)) {
+                buf.putDouble(0, if (coord == 0.0) 0.0 else coord)
+                md.update(buf.array())
+            }
+        }
+        return hex8(md.digest())
+    }
+    private fun routeId8(key: String, digest: String): String {
+        val bytes = ("GPSRobotV8/" + key + "/" + digest).toByteArray(Charsets.US_ASCII)
+        return hex8(java.security.MessageDigest.getInstance("SHA-256").digest(bytes)).take(32)
+    }
+    private var pendingStartUntil = 0L''','biến trạng thái')
+    for anchor in ('    private fun clearPlannedRoute() {','    private fun stopLivePreview() {'):
+        main=change(main,anchor,anchor+'\n        tapKey8 = null\n        sentHash8 = null',anchor)
+    main=change(main,'                        val id = java.util.UUID.randomUUID().toString().replace("-", "")','''                        val key8 = java.util.UUID.randomUUID().toString().replace("-", "")
+                        val digest8 = hashRoute8(newRoute)
+                        val id = routeId8(key8, digest8)''','mã tuyến')
+    main=change(main,'''                                        confirmedPoint = if (success) destination else null
+                                        robotStatus = message''','''                                        val matched8 = success && hashRoute8(plannedRoute) == digest8
+                                        tapKey8 = if (matched8) key8 else null
+                                        sentHash8 = if (matched8) digest8 else null
+                                        confirmedPoint = if (matched8) destination else null
+                                        robotStatus = if (matched8) "V8 · Đã xác nhận " + digest8.take(6) +
+                                            ". Kiểm tra đường trống. Bấm START một lần để chạy AUTO khi LIVE."
+                                            else if (success) "Tuyến đã thay đổi. Xác nhận lại." else message''','ACK')
+    begin='                    onStart = {\n                        val id = liveRouteId'
+    end='                    onPause = { stopLivePreview() },'
+    ok(main.count(begin)==main.count(end)==1,'Sai khối START bản đồ V5')
+    a=main.index(begin);b=main.index(end,a)
+    ok('"PREVIEW_START_V5"' in main[a:b] and 'val destination = confirmedPoint' in main[a:b] and b-a<1800,'Không nhận ra START V5')
+    main=main[:a]+r'''                    onStart = {
+                        val id = liveRouteId
+                        val destination = confirmedPoint
+                        val key8 = tapKey8
+                        val hash8 = sentHash8
+                        if (!previewMode || id == null || destination == null || destination != selectedPoint ||
+                            key8 == null || hash8 == null || plannedRoute.size !in 2..1000 ||
+                            hashRoute8(plannedRoute) != hash8 || routeId8(key8, hash8) != id ||
+                            startRouteId != null || isFinishing || isDestroyed || !hasWindowFocus() ||
+                            com.google.firebase.auth.FirebaseAuth.getInstance().currentUser == null) {
+                            robotStatus = "V8 · Cần xác nhận lại tuyến LIVE"
+                        } else {
+                            previewRequestGeneration++
+                            tapKey8 = null
+                            sentHash8 = null
+                            confirmedPoint = null
+                            val until8 = android.os.SystemClock.elapsedRealtime() + 8000L
+                            startRouteId = "$id.$hash8.$key8.$until8"
+                            robotStatus = "Đã dùng START. Xem trạng thái xe ở Camera. Muốn chạy lại hãy xác nhận tuyến mới."
+                        }
+                        false // LaunchedEffect owns the one tab switch
+                    },
+'''+main[b:]
+    main=change(main,'5 -> CameraPreviewScreen(liveStartRouteId, onStartConsumed)',
+                '5 -> CameraPreviewScreen(liveStartRouteId, onStartConsumed, onStop)','mở Camera')
+    main=change(main,'LIVE: START kiểm tra AUTO; động cơ AUTO đang khóa','V8 · START một lần để chạy AUTO khi LIVE','nhãn V5')
+    main=change(main,'                    } else {\n\n                        Row(\n                            horizontalArrangement =\n                                Arrangement.spacedBy(6.dp)\n                        ) {\n\n                            Button(\n                                onClick = onStart',
+        '''                    } else {
+                        Text("V8 · START một lần. Xe có thể tự chạy khi LIVE.", fontSize = 12.sp)
+                        Row(
+                            horizontalArrangement =
+                                Arrangement.spacedBy(6.dp)
+                        ) {
+                            Button(
+                                onClick = onStart''','cảnh báo START')
+    main=main.replace('Xem thử GPS V4 + IMU V2','GPSRobot V8 · GPS + IMU')
+    main=main.replace('MẤT GPS / GPS KHÔNG ĐẠT — MANUAL DRY. Nhả nút rồi nhấn lại; không tự chạy AUTO.',
+                      'Cảnh báo GPS. Kiểm tra xe và báo trạng thái ở Camera.')
+    main=main.replace(' · PREVIEW, động cơ khóa',' · Xem trạng thái điều khiển V8 ở Camera')
+    camera=change(camera,'fun CameraPreviewScreen(startRouteId: String? = null, onStartConsumed: () -> Unit = {}) { // MAP_START_V5',
+        '''fun CameraPreviewScreen(startRouteId: String? = null, onStartConsumed: () -> Unit = {},
+    onAutoStop: () -> Unit = {}) { // AUTO_TAP_V8''','tham số Camera')
+    camera=change(camera,'val launchRoute = remember { startRouteId?.takeIf { it.matches(Regex("[0-9a-f]{32}")) } }',
+        '''val launchRoute = remember { startRouteId?.takeIf {
+        it.matches(Regex("[0-9a-f]{32}[.][0-9a-f]{64}[.][0-9a-f]{32}[.][0-9]{1,18}"))
+    } }''','dữ liệu START')
+    camera=change(camera,'    val lifecycle = remember(context) { cameraLifecycle(context) }',
+        '''    val lifecycle = remember(context) { cameraLifecycle(context) }
+    val cancelled8 = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
+    val currentStop8 by rememberUpdatedState(onAutoStop)
+    fun cancel8() {
+        if (launchRoute != null && cancelled8.compareAndSet(false, true)) {
+            currentView?.evaluateJavascript("if(typeof stop==='function')stop();", null)
+            currentStop8()
+        }
+    }''','dừng khi đổi màn hình')
+    camera=change(camera,'onDispose { lifecycle?.removeObserver(observer) }','onDispose { cancel8()\n            lifecycle?.removeObserver(observer) }','thoát tab')
+    camera=change(camera,'                message = "Đã dừng camera khi rời ứng dụng"',
+        '                cancel8()\n                message = "Đã yêu cầu dừng khi rời ứng dụng"','rời App')
+    camera=change(camera,'                message = "Đã đóng camera"',
+        '                cancel8()\n                message = "Đã đóng camera"','đóng Camera')
+    camera=change(camera,'settings.javaScriptEnabled = true','keepScreenOn = true\n                            settings.javaScriptEnabled = true','WebView')
+    camera=change(camera,'''                                            view.evaluateJavascript("document.getElementById('start')?.click(); if(typeof requestMapAuto==='function')requestMapAuto('$id');", null)''',r'''                                            val parts8 = id.split('.')
+                                            val left8 = (parts8[3].toLongOrNull() ?: 0L) - android.os.SystemClock.elapsedRealtime()
+                                            val shown8 = view.isShown && view.hasWindowFocus() &&
+                                                view === currentView && view.url == url && activeUrl == url &&
+                                                lifecycle?.currentState == Lifecycle.State.RESUMED
+                                            if (!cancelled8.get() && shown8 && left8 in 1L..8000L) {
+                                                val script8 = "typeof startFromMap8==='function' && startFromMap8('" +
+                                                    parts8[0] + "','" + parts8[1] + "','" + parts8[2] + "'," + left8 + ")"
+                                                view.evaluateJavascript(script8) { result8 ->
+                                                    if (result8 != "true" && currentView === view && !cancelled8.get()) {
+                                                        cancel8()
+                                                        activeUrl = null
+                                                        message = "Không nhận được START V8. Kiểm tra phiên Ubuntu rồi xác nhận lại."
+                                                    }
+                                                }
+                                            } else {
+                                                cancel8()
+                                                activeUrl = null
+                                                message = "START đã hết hạn hoặc App mất tiêu điểm. Xác nhận tuyến mới."
+                                            }''','lệnh Camera')
+    camera=camera.replace('Text("ĐÓNG CAMERA", fontSize = 12.sp)',
+        'Text(if (launchRoute != null) "STOP · ĐÓNG CAMERA" else "ĐÓNG CAMERA", fontSize = 12.sp)')
+    camera=camera.replace('C920 · WebRTC · LIVE có liên động','GPSRobot V8 · C920 · WebRTC')
+    ok('requestMapAuto(' not in camera and '"PREVIEW_START_V5"' not in main and
+       main.count('startRouteId = "$id.')==1 and camera.count('startFromMap8(')==1,'Mã START bị trùng hoặc còn sót')
+    return main,camera
+
+
+def make_app(install=False,check=False):
+    import shutil,tempfile,zipfile
+    os.umask(0o077)
+    root=HOME/'AndroidStudioProjects/GPSRobot'
+    folder=Path('app/src/main/java/com/example/gpsrobot')
+    targets=['MainActivity.kt','CameraPreviewScreen.kt','FirebaseCommandSender.kt']
+    for p in [root/'gradlew']+[root/folder/n for n in targets]:
+        ok(p.is_file(),'Thiếu '+str(p))
+    orig=[(root/folder/n).read_text(encoding='utf-8') for n in targets]
+    patched=patch_android(*orig)
+    print('APP V8 · khớp các đoạn V5 cần sửa. Mã nguồn gốc không đổi.',flush=True)
+    if check:return
+    # Build without editing the Android project. Do not copy old build output.
+    env=os.environ.copy()
+    if not env.get('JAVA_HOME'):
+        for path in (HOME/'android-studio/jbr',Path('/opt/android-studio/jbr'),Path('/snap/android-studio/current/jbr')):
+            if (path/'bin/java').is_file():
+                env['JAVA_HOME']=str(path)
+                break
+    with tempfile.TemporaryDirectory(prefix='GPSRobot_V8_') as td:
+        copy=Path(td)/'GPSRobot'
+        shutil.copytree(root,copy,ignore=shutil.ignore_patterns(
+             '.git','.idea','.gradle','.kotlin','.cxx','build','*.apk','*.aab','*.bak','*.bak_*','*.backup_*','captures'))
+        for name,body in zip(targets,patched):
+            file=copy/folder/name
+            ok(not file.samefile(root/folder/name),'Bản sao liên kết tới mã nguồn gốc')
+            file.write_text(body,encoding='utf-8')
+        print('Đang tạo APK debug V8 từ bản sao dự án Android…',flush=True)
+        subprocess.run(['bash','gradlew',':app:assembleDebug','--console=plain','--no-build-cache'],
+                       cwd=copy,env=env,timeout=1200,check=True)
+        apk=copy/'app/build/outputs/apk/debug/app-debug.apk'
+        ok(apk.is_file() and zipfile.is_zipfile(apk),'Không thấy APK hợp lệ')
+        with zipfile.ZipFile(apk) as z:
+            ok('AndroidManifest.xml' in z.namelist() and z.testzip() is None and
+               any(b'startFromMap8(' in z.read(n) for n in z.namelist() if re.fullmatch(r'classes\d*\.dex',n)),
+               'APK thiếu mã START V8')
+        out=SELF.parent/('GPSRobot_V8_'+time.strftime('%Y%m%d_%H%M%S')+'_'+secrets.token_hex(2)+'.apk')
+        with out.open('xb') as dst,apk.open('rb') as src:shutil.copyfileobj(src,dst)
+        ok(sha(out)==sha(apk),'Lỗi sao chép APK')
+    print('APK V8 đã tạo tại',out,flush=True)
+    if not install:return
+    candidates=[shutil.which('adb')]
+    for name in ('ANDROID_HOME','ANDROID_SDK_ROOT'):
+        if env.get(name):candidates.append(str(Path(env[name])/'platform-tools/adb'))
+    candidates.append(str(HOME/'Android/Sdk/platform-tools/adb'))
+    adb=next((s for s in candidates if s and os.access(s,os.X_OK)),None)
+    ok(adb,'Thiếu ADB. Cài thủ công APK ở đường dẫn trên.')
+    devices=subprocess.check_output([adb,'devices','-l'],text=True,timeout=20).splitlines()
+    devices=[s.split() for s in devices if s.strip() and not s.startswith(('List of devices','*'))]
+    ok(len(devices)==1 and len(devices[0])>=2 and devices[0][1]=='device' and
+       not devices[0][0].startswith('emulator-'),'Chưa cài. Cắm đúng một điện thoại USB, cho phép gỡ lỗi hoặc cài APK thủ công.')
+    # -d restricts installation to a USB device. Never uninstall on signature mismatch.
+    result=subprocess.run([adb,'-d','install','-r',str(out)],capture_output=True,text=True,timeout=180)
+    print(result.stdout.strip(),result.stderr.strip(),flush=True)
+    ok(result.returncode==0 and 'Success' in result.stdout.splitlines(),
+       'Chưa xác nhận cài đặt. Không gỡ App hiện có. Kiểm tra USB và chữ ký APK.')
+    print('ĐÃ CÀI APP V8 · dùng chung cho bản thường và AI.',flush=True)
+
+
+
+def ground_source(path):
+    # Reuse original on-exit handlers, node/device/Tailscale preflight and C920.
+    source=path.read_text()
+    ok(sha(path)=='23dfdeb308d960ed67408e197fee13a2f1e4f26bd040859eb54a0140c1b84f7f','GROUND4 source differs')
+    def replace(a,b):
+        nonlocal source
+        ok(source.count(a)==1,'GROUND4 signature change')
+        source=source.replace(a,b)
+    script=repr(str(SELF))
+    replace("process('manual-mode-manager', VISION/'gpsrobot_manual_mode_manager_speed_s2.py')",
+            "process('manual-mode-manager', "+script+", extra=['--child-v8','manager'])")
+    replace("process('esp32-serial', BRIDGE, extra=['--ros-args'",
+            "process('esp32-serial', "+script+", extra=['--child-v8','bridge','--ros-args'")
+    replace("process('webrtc-manual', VISION/'gpsrobot_webrtc_server_speed_s2.py', PYTHON)",
+            "process('webrtc-manual', "+script+", PYTHON, ['--child-v8','video'])")
+    replace("AUTO isolated","V8 supervised | no motion on boot")
+    compile(source,"ground_v8.launch.py","exec")
+    return source
+def ground_env(env,live):
+    return dict(env,GPSROBOT_MANUAL_GROUND='1',GPSROBOT_MANUAL_GROUND_LIVE='1' if live else '0',
+                GPSROBOT_MANUAL_INTEGRATION='1',GPSROBOT_MANUAL_STAND_TEST='0',
+                GPSROBOT_BENCH_MOTORS='0',GPSROBOT_HEADING_STAND_TEST='0',GPSROBOT_RVIZ='0',
+                GPSROBOT_SPEED_STAGE='4')
+def child(role,args):
+    work=Path(os.environ['V8_WORK'])
+    ok(work.parent==ROOT/'logs' and work.is_dir() and work.stat().st_uid==os.getuid()
+       and not work.stat().st_mode&0o077 and work.name.startswith('AUTO_V8_'),'Invalid work path')
+    ok(sha(SELF)==os.environ['V8_SHA'] and os.environ['ROS_DOMAIN_ID']=='77','Unexpected launcher')
+    ok(Path('/proc',os.environ['V8_PARENT']).is_dir(),'No launcher')
+    if role=='bridge':return run_bridge(args)
+    ok(not args,'Unexpected ROS arguments')
+    if role=='manager':return run_manager(work)
+    if role=='video':return run_video()
+    if role=='gps':return run_gps()
+    if role=='rpp':return run_rpp()
+    if role=='firebase':return run_firebase()
+    if AI and role=='ai':return run_ai(work)
+    raise ValueError('Unknown role')
+def cold_start(v6,plan):
+    nodes=[n for n in v6.ros_nodes() if n.startswith("/gpsrobot") or n=='/rviz']
+    ok(not nodes,"Dừng phiên trước bằng Ctrl+C. Đang thấy "+', '.join(nodes))
+    paths={Path(e['file']).resolve() for e in plan['entries']}
+    paths.update(p.resolve() for p in v6.dependency_paths() if p.suffix=='.py')
+    for p in v6.proc_inventory():
+        if p["exe"]==v6.EKF_EXE.resolve() or any(v6.resolve_arg(a,p["cwd"]) in paths for a in p['argv']):
+            raise ValueError("Còn tiến trình của dự án, PID "+str(p['pid']))
+    ports=[ident(p) for p in DEVICES]
+    ok(len(set(x[3] for x in ports))==4,"Sai liên kết USB, thiết bị trùng")
+    # Another serial terminal can hold the port without creating any ROS node.
+    targets={port[3]:p for port,p in zip(ports,DEVICES)}
+    for p in Path('/proc').iterdir():
+        if not p.name.isdigit() or p.name==str(os.getpid()):continue
+        try:
+            if p.stat().st_uid!=os.getuid():continue
+            for fd in (p/'fd').iterdir():
+                try:info=fd.stat()
+                except OSError:continue
+                if stat.S_ISCHR(info.st_mode) and info.st_rdev in targets:
+                    raise ValueError(targets[info.st_rdev]+' đang được dùng bởi PID '+p.name)
+        except OSError:continue
+    ok(WEBPY.is_file(),"Thiếu "+str(WEBPY))
+    return ports
+def verify_versions(plan):
+    # Check the baseline including the post-warm-repair GNSS variant. These
+    # values are local source fingerprints only. No user login is stored.
+    bykey={e['key']:e for e in plan['entries']}
+    for k,h in BASE_HASHES.items():
+        if k not in bykey:
+            ok(k in ('wheel_legacy','local_legacy','local_trial'),'Thiếu node '+k)
+            continue
+        allowed=[h]
+        if k=='gnss':allowed.append('b0c52abe0b754a3fd9db1dfeea67fad4e3df9772611df5214fb5140ddb82bb09')
+        ok(bykey[k]['sha256'] in allowed,'Khác bản đã đọc '+k)
+    for p,h in plan['dependencies'].items():
+        ok(KNOWN_DEPS.get(Path(p).name)==h,'Khác mã nguồn '+Path(p).name)
+    ok(bykey['gnss']['gnss_sha256']=='1af5cbaf124a1cc6a0ddd231981d3be8e1386f811ca9b9f9b62c181f760a26aa','Khác parser BESTNAVA V4')
+    ok(bykey['heading']['cmd'][3:]==['--run'],'Heading arguments')
+    for e in plan['entries']:
+        if e.get('kind')=='python':ok(e['cmd'][0]==SYS,'Python khác manifest gốc')
+    return bykey
+
+def describe(d):
+    def f(x):return f'{x:.2f}' if finite(x) else '–'
+    e,n=d['sigma']
+    reason=d['reason']
+    if d.get('odom_note'):reason+=' · '+d['odom_note']
+    if reason=='WAIT_VIDEO_RELEASE':reason='ROUTE_OK · chờ START trên bản đồ V8 và video'
+    if reason in ('WAIT_NEW_ROUTE','APP_STOP_OR_NEW_COMMAND','NEW_ROUTE_REQUIRED','ROUTE_LEASE_EXPIRED',
+                  'CLOUD_UNCONFIRMED','APP_STOP','ROUTE_ACK_TIMING'):reason+=' · xác nhận tuyến mới'
+    if reason=='WAIT_IMU_BIAS':reason+=' · giữ xe đứng yên ít nhất 20 giây'
+    if reason=='GPS_SIGMA_HIGH':reason+=' · kiểm tra tầm nhìn bầu trời của anten'
+    if reason=='CHECK_FIRST_DIRECTION':reason+=' · kiểm tra chiều xe và đoạn đầu tuyến'
+    if reason=='AI_NO_ROAD':reason+=' · kiểm tra hình và góc C920'
+    if reason=='START_DISTANCE':reason+=' · cần điểm đầu cách GPS hiện tại tối đa 3 m'
+    ai='AI '+str(d.get('ai_state'))+' '+str(d['edge_rows'])+'/4 · Δω '+f(d['ai_dw'])
+    print(f"{d['mode']} | {reason} | TƯƠNG ĐỐI | {d['fix'] or d['gps']} σ {f(e)}/{f(n)} m | "
+          f"đầu {f(d['start_dist'])} m · tuyến {f(d['length'])} m · còn {f(d['remaining'])} m | "
+          f"v {f(d['v'])} ω {f(d['w'])} | {ai} | {d['stop']}",flush=True)
+
+def shutdown_stack(v6,work):
+    # Remove the drive lease first. Let ROS launch notify its own children once,
+    # allowing a STOP and GSV restore before escalating to only our process groups.
+    with contextlib.suppress(OSError):(work/'alive').unlink(missing_ok=True)
+    time.sleep(.16)
+    cohort=sorted(reversed(v6.CHILDREN),key=lambda row:row[0]!='ground')
+    for k,p,grouped in cohort:
+        if p.poll() is not None:continue
+        try:
+            if grouped and k!='ground':os.killpg(p.pid,signal.SIGINT)
+            else:p.send_signal(signal.SIGINT)
+        except ProcessLookupError:pass
+    for timeout in (6.,3.):
+        limit=clock()+timeout
+        while clock()<limit and any(p.poll() is None for _,p,_ in cohort):time.sleep(.1)
+        for k,p,grouped in cohort:
+            if p.poll() is not None:continue
+            try:
+                if grouped:os.killpg(p.pid,signal.SIGTERM)
+                else:p.terminate()
+            except ProcessLookupError:pass
+    for k,p,_ in cohort:
+        if p.poll() is None:print('Chưa xác nhận thoát',k,'PID',p.pid,flush=True)
+def start(opts):
+    if os.environ.get('V8_ROS_READY')!='1' or os.environ.get('ROS_DISTRO')!='jazzy':
+        ok(Path('/opt/ros/jazzy/setup.bash').is_file(),'Chạy file trên Ubuntu đã cài ROS 2 Jazzy của xe')
+        os.execv('/bin/bash',['/bin/bash','-c',
+            'set -e; source /opt/ros/jazzy/setup.bash; export V8_ROS_READY=1 ROS_DOMAIN_ID=77; exec /usr/bin/python3 -u "$@"',
+            'gpsrobot_v8',str(SELF),*sys.argv[1:]])
+    os.environ['ROS_DOMAIN_ID']='77'
+    os.umask(0o077)
+    ok(V6.is_file() and sha(V6)=='a795d95613093b4c620cd1cd6cd2855aef4ab54bb4db6854a33dfc44146c4007','Không đúng ONE_LAUNCH V6 đã gửi')
+    v6=load('_v6',V6)
+    v6.environment()
+    lock=(ROOT/'launch/.auto_v7.lock').open('a')
+    try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:raise ValueError('Đã có phiên V7 hoặc V8')
+    plan=v6.validate_plan(json.loads(v6.MANIFEST.read_text()))
+    verify_versions(plan)
+    origin=obj((ROOT/'localization/enu_origin_v3_trial.json').read_text())
+    ok(finite(origin.get('lat'),origin.get('lon')) and abs(origin['lat'])<90 and abs(origin['lon'])<=180,'ENU origin')
+    origin_hash=sha(ROOT/'localization/enu_origin_v3_trial.json')
+    patched=ground_source(ROOT/'launch/gpsrobot_manual_speed_s2.launch.py')
+    if AI:models()
+    tests(offline=False)
+    ports=cold_start(v6,plan)
+    print('\nGPSRobot V8  '+('C920 + AI' if AI else 'C920 nguyên bản, không AI'))
+    live=opts.relative_live
+    print('TƯƠNG ĐỐI · sân kín trống, có người giám sát và ngắt khẩn độc lập. Tắt nguồn động lực khi khởi động.')
+    print('Đặt mũi xe cùng chiều đoạn đầu. Đích tương đối có thể lệch ghim GPS. Không lái MANUAL.')
+    print('Giữ xe đứng yên ít nhất 20 giây để IMU tự cân chỉnh. Không chạm bánh xe.')
+    if live:
+        print('LIVE · chờ ROUTE_OK sau khi xác nhận tuyến mới. START trên bản đồ V8, giữ tab Camera. STOP để hủy.')
+        if not opts.keep_gsv:print('Tạm dừng GSV 1 Hz khi phát hiện dồn dữ liệu. Không lưu cấu hình.')
+    else:print('DRY · khóa chuyển động. Xác nhận tuyến mới trên App và chờ DRY_ROUTE_OK.')
+    work=ROOT/'logs'/('AUTO_V8_'+('AI_' if AI else 'STD_')+time.strftime('%Y%m%d_%H%M%S')+'_'+secrets.token_hex(3))
+    work.mkdir(mode=0o700,parents=True)
+    print('Nhật ký',work,flush=True)
+    launch=work/'ground_v8.launch.py';launch.write_text(patched)
+    env=dict(os.environ,V8_WORK=str(work),V8_SHA=sha(SELF),V8_PARENT=str(os.getpid()),
+             V8_GSV='yes' if live and not opts.keep_gsv else 'no',PYTHONDONTWRITEBYTECODE='1')
+    env.pop('GPSROBOT_V4_CALIBRATION_SESSION',None)
+    signal.signal(signal.SIGINT,v6.shutdown);signal.signal(signal.SIGTERM,v6.shutdown)
+    signal.signal(signal.SIGHUP,v6.shutdown)
+    def healthy():
+        if v6.STOP:raise KeyboardInterrupt
+        for k,p,_ in v6.CHILDREN:
+            ok(p.poll() is None,'Dừng do tiến trình thoát '+k+' · xem '+str(work/(k+'.log')))
+        for path,x in zip(DEVICES,ports):
+            ok(ident(path)==x,'USB đổi hoặc mất '+path)
+    def spawn(k,cmd,environment,cwd,interactive=False):
+        print('Đang mở',k,'· đăng nhập theo V6' if interactive else '',flush=True)
+        if interactive:
+            p=subprocess.Popen(cmd,env=environment,cwd=cwd)
+        else:
+===== SELF TEST =====
+def test_relative(core):
+    import numpy as np
+    # Synthetic camera geometry, never published to ROS.
+    def road(offset=0,full=False):
+        a=np.zeros((480,640),bool)
+        if full:a[:]=True
+        else:a[:,120+offset:520+offset]=True
+        return dict(risk(a,np.zeros_like(a),[]),at=30.02,capture=30.)
+    track=dict(preview_v=.10,preview_w=0.,state='TRACK',deviation_m=0.,remaining_m=3.)
+    plus=vision_command(track,road(-60),30.05)
+    minus=vision_command(track,road(60),30.05)
+    ok(0<plus[1]<=.025 and -.025<=minus[1]<0 and plus[0][0]==minus[0][0]==.1,'VISION_SIGN')
+    ok(vision_command(track,road(full=True),30.05)==((.1,0.),0.),'VISION_CLIPPED')
+    for state in ('WAIT_STOP','BRAKE_GOAL','BRAKE_CORNER'):
+        ok(vision_command(dict(track,state=state),road(-60),30.05)==(ZERO,0.),'BRAKE_OVERRIDE')
+    for bad in (dict(road(),hazard=True),dict(road(),capture=29.),dict(road(),road=False),
+                dict(road(),centers=[]),dict(road(),edges=[1]*4)):
+        try:vision_command(track,bad,30.05)
+        except ValueError:continue
+        raise ValueError('BAD_CAMERA_ALLOWED')
+    gps=dict(valid=True,reason='ENU_PREVIEW',epoch_ready=True,transport_revision='V8',
+             transport_version='GNSS_FRESHNESS_V1',doppler_valid=True,doppler_sd=.0145,
+             speed=.0023,x=17.48,y=.10,sigma_e=1.2292,sigma_n=1.3133,
+             sample_monotonic_s=100.,gnss_epoch_s=12345.,epoch_lag_growth_s=.022)
+    for kind in ('SINGLE','PPP_CONVERGING','PPP'):
+        g=dict(gps,position_type=kind)
+        ok(validate_gps(g,100.10) and not validate_gps(g,100.40),'GNSS_FRESHNESS')
+        ok(not validate_gps(dict(g,valid=False),100.1),'GNSS_INVALID')
+    ok(map_start_distance(dict(map_start=[17.48,2.557]),g)<MAX_START,'START_NEAR')
+    ok(map_start_distance(dict(map_start=[17.48,4.]),g)>MAX_START,'START_FAR')
+    def transform(x,y,angle,x0,y0):
+        return (x0+x*math.cos(angle)-y*math.sin(angle),y0+x*math.sin(angle)+y*math.cos(angle))
+    paths=[[(0.,0.),(11.48,0.)],[(0.,0.),(12.38788572,0.)],
+           [(0.,0.),(5.,0.),(5.,6.48)],[(0.,0.),(5.,0.),(5.,-6.48)]]
+    for n,pts in enumerate(paths):
+        angle=wrap(1.19*n-2.4)
+        raw=[transform(x,y,angle,28.,-9.) for x,y in pts]
+        plan,theta=relative_route(core,raw)
+        ok(abs(wrap(theta-angle))<1e-9 and math.dist(plan.p[-1],pts[-1])<1e-8,'ROUTE_ROTATION')
+        anchor=(21.,-3.,3.10)
+        x,y,yaw,v,w=0.,0.,0.,0.,0.
+        ctl=core.Controller()
+        view=road(0)
+        for i in range(2600):
+            lx,ly=transform(x,y,anchor[2],*anchor[:2])
+            local=dict(x=lx,y=ly,yaw=wrap(yaw+anchor[2]),v=v,w=w)
+            v0,w0,state=relative_step(ctl,plan,relative_pose(local,anchor),.1)
+            if state=='ARRIVED':
+                ok(v0==w0==v==w==0. and math.dist((x,y),pts[-1])<=core.GOAL_TOL,'RELATIVE_STOP')
+                break
+            r=dict(state=state,preview_v=v0,preview_w=w0,deviation_m=ctl.deviation,remaining_m=ctl.remaining)
+            (v,w),_=vision_command(r,view,30.05)
+            x+=.1*v*math.cos(yaw+.05*w)
+            y+=.1*v*math.sin(yaw+.05*w)
+            yaw=wrap(yaw+.1*w)
+        else:raise ValueError('RELATIVE_TIMEOUT')
+    ok(relative_step(core.Controller(),plan,[0.,.90,0.,0.,0.],.1)[2]=='DEVIATION','RELATIVE_OFF_ROUTE')
+    print('PASS RELATIVE · 4 tuyến giả lập 11,48–12,39 m, quay hệ trục, rẽ trái/phải, dừng, AI chỉnh lái và báo lỗi')
+
+def test_pose_variances(offline):
+    ok(pose_variances([0.1]*36)==(.1,.1,.1),'TEST_ODOM_FLOAT')
+    for bad in (-1.,float('nan'),float('inf'),True,'0.1'):
+        cv=[.1]*36
+        cv[7]=bad
+        try:pose_variances(cv)
+        except ValueError:continue
+        raise ValueError('TEST_ODOM_COV_REJECTION')
+    if offline:
+        try:import numpy as np
+        except ImportError:return
+        cv=np.full(36,.1,dtype=np.float64)
+        ok(pose_variances(cv)==(.1,.1,.1),'TEST_ODOM_NUMPY')
+        print('PASS ODOM · mẫu thử NumPy float64, kiểm tra phương sai.')
+    else:
+        # Test the actual installed ROS message binding without publishing.
+        from nav_msgs.msg import Odometry
+        cv=Odometry().pose.covariance
+        sample=pose_variances(cv)
+        ok(all(type(x) is float for x in sample),'TEST_ODOM_ROS')
+        kind=type(cv[0])
+        print('ODOM ROS · mẫu thử',kind.__module__+'.'+kind.__name__,
+              '· bản cũ',('nhận' if finite(cv[0]) else 'loại'),
+              '· bản sửa nhận. Đang chờ dữ liệu thật.',flush=True)
+
+def tests(offline=True):
+    test_pose_variances(offline)
+    test_tap8()
+    test_ppp_bestnav()
+    a=EpochGate()
+    for i in range(41):a.observe(12000+i*.1,20+i*.1)
+    ok(a.ready and not a.quiet(24.1) and a.quiet(24.351),'GPS_START')
+    ok(not a.observe(12004,24.38)[0] and not a.ready,'GPS_DUPLICATE')
+    ok(not a.observe(12002,24.4)[0],'GPS_REVERSED')
+    ok(not a.observe(12004.1,25.)[0],'GPS_BACKLOG')
+    ok(state_line('STATE,mode=0,count1=2,count2=-1,pwm1=0,pwm2=0,rpm1=0,rpm2=0')[3],'STATE')
+    ok(not validate_gps({},1.),'BAD_DATA')

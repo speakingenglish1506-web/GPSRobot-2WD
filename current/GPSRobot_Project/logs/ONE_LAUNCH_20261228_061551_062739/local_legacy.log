@@ -1,0 +1,2 @@
+[ERROR] [1798456570.347532173] [gpsrobot_ekf_local]: Failed to meet update rate! Took 0.31730897099999999522seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ERROR] [1798456580.021432876] [gpsrobot_ekf_local]: Failed to meet update rate! Took 0.32454321099999999811seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.

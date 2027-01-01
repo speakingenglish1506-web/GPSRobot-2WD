@@ -1,0 +1,1041 @@
+===== DISTANCE CONTROLLER V4 =====
+#!/usr/bin/env python3
+import csv
+import os
+import json
+import math
+import time
+import uuid
+from datetime import datetime
+from pathlib import Path
+
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from std_msgs.msg import String
+from sensor_msgs.msg import CompressedImage
+
+
+class CalibrationV3(Node):
+    def __init__(self):
+        super().__init__('encoder_calibration_v3')
+
+        self.session = os.environ['GPSROBOT_V4_CALIBRATION_SESSION']
+        self.speed_centi = 30
+        self.seq = 0
+        self.press = 0
+        self.imu = None
+        self.state = None
+        self.imu_rx = 0.0
+        self.state_rx = 0.0
+        self.camera_rx = 0.0
+        self.fault = None
+        self.generation = None
+
+        self.pub = self.create_publisher(
+            String,
+            '/gpsrobot/control/manual_speed_request_v1', 10
+        )
+
+        self.stop_pub = self.create_publisher(
+            String, '/gpsrobot/control/stop_request', 10
+        )
+
+        self.create_subscription(
+            String, '/gpsrobot/real/imu_status',
+            self.on_imu, 10
+        )
+
+        self.create_subscription(
+            String, '/gpsrobot/real/esp32_status',
+            self.on_state, 10
+        )
+
+        self.create_subscription(
+            String, '/gpsrobot/control/manual_guard',
+            self.on_guard, 10
+        )
+
+        self.create_subscription(
+            CompressedImage,
+            '/gpsrobot/camera/image_raw/compressed',
+            self.on_camera, qos_profile_sensor_data
+        )
+
+    def on_camera(self, msg):
+        self.camera_rx = time.monotonic()
+
+    def on_imu(self, msg):
+        try:
+            self.imu = json.loads(msg.data)
+            self.imu_rx = time.monotonic()
+        except Exception:
+            self.imu = None
+
+    def on_state(self, msg):
+        if msg.data.startswith(
+            ('FAULT', 'ERR', 'WATCHDOG')
+        ):
+            self.fault = msg.data
+
+        if msg.data.startswith('STATE,'):
+            self.state = dict(
+                x.split('=', 1)
+                for x in msg.data.split(',')[1:]
+                if '=' in x
+            )
+            self.state_rx = time.monotonic()
+
+    def on_guard(self, msg):
+        try:
+            data = json.loads(msg.data)
+            if data.get('session') == self.session:
+                self.fault = data.get(
+                    'reason', 'MANUAL GUARD STOP'
+                )
+        except Exception:
+            self.fault = 'Invalid guard feedback'
+
+    def send(self, direction='STOP', released=True):
+        self.seq += 1
+        msg = String()
+        msg.data = json.dumps({
+            'session': self.session,
+            'seq': self.seq,
+            'press': self.press,
+            'dir': direction,
+            'released': released,
+            'speed': 8 if direction == 'STOP' else self.speed_centi,
+            'turn': 40,
+            'stamp_ns': time.monotonic_ns()
+        })
+        self.pub.publish(msg)
+
+    def spin_for(self, duration):
+        end = time.monotonic() + duration
+        while time.monotonic() < end and rclpy.ok():
+            rclpy.spin_once(self, timeout_sec=0.01)
+
+    def check(self):
+        now = time.monotonic()
+
+        if self.fault:
+            raise RuntimeError(self.fault)
+
+        if self.imu is None:
+            raise RuntimeError('No IMU')
+
+        if self.imu.get('valid') is not True:
+            raise RuntimeError('IMU invalid')
+
+        if self.imu.get('hold') is not False:
+            raise RuntimeError('IMU HOLD')
+
+        if now - self.imu_rx > 0.25:
+            raise RuntimeError('IMU timeout')
+
+        stamp = float(self.imu['sample_monotonic_s'])
+        yaw = float(self.imu['yaw_relative_rad'])
+        rate = float(self.imu['yaw_rate_rad_s'])
+
+        if not all(math.isfinite(x)
+                   for x in (stamp, yaw, rate)):
+            raise RuntimeError('IMU nonfinite')
+
+        if not 0 <= now - stamp <= 0.25:
+            raise RuntimeError('IMU stale')
+
+        if self.generation is not None:
+            if self.imu['generation'] != self.generation:
+                raise RuntimeError('IMU reset')
+
+        if now - self.camera_rx > 0.5:
+            raise RuntimeError('Camera timeout')
+
+        if self.state is None or now-self.state_rx > 1.5:
+            raise RuntimeError('ESP32 status timeout')
+
+    def stop(self):
+        for _ in range(10):
+            self.send('STOP')
+            self.spin_for(0.05)
+
+    def emergency_stop(self):
+        msg = String()
+        msg.data = 'ENCODER_V3_ABORT'
+        self.stop_pub.publish(msg)
+        self.stop()
+
+    def idle(self):
+        return (
+            self.state is not None
+            and int(self.state['mode']) == 0
+            and int(self.state['pwm1']) == 0
+            and int(self.state['pwm2']) == 0
+        )
+
+
+def main():
+    rclpy.init()
+    node = CalibrationV3()
+
+    path = Path.home() / 'GPSRobot_Project/calibration'
+    file = path / (
+        'encoder_v4_3m_' +
+        datetime.now().strftime('%Y%m%d_%H%M%S') +
+        '.csv'
+    )
+
+    try:
+        node.spin_for(3)
+        node.check()
+
+        if not node.idle():
+            raise RuntimeError('ESP32 not IDLE')
+
+        print('PRECHECK OK')
+        print('IMU, CAMERA, ESP32: OK')
+        print('Van toc dat: 0.30 m/s')
+        print('Quang duong dat: 3.00 m')
+        print('Cho xac nhan bat dau bai thu.')
+        print('CSV:', file)
+
+        node.generation = node.imu['generation']
+
+        input("Kiem tra khu vuc an toan, nhan ENTER de chay: ")
+
+        node.spin_for(1)
+        node.check()
+
+        if not node.idle():
+            raise RuntimeError("ESP32 not IDLE")
+
+        node.stop()
+        node.check()
+
+        if not node.idle():
+            raise RuntimeError("ESP32 not IDLE after STOP")
+
+        node.press += 1
+
+        with file.open('w', newline='') as f:
+            writer = csv.writer(f)
+            writer.writerow([
+                'phase', 'time_s', 'count1', 'count2',
+                'yaw_rad', 'yaw_rate_rad_s',
+                'rpm1', 'rpm2', 'pwm1', 'pwm2',
+                'mode'
+            ])
+
+            yaw0 = float(node.imu['yaw_relative_rad'])
+            start = time.monotonic()
+
+            def record(phase):
+                s = node.state
+                i = node.imu
+                writer.writerow([
+                    phase,
+                    time.monotonic()-start,
+                    s['count1'],
+                    s['count2'],
+                    i['yaw_relative_rad'],
+                    i['yaw_rate_rad_s'],
+                    s['rpm1'],
+                    s['rpm2'],
+                    s['pwm1'],
+                    s['pwm2'],
+                    s['mode']
+                ])
+                f.flush()
+
+            n10 = int(node.state['count1'])
+            n20 = int(node.state['count2'])
+
+            k1 = math.pi * 0.20 / 1102.0
+            k2 = math.pi * 0.20 / 1040.0
+
+            def distance():
+                d1 = (n10-int(node.state['count1'])) * k1
+                d2 = (n20-int(node.state['count2'])) * k2
+                return (d1+d2)/2.0
+
+            record("START")
+
+            try:
+                while distance() < 2.90:
+                    if time.monotonic()-start > 25:
+                        raise RuntimeError("Distance timeout")
+
+                    d = distance()
+
+                    if d < -0.02:
+                        raise RuntimeError("Encoder direction error")
+
+                    if d < 2.10:
+                        speed = 30
+                    elif d < 2.70:
+                        speed = round(30-20*(d-2.10)/0.60)
+                    else:
+                        speed = 10
+
+                    node.speed_centi = max(
+                        10, min(node.speed_centi, speed)
+                    )
+
+                    print(
+                        f"S={d:.3f}/3.000 m | "
+                        f"V={node.speed_centi/100:.2f} m/s",
+                        end=chr(13), flush=True
+                    )
+                    node.check()
+                    node.send("FORWARD", released=False)
+                    node.spin_for(0.05)
+                    node.check()
+                    record("RUN")
+
+                    yaw = float(node.imu['yaw_relative_rad'])
+                    error = math.atan2(
+                        math.sin(yaw-yaw0),
+                        math.cos(yaw-yaw0)
+                    )
+
+                    if abs(error) > math.radians(10):
+                        raise RuntimeError("Heading deviation > 10 deg")
+
+            finally:
+                node.stop()
+
+            deadline = time.monotonic()+5
+            stable = 0
+            previous = None
+            last_rx = -1
+
+            while time.monotonic() < deadline:
+                node.spin_for(0.1)
+                node.check()
+                record("STOP")
+
+                if node.state_rx == last_rx:
+                    continue
+
+                last_rx = node.state_rx
+
+                current = (
+                    node.state['count1'],
+                    node.state['count2']
+                )
+
+                if node.idle() and current == previous:
+                    stable += 1
+                else:
+                    stable = 0
+
+                previous = current
+
+                if stable >= 2:
+                    break
+            else:
+                raise RuntimeError("Stop not confirmed")
+
+            record("END")
+            print()
+            print(f"ENCODER DISTANCE = {distance():.3f} m")
+
+        print("XE DA DUNG")
+        print("DA LUU:", file)
+
+    except (Exception, KeyboardInterrupt) as e:
+        print('DUNG KIEM TRA:', e)
+        if rclpy.ok():
+            node.emergency_stop()
+
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+===== MANUAL MANAGER V4 =====
+#!/usr/bin/env python3
+"""DRY-only manual gate with session, sequence and press identity."""
+import json
+import math
+import os
+import re
+import time
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import TwistStamped
+from std_msgs.msg import String
+
+
+# Fixed, shared staged limits; fail closed if launch does not select a valid stage.
+SPEED_STAGE = os.environ.get('GPSROBOT_SPEED_STAGE', '1')
+STAGE_LIMITS = {'1': (25, 60), '2': (50, 80), '3': (75, 100), '4': (100, 120)}
+if SPEED_STAGE not in STAGE_LIMITS:
+    raise RuntimeError('Invalid speed stage')
+V_LIMIT, W_LIMIT = STAGE_LIMITS[SPEED_STAGE]
+
+class ManualGate:
+    SPEEDS = {'STOP': (0,0), 'FORWARD': (1,0), 'BACK': (-1,0), 'LEFT': (0,1), 'RIGHT': (0,-1)}
+    def __init__(self):
+        self.command = (0.0, 0.0)
+        self.received = None
+        self.session = None
+        self.retired = set()
+        self.seq = -1
+        self.press = 0
+        self.blocked_press = 0
+        self.needs_release = True
+        self.locked = False
+        self.event = None
+        self.speed = 8
+        self.turn = 40
+
+    def stop(self, lock=False, reason=None):
+        self.command = (0.0, 0.0)
+        self.received = None
+        self.blocked_press = max(self.blocked_press, self.press)
+        self.needs_release = True
+        self.locked = self.locked or lock
+        if reason and self.session is not None:
+            self.event = {'session': self.session, 'press': self.press, 'reason': reason}
+
+    def expire(self, now):
+        if self.received is not None and now - self.received >= 250_000_000:
+            self.stop(reason='request watchdog')
+
+    def accept(self, data, now):
+        self.expire(now)
+        if self.locked:
+            return
+        try:
+            session, seq, press = data['session'], data['seq'], data['press']
+            direction, released, stamp = data['dir'], data['released'], data['stamp_ns']
+            speed, turn = data['speed'], data['turn']
+            valid = (isinstance(session, str) and re.fullmatch(r'[0-9a-f]{32}', session)
+                     and type(seq) is int and 1 <= seq <= 2**53-1
+                     and type(press) is int and 0 <= press <= 2**53-1
+                     and isinstance(direction, str) and direction in self.SPEEDS
+                     and type(speed) is int and 8 <= speed <= V_LIMIT
+                     and type(turn) is int and 20 <= turn <= W_LIMIT
+                     and type(released) is bool and (not released or direction == 'STOP')
+                     and type(stamp) is int and stamp >= 0)
+        except (KeyError, TypeError):
+            valid = False
+        if not valid:
+            self.stop(True, 'invalid request')
+            return
+        if session in self.retired:
+            return
+        fresh = 0 <= now-stamp <= 200_000_000
+        if session != self.session:
+            # No new peer may start by sending a movement command.
+            if direction != 'STOP' or not fresh:
+                self.stop(reason='unexpected session')
+                return
+            if self.session is not None:
+                self.retired.add(self.session)
+            self.stop()
+            self.session, self.seq, self.press, self.blocked_press = session, -1, 0, 0
+        if seq <= self.seq or press < self.press:
+            return
+        previous_press = self.press
+        self.seq, self.press = seq, press
+        if direction == 'STOP':
+            self.stop()
+            if released and fresh:
+                self.needs_release = False
+            return
+        if not fresh:
+            self.stop(reason='stale request')
+            return
+        if self.needs_release or press <= self.blocked_press:
+            self.stop(reason='rearm required')
+            return
+        if press == previous_press and (speed != self.speed or turn != self.turn):
+            calibration_session = os.environ.get(
+                'GPSROBOT_V4_CALIBRATION_SESSION', ''
+            )
+
+            allowed = (
+                bool(calibration_session)
+                and session == calibration_session
+                and direction == 'FORWARD'
+                and self.command[0] > 0.0
+                and self.command[1] == 0.0
+                and turn == self.turn
+                and 8 <= speed <= 30
+            )
+
+            if not allowed:
+                self.stop(reason='speed changed during press')
+                return
+        self.speed, self.turn = speed, turn
+        v,w = self.SPEEDS[direction]
+        self.command = (v*speed/100, w*turn/100)
+        self.received = now
+
+    def output(self, now):
+        self.expire(now)
+        return (0.0, 0.0) if self.locked else self.command
+
+class ManualManager(Node):
+    def __init__(self):
+        super().__init__('gpsrobot_manual_mode_manager')
+        self.gate = ManualGate()
+
+        # Heading PD - provisional test parameters.
+        self.heading_kp = 0.6
+        self.heading_kd = 0.20
+        self.heading_wmax = 0.10
+        self.heading_vmax = 0.30
+        self.imu_timeout = 0.25
+
+        self.imu = None
+        self.imu_rx = 0.0
+        self.heading_ref = None
+        self.heading_key = None
+        self.heading_generation = None
+
+        self.create_subscription(
+            String,
+            '/gpsrobot/real/imu_status',
+            self.on_imu,
+            1
+        )
+        self.last = None
+        self.ground = os.environ.get('GPSROBOT_MANUAL_GROUND') == '1'
+        self.live = (os.environ.get('GPSROBOT_MANUAL_GROUND_LIVE') == '1' if self.ground else os.environ.get('GPSROBOT_MANUAL_STAND_TEST') == '1')
+        self.label = ('MODE MANUAL GROUND LIVE' if self.live else 'MODE MANUAL GROUND DRY') if self.ground else ('MODE MANUAL STAND LIVE' if self.live else 'MODE MANUAL DRY')
+        self.pub = self.create_publisher(TwistStamped, '/gpsrobot/control/manual_stand_cmd' if self.live else '/gpsrobot/real/cmd_vel', 1)
+        self.guard = self.create_publisher(String, '/gpsrobot/control/manual_guard', 10)
+        self.create_subscription(String, '/gpsrobot/control/manual_speed_request_v1', self.on_manual, 10)
+        self.create_subscription(String, '/gpsrobot/control/stop_request', self.on_stop, 10)
+        self.create_timer(0.05, self.tick)
+        self.get_logger().warning(self.label + ' | press guard v2 | AUTO isolated')
+    def on_imu(self, msg):
+        try:
+            d = json.loads(msg.data)
+            now = time.monotonic()
+
+            if d.get('valid') is not True or d.get('hold') is not False:
+                raise ValueError('IMU invalid or HOLD')
+
+            yaw = float(d['yaw_relative_rad'])
+            rate = float(d['yaw_rate_rad_s'])
+            stamp = float(d['sample_monotonic_s'])
+            generation = d['generation']
+
+            if not all(math.isfinite(x) for x in (yaw, rate, stamp)):
+                raise ValueError('IMU nonfinite')
+
+            if not 0.0 <= now-stamp <= self.imu_timeout:
+                raise ValueError('IMU stale')
+
+            if self.heading_ref is not None:
+                if generation != self.heading_generation:
+                    raise ValueError('IMU reset')
+                if self.imu is None or now-self.imu_rx > self.imu_timeout:
+                    raise ValueError('IMU interrupted')
+                if stamp <= self.imu[2]:
+                    raise ValueError('IMU timestamp invalid')
+
+            self.imu = (yaw, rate, stamp, generation)
+            self.imu_rx = now
+
+        except (ValueError, TypeError, KeyError, OverflowError):
+            self.imu = None
+            if self.heading_ref is not None:
+                self.gate.stop(reason='IMU invalid')
+                self.tick()
+
+    def heading_control(self, v, w):
+        if v == 0.0 or w != 0.0:
+            self.heading_ref = None
+            self.heading_key = None
+            self.heading_generation = None
+            return v, w
+
+        now = time.monotonic()
+
+        if (self.imu is None
+                or now-self.imu_rx > self.imu_timeout
+                or not 0.0 <= now-self.imu[2] <= self.imu_timeout):
+            self.gate.stop(reason='IMU unavailable')
+            self.heading_ref = None
+            self.heading_key = None
+            self.heading_generation = None
+            return 0.0, 0.0
+
+        yaw, rate, stamp, generation = self.imu
+
+        key = (
+            self.gate.session,
+            self.gate.press,
+            1 if v > 0 else -1
+        )
+
+        if self.heading_ref is None or key != self.heading_key:
+            self.heading_ref = yaw
+            self.heading_key = key
+            self.heading_generation = generation
+            self.get_logger().info(
+                f'PD REF = {math.degrees(yaw):.3f} deg'
+            )
+
+        error = math.atan2(
+            math.sin(self.heading_ref-yaw),
+            math.cos(self.heading_ref-yaw)
+        )
+
+        correction = (
+            self.heading_kp * error
+            - self.heading_kd * rate
+        )
+
+        correction = max(
+            -self.heading_wmax,
+            min(self.heading_wmax, correction)
+        )
+
+        v = math.copysign(
+            min(abs(v), self.heading_vmax), v
+        )
+
+        self.get_logger().info(
+            f'PD | error={math.degrees(error):+.3f} deg '
+            f'v={v:+.3f} w={correction:+.4f}',
+            throttle_duration_sec=1.0
+        )
+
+        return v, correction
+
+    def on_manual(self,msg):
+        try:
+            data = json.loads(msg.data) if len(msg.data) <= 512 else None
+        except (ValueError, TypeError):
+            data = None
+        self.gate.accept(data, time.monotonic_ns())
+        self.tick()
+    def on_stop(self,msg):
+        self.gate.stop(True, 'global stop')
+        self.get_logger().warning('GLOBAL STOP latched; restart dry launch to re-enable')
+        self.tick()
+    def tick(self):
+        v,w=self.gate.output(time.monotonic_ns())
+        v,w=self.heading_control(v,w)
+        msg=TwistStamped()
+        msg.header.stamp=self.get_clock().now().to_msg()
+        msg.header.frame_id='base_link'
+        msg.twist.linear.x=v
+        msg.twist.angular.z=w
+        self.pub.publish(msg)
+        if self.gate.event is not None:
+            event=self.gate.event
+            self.gate.event=None
+            feedback=String()
+            feedback.data=json.dumps(event)
+            self.guard.publish(feedback)
+            self.get_logger().warning('MANUAL GUARD STOP | '+event['reason']+' | release and new press required')
+        if self.last != (v,w):
+            self.last=(v,w)
+            self.get_logger().info(f'{self.label} | v={v:+.3f} w={w:+.3f}')
+
+def main():
+    rclpy.init()
+    node=ManualManager()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if rclpy.ok():
+            node.gate.stop(True)
+            node.tick()
+        node.destroy_node()
+        if rclpy.ok(): rclpy.shutdown()
+
+if __name__ == '__main__': main()
+===== SERIAL BRIDGE S2 =====
+import os
+import math
+import time
+
+import serial
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import TwistStamped
+from std_msgs.msg import String
+
+
+
+# Fixed, shared staged limits; fail closed if launch does not select a valid stage.
+SPEED_STAGE = os.environ.get('GPSROBOT_SPEED_STAGE', '1')
+STAGE_LIMITS = {'1': (25, 60), '2': (50, 80), '3': (75, 100), '4': (100, 120)}
+if SPEED_STAGE not in STAGE_LIMITS:
+    raise RuntimeError('Invalid speed stage')
+V_LIMIT, W_LIMIT = STAGE_LIMITS[SPEED_STAGE]
+
+class GpsRobotSerialBridge(Node):
+    def __init__(self):
+        super().__init__('gpsrobot_serial_bridge')
+
+        self.declare_parameter('port', '/dev/gpsrobot_esp32')
+        self.declare_parameter('enable_motors', False)
+        self.declare_parameter('manual_stand', False)
+        self.manual_stand = self.get_parameter('manual_stand').value
+        if self.manual_stand and not self.get_parameter('enable_motors').value:
+            raise RuntimeError('Manual stand requires explicit motor authorization')
+        self.command_topic = '/gpsrobot/control/manual_stand_cmd' if self.manual_stand else '/gpsrobot/real/cmd_vel'
+        self.last_state = None
+        self.firmware_verified = False
+        self.seen_zero = False
+
+        self.enable_motors = self.get_parameter('enable_motors').value
+        port = self.get_parameter('port').value
+
+        self.status_pub = self.create_publisher(
+            String, '/gpsrobot/real/esp32_status', 10
+        )
+
+        self.command = None
+        self.last_command_time = 0.0
+        self.last_stamp = -1
+        self.last_status_time = 0.0
+        self.armed = False
+        self.fault = False
+        self.rx_buffer = bytearray()
+
+        self.esp = serial.Serial(
+            port, 115200, timeout=0, write_timeout=0.2
+        )
+
+        time.sleep(2)
+        self.esp.reset_input_buffer()
+
+        self.send('STOP')
+        self.send('PING')
+
+        # Subscribe only after serial initialization and STOP/PING.
+        self.create_subscription(
+            TwistStamped,
+            self.command_topic,
+            self.on_velocity,
+            1
+        )
+
+        self.create_timer(0.1, self.on_timer)
+
+        self.get_logger().info(
+            f'ESP32 port={port} enable_motors={self.enable_motors}'
+        )
+
+        if not self.enable_motors:
+            self.get_logger().info(
+                'SAFE MODE: motor commands disabled'
+            )
+
+    def send(self, command):
+        self.esp.write((command + '\n').encode('ascii'))
+        self.esp.flush()
+
+    def stop_stand(self, reason=None):
+        self.command = (0.0, 0.0)
+        if reason:
+            self.fault = True
+            self.get_logger().error('STAND LOCK | ' + reason + ' | restart required')
+        if self.armed or reason:
+            self.send('STOP')
+            self.armed = False
+
+    def on_velocity(self, message):
+        v = float(message.twist.linear.x)
+        w = float(message.twist.angular.z)
+
+        left = v - 0.5 * 0.389 * w
+        right = v + 0.5 * 0.389 * w
+
+        valid = (
+            math.isfinite(v)
+            and math.isfinite(w)
+            and (
+                v == 0.0 or w == 0.0 or (
+                    0.08 <= abs(v) <= 0.30
+                    and abs(w) <= 0.15
+                    and 0.5 * 0.389 * abs(w) < abs(v)
+                )
+            )
+            and abs(v) <= V_LIMIT/100
+            and abs(w) <= W_LIMIT/100
+            and abs(left) <= V_LIMIT/100
+            and abs(right) <= V_LIMIT/100
+        )
+
+        if self.manual_stand:
+            stamp = message.header.stamp.sec * 10**9 + message.header.stamp.nanosec
+            age = self.get_clock().now().nanoseconds - stamp
+            valid = (valid and message.header.frame_id == 'base_link'
+                     and (
+                         (
+                             v != 0.0 and w != 0.0
+                             and 0.08 <= abs(v) <= 0.30
+                             and abs(w) <= 0.15
+                             and abs(v*100-round(v*100)) < 1e-8
+                         )
+                         or (v,w) in ({(0.,0.)} | {(sign*n/100,0.) for sign in (-1,1) for n in range(8,V_LIMIT+1)} | {(0.,sign*n/100) for sign in (-1,1) for n in range(20,W_LIMIT+1)}))
+                     and all(x == 0.0 for x in (message.twist.linear.y, message.twist.linear.z, message.twist.angular.x, message.twist.angular.y)))
+            if not valid:
+                self.stop_stand(f'invalid command v={v!r} w={w!r} frame={message.header.frame_id!r}')
+                return
+            if not 0 <= age <= 200_000_000:
+                # A late STOP while already idle cannot authorize movement.
+                # Require a new, fresh zero before accepting any nonzero command.
+                if (age > 200_000_000 and (v,w) == (0.,0.)
+                        and not self.armed and self.command in (None, (0.,0.))):
+                    self.seen_zero = False
+                    self.stop_stand()
+                    self.get_logger().warning(
+                        f'STAND IDLE | discarded stale zero age_ms={age/1e6:.1f}; waiting fresh STOP',
+                        throttle_duration_sec=2.0)
+                    return
+                self.stop_stand(f'stale or future command age_ms={age/1e6:.1f} v={v!r} w={w!r}')
+                return
+            if stamp <= self.last_stamp:
+                return
+            self.last_stamp = stamp
+            if (v,w) == (0.,0.):
+                self.seen_zero = True
+                self.last_command_time = time.monotonic()
+                self.stop_stand()
+                return
+            if self.fault:
+                return
+            if not self.firmware_verified or not self.seen_zero or self.last_state is None or time.monotonic()-self.last_state > 2.5:
+                self.stop_stand('no initial zero or fresh ESP32 status')
+                return
+            if self.armed and time.monotonic()-self.last_command_time >= .25:
+                self.stop_stand('bridge command watchdog')
+                return
+        if not valid:
+            self.fault = True
+            self.get_logger().error(
+                'Invalid velocity: motion locked'
+            )
+            return
+
+        if not self.enable_motors and self.command != (v, w):
+            self.get_logger().info(f'BRIDGE DRY RX | v={v:+.3f} w={w:+.3f} | motors disabled')
+        self.command = (v, w)
+        self.last_command_time = time.monotonic()
+
+    def receive(self):
+        size = min(self.esp.in_waiting, 1024)
+
+        if size:
+            self.rx_buffer.extend(self.esp.read(size))
+
+        if len(self.rx_buffer) > 4096:
+            self.rx_buffer.clear()
+            self.get_logger().warning(
+                'ESP32 input buffer overflow'
+            )
+
+        while b'\n' in self.rx_buffer:
+            line, _, rest = self.rx_buffer.partition(b'\n')
+            self.rx_buffer = bytearray(rest)
+
+            text = line.decode(
+                errors='replace'
+            ).strip()
+
+            if not text:
+                continue
+
+            if text == 'PONG GPSROBOT_MANUAL_SPEED_S2':
+                self.firmware_verified = True
+            elif text.startswith('PONG'):
+                self.firmware_verified = False
+                self.stop_stand('wrong firmware; SPEED S2 required')
+            if text.startswith('STATE,mode='):
+                self.last_state = time.monotonic()
+            message = String()
+            message.data = text
+            self.status_pub.publish(message)
+
+            if text.startswith((
+                'PONG', 'STATE', 'FAULT', 'WATCHDOG', 'ERR'
+            )):
+                self.get_logger().info('ESP32: ' + text)
+
+            if text.startswith((
+                'FAULT', 'WATCHDOG', 'ERR'
+            )):
+                self.fault = True
+
+    def on_timer(self):
+        try:
+            self.receive()
+            now = time.monotonic()
+
+            if self.manual_stand and not self.fault:
+                sources = self.get_publishers_info_by_topic(self.command_topic)
+                if len(sources) != 1 or sources[0].node_name != 'gpsrobot_manual_mode_manager':
+                    if self.armed or self.command not in (None, (0.,0.)):
+                        self.stop_stand('unexpected or missing command publisher')
+                    else:
+                        self.command = (0.,0.)
+                if self.armed and (self.last_state is None or now-self.last_state > 2.5 or now-self.last_command_time >= .25):
+                    self.stop_stand('bridge status or command watchdog')
+            if self.enable_motors:
+                fresh = (
+                    self.command is not None
+                    and now - self.last_command_time < 0.25
+                )
+
+                zero = self.command is not None and self.command == (0.0, 0.0)
+                if self.fault or not fresh or zero:
+                    if self.armed:
+                        self.send('STOP')
+                        self.armed = False
+                else:
+                    if not self.armed:
+                        self.send('ARM')
+                        self.armed = True
+
+                    v, w = self.command
+                    self.send(f'V={v:.4f},{w:.4f}')
+
+            if now - self.last_status_time >= 1.0:
+                self.send('STATUS')
+                self.last_status_time = now
+
+        except (serial.SerialException, OSError) as error:
+            self.fault = True
+            self.armed = False
+            self.get_logger().error(
+                f'USB connection lost: {error}'
+            )
+            raise
+
+    def close(self):
+        if self.esp.is_open:
+            try:
+                self.send('STOP')
+            except (serial.SerialException, OSError):
+                pass
+
+            self.esp.close()
+
+
+def main():
+    rclpy.init()
+    node = None
+
+    try:
+        node = GpsRobotSerialBridge()
+        rclpy.spin(node)
+
+    except KeyboardInterrupt:
+        pass
+
+    finally:
+        if node is not None:
+            node.close()
+            node.destroy_node()
+
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+===== LAUNCH V4 =====
+#!/usr/bin/env python3
+"""Isolated, supervised manual-only test. IMU heading PD. No GPS, EKF, RPP or Firebase."""
+import os
+import stat
+import subprocess
+import sys
+from pathlib import Path
+from launch import LaunchDescription
+from launch.actions import ExecuteProcess, LogInfo, OpaqueFunction, RegisterEventHandler, EmitEvent
+from launch.event_handlers import OnProcessExit
+from launch.events import Shutdown
+
+
+# Fixed, shared staged limits; fail closed if launch does not select a valid stage.
+SPEED_STAGE = os.environ.get('GPSROBOT_SPEED_STAGE', '1')
+STAGE_LIMITS = {'1': (25, 60), '2': (50, 80), '3': (75, 100), '4': (100, 120)}
+if SPEED_STAGE not in STAGE_LIMITS:
+    raise RuntimeError('Invalid speed stage')
+V_LIMIT, W_LIMIT = STAGE_LIMITS[SPEED_STAGE]
+
+HOME = Path.home()
+ROOT = HOME / 'GPSRobot_Project'
+VISION = ROOT / 'vision'
+BRIDGE = HOME / 'GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py'
+PYTHON = ROOT / '.venv_webrtc/bin/python'
+
+
+def build(context, *args, **kwargs):
+    if os.environ.get('GPSROBOT_MANUAL_GROUND') != '1':
+        raise RuntimeError('Use gpsrobot.sh manual-ground or manual-ground-live')
+    if any(os.environ.get(k) == '1' for k in ('GPSROBOT_MANUAL_STAND_TEST', 'GPSROBOT_BENCH_MOTORS', 'GPSROBOT_HEADING_STAND_TEST')):
+        raise RuntimeError('Conflicting motor modes')
+    live = os.environ.get('GPSROBOT_MANUAL_GROUND_LIVE') == '1'
+    for path in (BRIDGE, PYTHON, VISION/'gpsrobot_camera_node.py', VISION/'gpsrobot_manual_mode_manager_distance_v4.py', VISION/'gpsrobot_webrtc_server_speed_s2.py'):
+        if not path.is_file():
+            raise RuntimeError(f'Missing {path}')
+    for port in ('/dev/gpsrobot_esp32', '/dev/gpsrobot_camera'):
+        if not os.path.exists(port) or not stat.S_ISCHR(os.stat(port).st_mode) or not os.access(port, os.R_OK | os.W_OK):
+            raise RuntimeError(f'Missing or inaccessible device: {port}')
+    result = subprocess.run(['ros2','node','list'], capture_output=True, text=True, timeout=12, check=True)
+    nodes = [n.strip() for n in result.stdout.splitlines()]
+    imu_node = '/gpsrobot_imu_ros_bridge'
+
+    if nodes.count(imu_node) != 1:
+        raise RuntimeError('Exactly one IMU Bridge required')
+
+    old = [
+        n for n in nodes
+        if (n.startswith('/gpsrobot') or n == '/rviz')
+        and n != imu_node
+    ]
+    if old:
+        raise RuntimeError('Stop old GPSRobot nodes first: '+', '.join(old))
+    ip = subprocess.check_output(['tailscale','ip','-4'], text=True, timeout=5).strip().splitlines()
+    if not ip or ip[0] != '100.93.33.100':
+        raise RuntimeError('Expected saved Tailscale IP 100.93.33.100; check connection before starting')
+    def process(name, file, interpreter=sys.executable, extra=()):
+        return ExecuteProcess(cmd=[str(interpreter), '-u', str(file), *extra], name=name, output='log')
+    camera = process('camera-c920', VISION/'gpsrobot_camera_node.py')
+    manager = process('manual-mode-manager', VISION/'gpsrobot_manual_mode_manager_distance_v4.py')
+    bridge = process('esp32-serial', BRIDGE, extra=['--ros-args','-p','port:=/dev/gpsrobot_esp32','-p','enable_motors:='+str(live).lower(),'-p','manual_stand:='+str(live).lower()])
+    video = process('webrtc-manual', VISION/'gpsrobot_webrtc_server_speed_s2.py', PYTHON)
+    processes = [camera, manager, bridge, video]
+    handlers = [RegisterEventHandler(OnProcessExit(target_action=p, on_exit=[EmitEvent(event=Shutdown(reason='Ground process exited: '+name))])) for p,name in zip(processes, ['camera','manager','bridge','WebRTC'])]
+    return [LogInfo(msg='MANUAL GROUND '+('LIVE' if live else 'DRY')+f' | AUTO isolated | SPEED S2 stage {SPEED_STAGE} max {V_LIMIT/100:.2f} m/s | {W_LIMIT/100:.2f} rad/s | GPS not required | IMU PD enabled'), *handlers, *processes]
+
+
+def generate_launch_description():
+    return LaunchDescription([OpaqueFunction(function=build)])
+===== LAUNCH SHELL =====
+#!/usr/bin/env bash
+source /opt/ros/jazzy/setup.bash
+set -Eeuo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export GPSROBOT_MANUAL_GROUND=1 GPSROBOT_MANUAL_GROUND_LIVE=0 GPSROBOT_MANUAL_INTEGRATION=1
+export GPSROBOT_MANUAL_STAND_TEST=0 GPSROBOT_BENCH_MOTORS=0 GPSROBOT_HEADING_STAND_TEST=0 GPSROBOT_RVIZ=0
+export GPSROBOT_SPEED_STAGE="${3:-1}"
+case "$GPSROBOT_SPEED_STAGE" in 1|2|3|4) ;; *) echo 'Stage must be 1, 2, 3 or 4'; exit 2 ;; esac
+case "${1:-dry}" in
+ dry) ;;
+ live) [[ "${2:-}" == GROUND ]] || { echo 'Use live GROUND only with motor power OFF and local power cutoff.'; exit 1; }
+       echo "SPEED S2 LIVE stage $GPSROBOT_SPEED_STAGE: motor power OFF at startup; supervised closed flat area only."
+       export GPSROBOT_MANUAL_GROUND_LIVE=1 ;;
+ *) echo 'Use dry or live GROUND'; exit 2 ;;
+esac
+exec ros2 launch "$HERE/gpsrobot_manual_distance_v4.launch.py"

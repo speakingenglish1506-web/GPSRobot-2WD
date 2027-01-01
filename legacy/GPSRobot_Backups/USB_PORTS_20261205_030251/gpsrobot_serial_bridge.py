@@ -1,0 +1,193 @@
+import math
+import time
+
+import serial
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import TwistStamped
+from std_msgs.msg import String
+
+
+class GpsRobotSerialBridge(Node):
+    def __init__(self):
+        super().__init__('gpsrobot_serial_bridge')
+
+        self.declare_parameter('port', '/dev/ttyUSB0')
+        self.declare_parameter('enable_motors', False)
+
+        self.enable_motors = self.get_parameter('enable_motors').value
+        port = self.get_parameter('port').value
+
+        self.status_pub = self.create_publisher(
+            String, '/gpsrobot/real/esp32_status', 10
+        )
+
+        self.create_subscription(
+            TwistStamped,
+            '/gpsrobot/real/cmd_vel',
+            self.on_velocity,
+            10
+        )
+
+        self.command = None
+        self.last_command_time = 0.0
+        self.last_status_time = 0.0
+        self.armed = False
+        self.fault = False
+        self.rx_buffer = bytearray()
+
+        self.esp = serial.Serial(
+            port, 115200, timeout=0, write_timeout=0.2
+        )
+
+        time.sleep(2)
+        self.esp.reset_input_buffer()
+
+        self.send('STOP')
+        self.send('PING')
+
+        self.create_timer(0.1, self.on_timer)
+
+        self.get_logger().info(
+            f'ESP32 port={port} enable_motors={self.enable_motors}'
+        )
+
+        if not self.enable_motors:
+            self.get_logger().info(
+                'SAFE MODE: motor commands disabled'
+            )
+
+    def send(self, command):
+        self.esp.write((command + '\n').encode('ascii'))
+        self.esp.flush()
+
+    def on_velocity(self, message):
+        v = float(message.twist.linear.x)
+        w = float(message.twist.angular.z)
+
+        left = v - 0.5 * 0.389 * w
+        right = v + 0.5 * 0.389 * w
+
+        valid = (
+            math.isfinite(v)
+            and math.isfinite(w)
+            and abs(v) <= 0.12
+            and abs(w) <= 0.45
+            and abs(left) <= 0.14
+            and abs(right) <= 0.14
+        )
+
+        if not valid:
+            self.fault = True
+            self.get_logger().error(
+                'Invalid velocity: motion locked'
+            )
+            return
+
+        self.command = (v, w)
+        self.last_command_time = time.monotonic()
+
+    def receive(self):
+        size = min(self.esp.in_waiting, 1024)
+
+        if size:
+            self.rx_buffer.extend(self.esp.read(size))
+
+        if len(self.rx_buffer) > 4096:
+            self.rx_buffer.clear()
+            self.get_logger().warning(
+                'ESP32 input buffer overflow'
+            )
+
+        while b'\n' in self.rx_buffer:
+            line, _, rest = self.rx_buffer.partition(b'\n')
+            self.rx_buffer = bytearray(rest)
+
+            text = line.decode(
+                errors='replace'
+            ).strip()
+
+            if not text:
+                continue
+
+            message = String()
+            message.data = text
+            self.status_pub.publish(message)
+
+            if text.startswith((
+                'PONG', 'STATE', 'FAULT', 'WATCHDOG', 'ERR'
+            )):
+                self.get_logger().info('ESP32: ' + text)
+
+            if text.startswith((
+                'FAULT', 'WATCHDOG', 'ERR'
+            )):
+                self.fault = True
+
+    def on_timer(self):
+        try:
+            self.receive()
+            now = time.monotonic()
+
+            if self.enable_motors:
+                fresh = (
+                    self.command is not None
+                    and now - self.last_command_time < 0.25
+                )
+
+                if self.fault or not fresh:
+                    if self.armed:
+                        self.send('STOP')
+                        self.armed = False
+                else:
+                    if not self.armed:
+                        self.send('ARM')
+                        self.armed = True
+
+                    v, w = self.command
+                    self.send(f'V={v:.4f},{w:.4f}')
+
+            if now - self.last_status_time >= 1.0:
+                self.send('STATUS')
+                self.last_status_time = now
+
+        except (serial.SerialException, OSError) as error:
+            self.fault = True
+            self.armed = False
+            self.get_logger().error(
+                f'USB connection lost: {error}'
+            )
+            raise
+
+    def close(self):
+        if self.esp.is_open:
+            try:
+                self.send('STOP')
+            except (serial.SerialException, OSError):
+                pass
+
+            self.esp.close()
+
+
+def main():
+    rclpy.init()
+    node = None
+
+    try:
+        node = GpsRobotSerialBridge()
+        rclpy.spin(node)
+
+    except KeyboardInterrupt:
+        pass
+
+    finally:
+        if node is not None:
+            node.close()
+            node.destroy_node()
+
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

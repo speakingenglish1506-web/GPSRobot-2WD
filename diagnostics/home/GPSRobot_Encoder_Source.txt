@@ -1,0 +1,731 @@
+
+========== launch/gpsrobot_manual_speed_s2.sh ==========
+#!/usr/bin/env bash
+source /opt/ros/jazzy/setup.bash
+set -Eeuo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export GPSROBOT_MANUAL_GROUND=1 GPSROBOT_MANUAL_GROUND_LIVE=0 GPSROBOT_MANUAL_INTEGRATION=1
+export GPSROBOT_MANUAL_STAND_TEST=0 GPSROBOT_BENCH_MOTORS=0 GPSROBOT_HEADING_STAND_TEST=0 GPSROBOT_RVIZ=0
+export GPSROBOT_SPEED_STAGE="${3:-1}"
+case "$GPSROBOT_SPEED_STAGE" in 1|2|3|4) ;; *) echo 'Stage must be 1, 2, 3 or 4'; exit 2 ;; esac
+case "${1:-dry}" in
+ dry) ;;
+ live) [[ "${2:-}" == GROUND ]] || { echo 'Use live GROUND only with motor power OFF and local power cutoff.'; exit 1; }
+       echo "SPEED S2 LIVE stage $GPSROBOT_SPEED_STAGE: motor power OFF at startup; supervised closed flat area only."
+       export GPSROBOT_MANUAL_GROUND_LIVE=1 ;;
+ *) echo 'Use dry or live GROUND'; exit 2 ;;
+esac
+exec ros2 launch "$HERE/gpsrobot_manual_speed_s2.launch.py"
+
+========== sensors/gpsrobot_wheel_odom_real.py ==========
+#!/usr/bin/env python3
+"""Wheel odometry from GPSRobot ESP32 STATUS messages; visualization only."""
+import math
+
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from std_msgs.msg import String
+
+
+class WheelOdometryNode(Node):
+    def __init__(self):
+        super().__init__('gpsrobot_wheel_odom_real')
+        self.wheel_diameter = 0.20
+        self.wheel_track = 0.389
+        self.counts_per_rev = 998.4
+        self.encoder_sign1 = -1.0
+        self.encoder_sign2 = -1.0
+        self.meters_per_count = math.pi * self.wheel_diameter / self.counts_per_rev
+
+        self.x = 0.0
+        self.y = 0.0
+        self.yaw = 0.0
+        self.last_counts = None
+        self.last_time_ns = None
+        self.message_count = 0
+
+        self.publisher = self.create_publisher(
+            Odometry, '/gpsrobot/real/wheel_odom', 10
+        )
+        self.subscription = self.create_subscription(
+            String, '/gpsrobot/real/esp32_status', self.on_status, 10
+        )
+        self.get_logger().info('Wheel odom: ESP32 STATE -> /gpsrobot/real/wheel_odom; no motor commands or TF')
+
+    def on_status(self, msg):
+        if not msg.data.startswith('STATE,'):
+            return
+        try:
+            fields = dict(field.split('=', 1) for field in msg.data.split(',')[1:] if '=' in field)
+            count_left = int(fields['count1'])
+            count_right = int(fields['count2'])
+        except (KeyError, ValueError):
+            self.get_logger().warning('Invalid encoder STATE; ignored')
+            return
+
+        now = self.get_clock().now()
+        now_ns = now.nanoseconds
+        counts = (count_left, count_right)
+        linear_velocity = 0.0
+        angular_velocity = 0.0
+
+        if self.last_counts is not None:
+            dt = (now_ns - self.last_time_ns) / 1e9
+            dc_left = count_left - self.last_counts[0]
+            dc_right = count_right - self.last_counts[1]
+            if 0.0 < dt <= 5.0 and max(abs(dc_left), abs(dc_right)) < 5000:
+                dl = dc_left * self.encoder_sign1 * self.meters_per_count
+                dr = dc_right * self.encoder_sign2 * self.meters_per_count
+                ds = (dl + dr) / 2.0
+                dtheta = (dr - dl) / self.wheel_track
+
+                if abs(dtheta) < 1e-9:
+                    self.x += ds * math.cos(self.yaw)
+                    self.y += ds * math.sin(self.yaw)
+                else:
+                    radius = ds / dtheta
+                    self.x += radius * (math.sin(self.yaw + dtheta) - math.sin(self.yaw))
+                    self.y -= radius * (math.cos(self.yaw + dtheta) - math.cos(self.yaw))
+
+                self.yaw = math.atan2(math.sin(self.yaw + dtheta), math.cos(self.yaw + dtheta))
+                linear_velocity = ds / dt
+                angular_velocity = dtheta / dt
+            else:
+                self.get_logger().warning('Skipped encoder jump or stale STATE; rebasing counters')
+
+        self.last_counts = counts
+        self.last_time_ns = now_ns
+
+        odom = Odometry()
+        odom.header.stamp = now.to_msg()
+        odom.header.frame_id = 'odom'
+        odom.child_frame_id = 'base_link'
+        odom.pose.pose.position.x = self.x
+        odom.pose.pose.position.y = self.y
+        odom.pose.pose.orientation.z = math.sin(self.yaw / 2)
+        odom.pose.pose.orientation.w = math.cos(self.yaw / 2)
+        odom.twist.twist.linear.x = linear_velocity
+        odom.twist.twist.linear.y = 0.0
+        odom.twist.twist.angular.z = angular_velocity
+        # Provisional covariances for visualization only; not calibrated for EKF.
+        for index in (14, 21, 28):
+            odom.pose.covariance[index] = 1e6
+            odom.twist.covariance[index] = 1e6
+        odom.pose.covariance[0] = 0.25
+        odom.pose.covariance[7] = 0.25
+        odom.pose.covariance[35] = 0.25
+        odom.twist.covariance[0] = 0.25
+        odom.twist.covariance[7] = 0.01  # Nonholonomic constraint.
+        odom.twist.covariance[35] = 0.25
+        self.publisher.publish(odom)
+
+        self.message_count += 1
+        if self.message_count % 5 == 0:
+            self.get_logger().info(
+                f'count1={count_left}, count2={count_right}, '
+                f'x={self.x:.3f} m, y={self.y:.3f} m, yaw={math.degrees(self.yaw):.1f} deg'
+            )
+
+
+def main():
+    rclpy.init()
+    node = WheelOdometryNode()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+
+========== calibration/encoder_calibration_v1.py ==========
+#!/usr/bin/env python3
+
+import csv
+import re
+import time
+import statistics
+from datetime import datetime
+from pathlib import Path
+
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+
+class EncoderCalibration(Node):
+
+    def __init__(self):
+        super().__init__('encoder_calibration_v1')
+
+        self.counts = None
+        self.received = 0.0
+        self.sequence = 0
+
+        self.sub = self.create_subscription(
+            String,
+            '/gpsrobot/real/esp32_status',
+            self.callback,
+            10
+        )
+
+    def callback(self, msg):
+        a = re.search(r'\bcount1=(-?\d+)', msg.data)
+        b = re.search(r'\bcount2=(-?\d+)', msg.data)
+        mode = re.search(r'\bmode=(\d+)', msg.data)
+        p1 = re.search(r'\bpwm1=(-?\d+)', msg.data)
+        p2 = re.search(r'\bpwm2=(-?\d+)', msg.data)
+
+        if not all((a, b, mode, p1, p2)):
+            return
+
+        if any(int(m.group(1)) != 0 for m in (mode, p1, p2)):
+            raise RuntimeError('ESP32 không ở trạng thái IDLE/PWM=0')
+
+        self.counts = (
+            int(a.group(1)),
+            int(b.group(1))
+        )
+
+        self.received = time.monotonic()
+        self.sequence += 1
+
+    def read_counts(self):
+        deadline = time.monotonic() + 8
+        last_sequence = self.sequence
+        samples = []
+
+        while rclpy.ok() and time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.1)
+
+            if self.sequence == last_sequence:
+                continue
+
+            last_sequence = self.sequence
+
+            if time.monotonic() - self.received > 2:
+                continue
+
+            samples.append(self.counts)
+            samples = samples[-3:]
+
+            if len(samples) == 3 and len(set(samples)) == 1:
+                return samples[-1]
+
+        raise RuntimeError(
+            'Không nhận được encoder ổn định. '
+            'Kiểm tra Serial Bridge và giữ bánh đứng yên.'
+        )
+
+
+def main():
+
+    rclpy.init()
+    node = EncoderCalibration()
+
+    try:
+        print('\n===== GPSROBOT ENCODER CALIBRATION V1 =====')
+        print('Ngắt nguồn động lực. Chỉ cấp USB ESP32.')
+        print('Quay bánh bằng tay theo chiều tiến.')
+        print('Thông số hiện tại: 998.4 xung/vòng\n')
+
+        turns = 10
+        reference = 998.4
+        rows = []
+
+        print('Đang chờ encoder...')
+        print('Encoder hiện tại:', node.read_counts())
+
+        for index, name in enumerate(['TRAI', 'PHAI']):
+
+            for trial in range(1, 4):
+
+                print(f'\n--- BANH {name} | LAN {trial}/3 ---')
+
+                input('Giữ bánh đứng yên, nhấn Enter bắt đầu...')
+                before = node.read_counts()
+
+                print('Số xung ban đầu:', before)
+
+                input(
+                    f'Quay bánh {name} đúng {turns} vòng '
+                    'theo chiều tiến, dừng bánh rồi nhấn Enter...'
+                )
+
+                after = node.read_counts()
+
+                delta = after[index] - before[index]
+                other = after[1-index] - before[1-index]
+
+                if delta == 0:
+                    raise RuntimeError('Encoder không thay đổi.')
+
+                if abs(other) > 2:
+                    raise RuntimeError(
+                        'Bánh còn lại đã chuyển động. Đo lại.'
+                    )
+
+                cpr = abs(delta) / turns
+                sign = 1 if delta > 0 else -1
+                error = (cpr-reference)/reference*100
+
+                rows.append({
+                    'wheel': name,
+                    'trial': trial,
+                    'turns': turns,
+                    'before': before[index],
+                    'after': after[index],
+                    'delta': delta,
+                    'counts_per_rev': cpr,
+                    'encoder_sign': sign,
+                    'deviation_percent': error
+                })
+
+                print(f'Tổng xung       : {delta}')
+                print(f'Xung/vòng       : {cpr:.3f}')
+                print(f'Dấu encoder     : {sign}')
+                print(f'Lệch cấu hình   : {error:+.2f}%')
+
+        print('\n========== KET QUA ==========')
+
+        for name in ['TRAI', 'PHAI']:
+
+            selected = [r for r in rows if r['wheel'] == name]
+            values = [r['counts_per_rev'] for r in selected]
+            signs = {r['encoder_sign'] for r in selected}
+
+            mean = statistics.mean(values)
+            spread = (max(values)-min(values))/mean*100
+
+            print(f'\nBánh {name}:')
+            print(f'  Trung bình: {mean:.3f} xung/vòng')
+            print(f'  Nhỏ nhất  : {min(values):.3f}')
+            print(f'  Lớn nhất  : {max(values):.3f}')
+            print(f'  Độ phân tán: {spread:.3f}%')
+            print(f'  Dấu encoder: {signs}')
+
+            if spread > 1 or len(signs) != 1:
+                print('  CANH BAO: Cần đo lại.')
+
+        path = Path.home() / 'GPSRobot_Project' / 'calibration'
+        filename = path / (
+            'encoder_' +
+            datetime.now().strftime('%Y%m%d_%H%M%S') +
+            '.csv'
+        )
+
+        with filename.open('w', newline='') as f:
+            writer = csv.DictWriter(
+                f, fieldnames=list(rows[0].keys())
+            )
+            writer.writeheader()
+            writer.writerows(rows)
+
+        print('\nĐã lưu báo cáo:', filename)
+        print('Chưa tự động thay đổi thông số xe.')
+
+    except (KeyboardInterrupt, RuntimeError) as e:
+        print('\nDừng đo:', e)
+
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+
+========== calibration/encoder_calibration_v2.py ==========
+import serial
+import time
+import select
+import sys
+import re
+import csv
+import math
+from datetime import datetime
+from pathlib import Path
+
+PORT = "/dev/gpsrobot_esp32"
+BAUD = 115200
+V = 1.0
+MAX_TIME = 30.0
+CPR_OLD = 998.4
+
+def send(cmd):
+    ser.write((cmd + "\n").encode())
+
+def receive():
+    lines = []
+    while ser.in_waiting:
+        line = ser.readline().decode(errors="replace").strip()
+        if line:
+            lines.append(line)
+    return lines
+
+def stop():
+    for _ in range(3):
+        send("STOP")
+        time.sleep(0.05)
+
+def get_state():
+    send("STATUS")
+    deadline = time.monotonic() + 0.25
+    while time.monotonic() < deadline:
+        for line in receive():
+            if line.startswith(("FAULT", "ERR", "WATCHDOG")):
+                raise RuntimeError(line)
+            if line.startswith("STATE,"):
+                return dict(re.findall(
+                    r"(\w+)=(-?\d+(?:\.\d+)?)", line
+                ))
+        time.sleep(0.005)
+    raise RuntimeError("Mat phan hoi STATUS")
+
+def counts(state):
+    return int(state["count1"]), int(state["count2"])
+
+def settled_counts():
+    stop()
+    receive()
+    previous = None
+    stable = 0
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        state = get_state()
+        current = counts(state)
+
+        if (
+            current == previous
+            and int(state["mode"]) == 0
+            and int(state["pwm1"]) == 0
+            and int(state["pwm2"]) == 0
+        ):
+            stable += 1
+        else:
+            stable = 0
+
+        if stable >= 5:
+            return current
+
+        previous = current
+        time.sleep(0.2)
+
+    raise RuntimeError("Banh chua dung on dinh")
+
+with serial.Serial(
+    PORT, BAUD, timeout=0.03, write_timeout=0.1
+) as ser:
+    try:
+        time.sleep(2)
+        stop()
+        ser.reset_input_buffer()
+        send("PING")
+        time.sleep(0.2)
+
+        if "PONG GPSROBOT_MANUAL_SPEED_S2" not in receive():
+            raise RuntimeError("Sai firmware S2")
+
+        print("\n=== GPSROBOT ENCODER CALIBRATION V2 ===")
+        print("Van toc dat:", V, "m/s")
+        print("Gioi han moi luot:", MAX_TIME, "giay")
+        print("Hai banh se quay dong thoi.")
+        print("ENTER de dung, Ctrl+C de huy.")
+
+        results = []
+
+        for trial in range(1, 4):
+            print(f"\n===== LAN DO {trial}/3 =====")
+            print("Danh dau vi tri bat dau cua hai banh.")
+            input("Khi xe da ke chac chan, nhan ENTER de chay: ")
+
+            start1, start2 = settled_counts()
+            send("ARM")
+            time.sleep(0.05)
+
+            if "OK ARM" not in receive():
+                raise RuntimeError("ARM that bai")
+
+            start_time = time.monotonic()
+            last_display = 0
+
+            try:
+                while True:
+                    now = time.monotonic()
+                    elapsed = now - start_time
+
+                    if elapsed >= MAX_TIME:
+                        print("\nHet thoi gian do.")
+                        break
+
+                    if select.select([sys.stdin], [], [], 0)[0]:
+                        sys.stdin.readline()
+                        break
+
+                    send(f"V={V:.2f},0.0")
+                    state = get_state()
+
+                    if int(state["mode"]) != 2:
+                        raise RuntimeError("ESP32 khong o RUN")
+
+                    c1, c2 = counts(state)
+
+                    if now - last_display >= 0.5:
+                        print(
+                            f"\rT={elapsed:5.1f}s | "
+                            f"ENC1={c1-start1:7d} | "
+                            f"ENC2={c2-start2:7d} | "
+                            f"RPM1={state['rpm1']} | "
+                            f"RPM2={state['rpm2']}   ",
+                            end="", flush=True
+                        )
+                        last_display = now
+
+                    time.sleep(0.05)
+
+            finally:
+                stop()
+
+            end1, end2 = settled_counts()
+            delta1 = end1 - start1
+            delta2 = end2 - start2
+
+            print("\nDA DUNG HAI BANH")
+            print("Delta encoder 1:", delta1)
+            print("Delta encoder 2:", delta2)
+
+            n1 = float(input("So vong thuc te banh 1: "))
+            n2 = float(input("So vong thuc te banh 2: "))
+
+            if not all(
+                math.isfinite(n) and n > 0 for n in (n1, n2)
+            ):
+                raise ValueError("So vong khong hop le")
+
+            if delta1 == 0 or delta2 == 0:
+                raise RuntimeError("Encoder khong co xung")
+
+            cpr1 = abs(delta1) / n1
+            cpr2 = abs(delta2) / n2
+
+            results.append([
+                trial, n1, n2, delta1, delta2, cpr1, cpr2
+            ])
+
+            print(f"CPR banh 1 = {cpr1:.3f}")
+            print(f"CPR banh 2 = {cpr2:.3f}")
+
+        print("\n===== KET QUA HIEU CHUAN =====")
+
+        for wheel, index in [(1, 5), (2, 6)]:
+            values = [r[index] for r in results]
+            mean = sum(values) / len(values)
+            spread = 100 * (max(values)-min(values)) / mean
+
+            print(f"\nBANH {wheel}")
+            print(f"CPR trung binh: {mean:.3f}")
+            print(f"Do phan tan: {spread:.3f}%")
+            print(f"CPR cu: {CPR_OLD}")
+            print("Dat do lap lai" if spread <= 0.5
+                  else "Can do lai")
+
+        folder = Path.home() / "GPSRobot_Project/calibration"
+        path = folder / (
+            "encoder_" + datetime.now().strftime(
+                "%Y%m%d_%H%M%S"
+            ) + ".csv"
+        )
+
+        with path.open("w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow([
+                "trial", "turns1", "turns2",
+                "delta1", "delta2", "cpr1", "cpr2"
+            ])
+            writer.writerows(results)
+
+        print("\nDa luu:", path)
+
+    except KeyboardInterrupt:
+        print("\nDA HUY")
+    except Exception as e:
+        print("\nLOI:", e)
+    finally:
+        stop()
+        print("\nDa gui lenh STOP.")
+
+
+========== THIET BI ==========
+lrwxrwxrwx 1 root root 6 Dec 26 03:55 /dev/gpsrobot_camera -> video2
+lrwxrwxrwx 1 root root 7 Dec 26 03:54 /dev/gpsrobot_esp32 -> ttyUSB0
+lrwxrwxrwx 1 root root 7 Dec 26 03:54 /dev/gpsrobot_imu -> ttyUSB1
+
+========== CAU TRUC DU AN ==========
+./android/GPSRobot/build.gradle.kts
+./android/GPSRobot/.gitignore
+./android/GPSRobot/gradle.properties
+./android/GPSRobot/gradlew
+./android/GPSRobot/gradlew.bat
+./android/GPSRobot/local.properties
+./android/GPSRobot/settings.gradle.kts
+./backups/GPSRobot_REAL_20261203_050848.tar.gz
+./backups/GPSRobot_Simulation_V1.tar.gz
+./calibration/encoder_calibration_v1.py
+./calibration/encoder_calibration_v2.py
+./calibration/__pycache__/encoder_calibration_v1.cpython-312.pyc
+./calibration/__pycache__/encoder_calibration_v2.cpython-312.pyc
+./docs/internet_interfaces.txt
+./docs/ros2_interfaces.txt
+./firebase/backup_login_20261117_035904/firebase_bridge.py
+./firebase/backup_login_20261117_035904/firebase_ros_commands.py
+./firebase/firebase_bridge.py
+./firebase/firebase_command_monitor.py
+./firebase/firebase_credentials.py
+./firebase/firebase_ros_commands.py
+./firebase/firebase_ros_stop.py
+./firebase/firebase_send_stop_test.py
+./firebase/firebase_send_waypoints_test.py
+./firebase/firebase_sim_start_test.py
+./firebase/gpsrobot_firebase_bench_dry.py
+./firebase/gpsrobot_firebase_bench_dry.py.bak_ack_20261204_060454_034692
+./firebase/gpsrobot_firebase_bench_dry.py.bak_heading_20261204_062718_014415
+./firebase/gpsrobot_firebase_bench_dry.py.bak_lease_20261204_060159
+./firebase/gpsrobot_firebase_bench_dry.py.bak_lease_20261204_075125_607041
+./firebase/gpsrobot_firebase_bench_dry.py.bak_network_20261204_060011
+./firebase/gpsrobot_firebase_bench_dry.py.bak_rpp_20261204_054121
+./firebase/gpsrobot_firebase_bench_dry.py.bak_stand_20261204_074527_580275
+./firebase/gpsrobot_firebase_waypoints_real.py
+./firebase/gpsrobot_path_planner_real.py
+./firebase/gpsrobot_path_planner_real_v2.py
+./firebase/gpsrobot_path_planner_real_v3.py
+./firebase/gpsrobot_um980_nmea_ros.py
+./firebase/gpsrobot_um980_nmea_ros.py.bak_20261204_044129
+./firebase/gpsrobot_um980_nmea_ros.py.bak_course_20261204_044532
+./firebase/gpsrobot_um980_to_firebase.py
+./firebase/gpsrobot_um980_to_firebase_v2.py
+./firebase/__pycache__/firebase_bridge.cpython-312.pyc
+./firebase/__pycache__/firebase_command_monitor.cpython-312.pyc
+./firebase/__pycache__/firebase_credentials.cpython-312.pyc
+./firebase/__pycache__/firebase_ros_commands.cpython-312.pyc
+./firebase/__pycache__/firebase_ros_stop.cpython-312.pyc
+./firebase/__pycache__/firebase_send_waypoints_test.cpython-312.pyc
+./firebase/__pycache__/gpsrobot_firebase_waypoints_real.cpython-312.pyc
+./firebase/test_firebase.py
+./firebase/waypoints_real.log
+./launch/gpsrobot_manual_ground.launch.py
+./launch/gpsrobot_manual_speed_s1.launch.py
+./launch/gpsrobot_manual_speed_s2.launch.py
+./launch/gpsrobot_manual_speed_s2.sh
+./launch/gpsrobot_manual_speed.sh
+./launch/gpsrobot_real_all.launch.py
+./launch/gpsrobot_real_all.launch.py.bak_bench_20261204_052815
+./launch/gpsrobot_real_all.launch.py.bak_rpp_20261204_054121
+./launch/gpsrobot.sh
+./launch/__pycache__/gpsrobot_manual_ground.launch.cpython-312.pyc
+./launch/__pycache__/gpsrobot_manual_speed_s1.launch.cpython-312.pyc
+./launch/__pycache__/gpsrobot_manual_speed_s2.launch.cpython-312.pyc
+./launch/__pycache__/gpsrobot_real_all.launch.cpython-312.pyc
+./launch/stop_old_gpsrobot.py
+./localization/ekf_global_preview.yaml
+./localization/ekf_local.yaml
+./localization/ekf_local.yaml.bak
+./localization/ekf_local.yaml.bak_20261224_043243
+./localization/enu_origin.json
+./localization/gpsrobot_gps_pose_preview.py
+./localization/gpsrobot_imu_gyro_for_ekf.py
+./localization/README_VI.txt
+./localization/start_ekf_local.sh
+./localization/start_ekf_local.sh.bak
+./localization/start_global_preview.sh
+./localization/start_gps_enu_v3.sh
+./logs/autostart.log
+./logs/firebase_commands.log
+./logs/firebase_telemetry.log
+./logs/ros2.log
+./navigation/gpsrobot_rpp_v2_debug/actual_path.py
+./navigation/gpsrobot_rpp_v2_debug/android_position.py
+./navigation/gpsrobot_rpp_v2_debug/baseline_pp.py
+./navigation/gpsrobot_rpp_v2_debug/ekf_tf.py
+./navigation/gpsrobot_rpp_v2_debug/gpsrobot_all.launch.py
+./navigation/gpsrobot_rpp_v2_debug/gpsrobot_local_wgs84.py
+./navigation/gpsrobot_rpp_v2_debug/path_geometry.py
+./navigation/gpsrobot_rpp_v2_debug/regulated_pp_v2.py
+./navigation/gpsrobot_rpp_v2_debug/runtime_params.json
+./navigation/gpsrobot_rpp_v2_debug/speed_plan.py
+./navigation/gpsrobot_system/actual_path.py
+./navigation/gpsrobot_system_adaptive/actual_path.py
+./navigation/gpsrobot_system_adaptive/android_position.py
+./navigation/gpsrobot_system_adaptive/baseline_pp.py
+./navigation/gpsrobot_system_adaptive/ekf_tf.py
+./navigation/gpsrobot_system_adaptive/gpsrobot_all.launch.py
+./navigation/gpsrobot_system_adaptive/gpsrobot_local_wgs84.py
+./navigation/gpsrobot_system_adaptive/path_geometry.py
+./navigation/gpsrobot_system_adaptive/regulated_pp.py
+./navigation/gpsrobot_system/android_position.py
+./navigation/gpsrobot_system/ekf_tf.py
+./navigation/gpsrobot_system/gpsrobot_all.launch.py
+./navigation/gpsrobot_system/pure_pursuit.py
+./navigation/gpsrobot_system_rpp_v2/actual_path.py
+./navigation/gpsrobot_system_rpp_v2/android_position.py
+./navigation/gpsrobot_system_rpp_v2/baseline_pp.py
+./navigation/gpsrobot_system_rpp_v2/ekf_tf.py
+./navigation/gpsrobot_system_rpp_v2/gpsrobot_all.launch.py
+./navigation/gpsrobot_system_rpp_v2/gpsrobot_local_wgs84.py
+./navigation/gpsrobot_system_rpp_v2/path_geometry.py
+./navigation/gpsrobot_system_rpp_v2/regulated_pp_v2.py
+./navigation/gpsrobot_system_rpp_v2/runtime_params.json
+./navigation/gpsrobot_system_rpp_v2/speed_plan.py
+./navigation/gpsrobot_system_wgs84/actual_path.py
+./navigation/gpsrobot_system_wgs84/android_position.py
+./navigation/gpsrobot_system_wgs84/ekf_tf.py
+./navigation/gpsrobot_system_wgs84/gpsrobot_all.launch.py
+./navigation/gpsrobot_system_wgs84/gpsrobot_local_wgs84.py
+./navigation/gpsrobot_system_wgs84/pure_pursuit.py
+./navigation/real/align_core.py
+./navigation/real/rpp_align_preview.py
+./navigation/real/rpp_bench_test.py
+./navigation/real/rpp_real_preview.py
+./navigation/real/test_align.py
+./README_VI.txt
+./scripts/gpsrobot_autostart.sh
+./scripts/start_gpsrobot.sh
+./scripts/start_gpsrobot.sh.backup_20261118_025730
+./scripts/start_gpsrobot.sh.backup_20261118_031350
+./scripts/start_gpsrobot.sh.backup_before_fix
+./sensors/gpsrobot_hwt905_ros.py
+./sensors/gpsrobot_hwt905_ros.py.bak_20261204_030212
+./sensors/gpsrobot_hwt905_ros.py.bak_20261204_063116
+./sensors/gpsrobot_hwt905_ros.py.bak_20261204_073119
+./sensors/gpsrobot_imu_ros_bridge.py
+./sensors/gpsrobot_wheel_odom_real.py
+./sensors/gpsrobot_wheel_odom_real.py.bak_20261224_043243
+./sensors/__pycache__/gpsrobot_imu_ros_bridge.cpython-312.pyc
+./.venv_webrtc/bin/activate
+./.venv_webrtc/bin/activate.csh
+./.venv_webrtc/bin/activate.fish
+./.venv_webrtc/bin/Activate.ps1
+./.venv_webrtc/bin/cffi-gen-src
+./.venv_webrtc/bin/pip
+./.venv_webrtc/bin/pip3
+./.venv_webrtc/bin/pip3.12
+./.venv_webrtc/bin/pyav
+./.venv_webrtc/pyvenv.cfg
+./vision/gpsrobot_camera_node.py
+./vision/gpsrobot_manual_mode_manager.py
+./vision/gpsrobot_manual_mode_manager_speed_s1.py
+./vision/gpsrobot_manual_mode_manager_speed_s2.py
+./vision/gpsrobot_manual_mode_manager_speed_s2.py.bak_20261224_041718
+./vision/gpsrobot_webrtc_server.py
+./vision/gpsrobot_webrtc_server.py.save
+./vision/gpsrobot_webrtc_server_speed_s1.py
+./vision/gpsrobot_webrtc_server_speed_s2.py
+./vision/__pycache__/gpsrobot_camera_node.cpython-312.pyc
+./vision/__pycache__/gpsrobot_manual_mode_manager_speed_s2.cpython-312.pyc
+./.vscode/settings.json

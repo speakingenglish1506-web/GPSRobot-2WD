@@ -1,0 +1,636 @@
+SPEED S2 LIVE stage 4: motor power OFF at startup; supervised closed flat area only.
+[INFO] [launch]: All log files can be found below /home/nguyendang/.ros/log/2026-12-28-05-02-05-033128-nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF-59382
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: MANUAL GROUND LIVE | AUTO isolated | SPEED S2 stage 4 max 1.00 m/s | 1.20 rad/s | GPS not required | IMU PD enabled
+[INFO] [camera-c920-1]: process started with pid [59429]
+[INFO] [manual-mode-manager-2]: process started with pid [59430]
+[INFO] [esp32-serial-3]: process started with pid [59431]
+[INFO] [webrtc-manual-4]: process started with pid [59432]
+[manual-mode-manager-2] [WARN] [1798452125.843414026] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | press guard v2 | AUTO isolated
+[manual-mode-manager-2] [INFO] [1798452125.882215171] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[camera-c920-1] [INFO] [1798452126.758375818] [gpsrobot_camera_node]: C920 CAMERA READY
+[esp32-serial-3] [INFO] [1798452127.869303430] [gpsrobot_serial_bridge]: ESP32 port=/dev/gpsrobot_esp32 enable_motors=True
+[esp32-serial-3] [INFO] [1798452127.957542673] [gpsrobot_serial_bridge]: ESP32: PONG GPSROBOT_MANUAL_SPEED_S2
+[esp32-serial-3] [INFO] [1798452128.057559538] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452128.757821009] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=20.4
+[esp32-serial-3] [INFO] [1798452129.157723994] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452130.257822787] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452130.789491653] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=28.1
+[esp32-serial-3] [INFO] [1798452131.258697313] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452132.257293701] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452132.789872806] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=21.0
+[esp32-serial-3] [INFO] [1798452133.357732641] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452134.359199698] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452134.789913006] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=21.0
+[esp32-serial-3] [INFO] [1798452135.457712837] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452136.557679174] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452136.822289735] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=25.1
+[esp32-serial-3] [INFO] [1798452137.657573586] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452138.658001946] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452138.859103287] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=20.1
+[esp32-serial-3] [INFO] [1798452139.657460646] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452140.758024832] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452140.890854394] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=27.1
+[esp32-serial-3] [INFO] [1798452141.857371633] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452142.858133084] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452142.891146836] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=20.0
+[esp32-serial-3] [INFO] [1798452143.957914364] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452144.922725062] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=23.1
+[esp32-serial-3] [INFO] [1798452144.957720281] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452145.957730811] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452146.922934353] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=23.5
+[esp32-serial-3] [INFO] [1798452147.057655507] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452148.267486566] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452148.960513035] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=17.7
+[esp32-serial-3] [INFO] [1798452149.158696566] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452150.258911837] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452150.961512791] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452151.358684892] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452152.358843223] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452152.961816818] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452153.458843766] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452154.458386328] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452155.025970501] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452155.558354019] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452156.658751979] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452157.094343464] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452157.757911371] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452158.858258923] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452159.095625686] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452159.958843185] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452161.058791045] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452161.158583409] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452162.058985420] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452163.058341916] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452163.159052455] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452164.158243157] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('172.31.30.245', 36204) -> ('172.31.100.112', 49710)) State.FROZEN -> State.WAITING
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('100.93.33.100', 50781) -> ('172.31.100.112', 49710)) State.FROZEN -> State.WAITING
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('10.0.3.1', 54302) -> ('172.31.100.112', 49710)) State.FROZEN -> State.WAITING
+[webrtc-manual-4] INFO WebRTC state: connecting
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('172.31.30.245', 36204) -> ('172.31.100.112', 49710)) State.WAITING -> State.IN_PROGRESS
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('172.31.30.245', 36204) -> ('172.31.100.112', 49710)) State.IN_PROGRESS -> State.SUCCEEDED
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('100.93.33.100', 50781) -> ('172.31.100.112', 49710)) State.WAITING -> removed
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('10.0.3.1', 54302) -> ('172.31.100.112', 49710)) State.WAITING -> removed
+[webrtc-manual-4] INFO Connection(0) ICE completed
+[webrtc-manual-4] INFO WebRTC state: connected
+[webrtc-manual-4] INFO Connection(0) Discovered peer reflexive candidate Candidate(HjW260zrv7 1 udp 1845501695 100.69.27.41 49710 typ prflx)
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('100.93.33.100', 50781) -> ('100.69.27.41', 49710)) State.WAITING -> State.IN_PROGRESS
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('100.93.33.100', 50781) -> ('100.69.27.41', 49710)) State.IN_PROGRESS -> State.SUCCEEDED
+[camera-c920-1] [INFO] [1798452165.222730332] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452165.258579099] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452166.258489833] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452167.290998769] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452167.358262088] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452168.458537209] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452169.355317934] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.5
+[esp32-serial-3] [INFO] [1798452169.558712512] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36991,count2=-37338,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452170.558560991] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36991,count2=-37338,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452171.355515779] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452171.558265935] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36991,count2=-37338,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452172.658556652] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36991,count2=-37338,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452173.423598247] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452173.758583611] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36991,count2=-37338,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452174.758344473] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36991,count2=-37338,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.080 R=+0.080 m/s | command
+[manual-mode-manager-2] [INFO] [1798452175.188582785] [gpsrobot_manual_mode_manager]: PD REF = -0.211 deg
+[manual-mode-manager-2] [INFO] [1798452175.190376415] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.080 w=-0.0000
+[manual-mode-manager-2] [INFO] [1798452175.192232356] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452175.235120965] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452175.283933205] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452175.334260820] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452175.384513978] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452175.433951936] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.000
+[camera-c920-1] [INFO] [1798452175.455781276] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.3
+[manual-mode-manager-2] [INFO] [1798452175.474823667] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.001
+[manual-mode-manager-2] [INFO] [1798452175.533831903] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.002
+[manual-mode-manager-2] [INFO] [1798452175.583361962] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.001
+[manual-mode-manager-2] [INFO] [1798452175.634894390] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.080 w=-0.002
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452175.727958454] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[esp32-serial-3] [INFO] [1798452175.758618430] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-36995,count2=-37343,rpm1=0.00,rpm2=0.73,pwm1=32,pwm2=34
+[esp32-serial-3] [INFO] [1798452176.858827047] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37343,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452177.456037651] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452177.858852071] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37343,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452178.958233162] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37343,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452179.456289818] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452179.958325133] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36994,count2=-37343,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.140 R=+0.140 m/s | command
+[manual-mode-manager-2] [INFO] [1798452180.488972922] [gpsrobot_manual_mode_manager]: PD REF = -0.069 deg
+[manual-mode-manager-2] [INFO] [1798452180.490169148] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.140 w=-0.0000
+[manual-mode-manager-2] [INFO] [1798452180.491372107] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452180.534873418] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452180.583647519] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452180.633638528] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452180.684152322] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452180.733967476] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452180.773989572] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452180.833590439] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452180.873081504] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.002
+[manual-mode-manager-2] [INFO] [1798452180.934474285] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.002
+[esp32-serial-3] [INFO] [1798452180.958828932] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-36995,count2=-37344,rpm1=0.01,rpm2=0.00,pwm1=34,pwm2=38
+[manual-mode-manager-2] [INFO] [1798452180.973078039] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.003
+[manual-mode-manager-2] [INFO] [1798452181.033668583] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.008
+[manual-mode-manager-2] [INFO] [1798452181.075836061] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.018
+[manual-mode-manager-2] [INFO] [1798452181.134209532] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.022
+[manual-mode-manager-2] [INFO] [1798452181.173638079] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.026
+[manual-mode-manager-2] [INFO] [1798452181.233349184] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.031
+[manual-mode-manager-2] [INFO] [1798452181.274573943] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.036
+[manual-mode-manager-2] [INFO] [1798452181.333756161] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.039
+[manual-mode-manager-2] [INFO] [1798452181.373839301] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.041
+[manual-mode-manager-2] [INFO] [1798452181.433653869] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.041
+[camera-c920-1] [INFO] [1798452181.456750646] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798452181.474353718] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.044
+[manual-mode-manager-2] [INFO] [1798452181.532634979] [gpsrobot_manual_mode_manager]: PD | error=-2.700 deg v=+0.140 w=-0.0415
+[manual-mode-manager-2] [INFO] [1798452181.533996319] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.041
+[manual-mode-manager-2] [INFO] [1798452181.574073868] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.036
+[manual-mode-manager-2] [INFO] [1798452181.633698473] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.037
+[manual-mode-manager-2] [INFO] [1798452181.673978610] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.038
+[manual-mode-manager-2] [INFO] [1798452181.733813347] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.038
+[manual-mode-manager-2] [INFO] [1798452181.773263637] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.039
+[manual-mode-manager-2] [INFO] [1798452181.834162300] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.040
+[manual-mode-manager-2] [INFO] [1798452181.875069828] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.016
+[manual-mode-manager-2] [INFO] [1798452181.933820919] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452181.974530198] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.003
+[manual-mode-manager-2] [INFO] [1798452182.034196530] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.005
+[esp32-serial-3] [INFO] [1798452182.058759619] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-37047,count2=-37410,rpm1=7.23,rpm2=1.19,pwm1=32,pwm2=42
+[manual-mode-manager-2] [INFO] [1798452182.074844302] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.006
+[manual-mode-manager-2] [INFO] [1798452182.133978928] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.004
+[manual-mode-manager-2] [INFO] [1798452182.173928822] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.004
+[manual-mode-manager-2] [INFO] [1798452182.233759362] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.023
+[manual-mode-manager-2] [INFO] [1798452182.273447262] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.028
+[manual-mode-manager-2] [INFO] [1798452182.333627128] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.040
+[manual-mode-manager-2] [INFO] [1798452182.373970433] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.044
+[manual-mode-manager-2] [INFO] [1798452182.434255985] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.037
+[manual-mode-manager-2] [INFO] [1798452182.474286577] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.039
+[manual-mode-manager-2] [INFO] [1798452182.533970641] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.043
+[manual-mode-manager-2] [INFO] [1798452182.572144652] [gpsrobot_manual_mode_manager]: PD | error=-2.868 deg v=+0.140 w=-0.0455
+[manual-mode-manager-2] [INFO] [1798452182.573336699] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.046
+[manual-mode-manager-2] [INFO] [1798452182.633719332] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.047
+[manual-mode-manager-2] [INFO] [1798452182.674290074] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.049
+[manual-mode-manager-2] [INFO] [1798452182.733615183] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.049
+[manual-mode-manager-2] [INFO] [1798452182.774343042] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.046
+[manual-mode-manager-2] [INFO] [1798452182.833703571] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.045
+[manual-mode-manager-2] [INFO] [1798452182.884167353] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.046
+[manual-mode-manager-2] [INFO] [1798452182.934651104] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.050
+[manual-mode-manager-2] [INFO] [1798452182.973285187] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.051
+[manual-mode-manager-2] [INFO] [1798452183.033610053] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.054
+[manual-mode-manager-2] [INFO] [1798452183.075867956] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.055
+[manual-mode-manager-2] [INFO] [1798452183.133906234] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.056
+[esp32-serial-3] [INFO] [1798452183.158254389] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-37233,count2=-37630,rpm1=12.73,rpm2=14.10,pwm1=28,pwm2=30
+[manual-mode-manager-2] [INFO] [1798452183.173498151] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.053
+[manual-mode-manager-2] [INFO] [1798452183.233826489] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.053
+[manual-mode-manager-2] [INFO] [1798452183.276173838] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.052
+[manual-mode-manager-2] [INFO] [1798452183.333643060] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.052
+[manual-mode-manager-2] [INFO] [1798452183.374069763] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.052
+[manual-mode-manager-2] [INFO] [1798452183.434016754] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.056
+[camera-c920-1] [INFO] [1798452183.457151348] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798452183.473743765] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.058
+[manual-mode-manager-2] [INFO] [1798452183.533857783] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.061
+[manual-mode-manager-2] [INFO] [1798452183.572913868] [gpsrobot_manual_mode_manager]: PD | error=-5.156 deg v=+0.140 w=-0.0657
+[manual-mode-manager-2] [INFO] [1798452183.574145774] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.066
+[manual-mode-manager-2] [INFO] [1798452183.633577504] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.069
+[manual-mode-manager-2] [INFO] [1798452183.676364125] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.072
+[manual-mode-manager-2] [INFO] [1798452183.734290533] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.074
+[manual-mode-manager-2] [INFO] [1798452183.773920825] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.068
+[manual-mode-manager-2] [INFO] [1798452183.833597625] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.069
+[manual-mode-manager-2] [INFO] [1798452183.873602932] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.077
+[manual-mode-manager-2] [INFO] [1798452183.934446731] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.081
+[manual-mode-manager-2] [INFO] [1798452183.974542856] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.081
+[manual-mode-manager-2] [INFO] [1798452184.034424003] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.084
+[manual-mode-manager-2] [INFO] [1798452184.074347173] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.087
+[manual-mode-manager-2] [INFO] [1798452184.133868952] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.087
+[esp32-serial-3] [INFO] [1798452184.158915572] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-37424,count2=-37844,rpm1=11.29,rpm2=13.79,pwm1=31,pwm2=29
+[manual-mode-manager-2] [INFO] [1798452184.173436264] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.087
+[manual-mode-manager-2] [INFO] [1798452184.233928846] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.089
+[manual-mode-manager-2] [INFO] [1798452184.283828207] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.086
+[manual-mode-manager-2] [INFO] [1798452184.332648643] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.088
+[manual-mode-manager-2] [INFO] [1798452184.373111421] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.090
+[manual-mode-manager-2] [INFO] [1798452184.433937066] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.091
+[manual-mode-manager-2] [INFO] [1798452184.473645986] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.093
+[manual-mode-manager-2] [INFO] [1798452184.533990869] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.092
+[manual-mode-manager-2] [INFO] [1798452184.573950390] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.095
+[manual-mode-manager-2] [INFO] [1798452184.582517348] [gpsrobot_manual_mode_manager]: PD | error=-8.237 deg v=+0.140 w=-0.0946
+[manual-mode-manager-2] [INFO] [1798452184.633640128] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.094
+[manual-mode-manager-2] [INFO] [1798452184.675422043] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.095
+[manual-mode-manager-2] [INFO] [1798452184.733696075] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.096
+[manual-mode-manager-2] [INFO] [1798452184.773471515] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.097
+[manual-mode-manager-2] [INFO] [1798452184.833699619] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.098
+[manual-mode-manager-2] [INFO] [1798452184.873901325] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.098
+[manual-mode-manager-2] [INFO] [1798452184.933651421] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.099
+[manual-mode-manager-2] [INFO] [1798452184.973552147] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.100
+[manual-mode-manager-2] [INFO] [1798452185.074623866] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.099
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452185.122361111] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[esp32-serial-3] [INFO] [1798452185.158189958] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-37620,count2=-38060,rpm1=13.12,rpm2=14.29,pwm1=30,pwm2=29
+[camera-c920-1] [INFO] [1798452185.520502690] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=14.5
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | RIGHT | L=+0.078 R=-0.078 m/s | command
+[manual-mode-manager-2] [INFO] [1798452185.992331733] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=-0.400
+[esp32-serial-3] [INFO] [1798452186.258749575] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-37660,count2=-38088,rpm1=0.72,rpm2=-1.92,pwm1=26,pwm2=26
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452186.428651387] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | RIGHT | L=+0.078 R=-0.078 m/s | command
+[manual-mode-manager-2] [INFO] [1798452186.863391132] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=-0.400
+[esp32-serial-3] [INFO] [1798452187.359016052] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-37672,count2=-38067,rpm1=1.65,rpm2=-2.86,pwm1=28,pwm2=30
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452187.362201026] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[camera-c920-1] [INFO] [1798452187.521172907] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.140 R=+0.140 m/s | command
+[manual-mode-manager-2] [INFO] [1798452187.778975162] [gpsrobot_manual_mode_manager]: PD REF = 4.584 deg
+[manual-mode-manager-2] [INFO] [1798452187.779555329] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.140 w=+0.0003
+[manual-mode-manager-2] [INFO] [1798452187.780248668] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452187.833622229] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452187.883754206] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452187.934187433] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452187.978486385] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452188.033851856] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452188.074138708] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452188.133631386] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.001
+[manual-mode-manager-2] [INFO] [1798452188.173763855] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.004
+[manual-mode-manager-2] [INFO] [1798452188.233688951] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.002
+[manual-mode-manager-2] [INFO] [1798452188.274172728] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.003
+[manual-mode-manager-2] [INFO] [1798452188.333802967] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.003
+[esp32-serial-3] [INFO] [1798452188.358618040] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-37675,count2=-38066,rpm1=0.27,rpm2=0.34,pwm1=35,pwm2=40
+[manual-mode-manager-2] [INFO] [1798452188.374419784] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.003
+[manual-mode-manager-2] [INFO] [1798452188.434883547] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.004
+[manual-mode-manager-2] [INFO] [1798452188.474902342] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.002
+[manual-mode-manager-2] [INFO] [1798452188.533707123] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452188.575463264] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.018
+[manual-mode-manager-2] [INFO] [1798452188.633572090] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.030
+[manual-mode-manager-2] [INFO] [1798452188.674274946] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.034
+[manual-mode-manager-2] [INFO] [1798452188.733901267] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.034
+[manual-mode-manager-2] [INFO] [1798452188.774039717] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.037
+[manual-mode-manager-2] [INFO] [1798452188.782814728] [gpsrobot_manual_mode_manager]: PD | error=+1.376 deg v=+0.140 w=+0.0367
+[manual-mode-manager-2] [INFO] [1798452188.834262337] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.033
+[manual-mode-manager-2] [INFO] [1798452188.873866119] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.034
+[manual-mode-manager-2] [INFO] [1798452188.933901521] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.034
+[manual-mode-manager-2] [INFO] [1798452188.973970946] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.031
+[manual-mode-manager-2] [INFO] [1798452189.034428462] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.032
+[manual-mode-manager-2] [INFO] [1798452189.073425209] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.032
+[manual-mode-manager-2] [INFO] [1798452189.134593453] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.032
+[manual-mode-manager-2] [INFO] [1798452189.173997979] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.036
+[manual-mode-manager-2] [INFO] [1798452189.233832941] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.037
+[manual-mode-manager-2] [INFO] [1798452189.276093295] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.038
+[manual-mode-manager-2] [INFO] [1798452189.333481811] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.039
+[manual-mode-manager-2] [INFO] [1798452189.374365667] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.032
+[manual-mode-manager-2] [INFO] [1798452189.434251317] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.026
+[esp32-serial-3] [INFO] [1798452189.458833691] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-37825,count2=-38184,rpm1=10.20,rpm2=11.46,pwm1=26,pwm2=33
+[manual-mode-manager-2] [INFO] [1798452189.473546750] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.025
+[manual-mode-manager-2] [INFO] [1798452189.534576343] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.028
+[manual-mode-manager-2] [INFO] [1798452189.578017591] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.027
+[camera-c920-1] [INFO] [1798452189.584406574] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798452189.634158091] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.028
+[manual-mode-manager-2] [INFO] [1798452189.674396472] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.032
+[manual-mode-manager-2] [INFO] [1798452189.733909642] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.044
+[manual-mode-manager-2] [INFO] [1798452189.773611782] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.046
+[manual-mode-manager-2] [INFO] [1798452189.832733736] [gpsrobot_manual_mode_manager]: PD | error=+3.272 deg v=+0.140 w=+0.0431
+[manual-mode-manager-2] [INFO] [1798452189.833926424] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.043
+[manual-mode-manager-2] [INFO] [1798452189.873980774] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.037
+[manual-mode-manager-2] [INFO] [1798452189.933542008] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.037
+[manual-mode-manager-2] [INFO] [1798452189.973782693] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.035
+[manual-mode-manager-2] [INFO] [1798452190.033478037] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.034
+[manual-mode-manager-2] [INFO] [1798452190.074947605] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.034
+[manual-mode-manager-2] [INFO] [1798452190.134292948] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.036
+[manual-mode-manager-2] [INFO] [1798452190.174833405] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.032
+[manual-mode-manager-2] [INFO] [1798452190.234674020] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.029
+[manual-mode-manager-2] [INFO] [1798452190.277587628] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.024
+[manual-mode-manager-2] [INFO] [1798452190.333944775] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.023
+[manual-mode-manager-2] [INFO] [1798452190.373289609] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.022
+[manual-mode-manager-2] [INFO] [1798452190.433826628] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.023
+[manual-mode-manager-2] [INFO] [1798452190.473706330] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.023
+[manual-mode-manager-2] [INFO] [1798452190.533960024] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.026
+[esp32-serial-3] [INFO] [1798452190.558038286] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-38074,count2=-38444,rpm1=12.84,rpm2=13.73,pwm1=23,pwm2=30
+[manual-mode-manager-2] [INFO] [1798452190.573997255] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.025
+[manual-mode-manager-2] [INFO] [1798452190.633252883] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.024
+[manual-mode-manager-2] [INFO] [1798452190.673088458] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.018
+[manual-mode-manager-2] [INFO] [1798452190.733243469] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.025
+[manual-mode-manager-2] [INFO] [1798452190.776563434] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.022
+[manual-mode-manager-2] [INFO] [1798452190.834185289] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.020
+[manual-mode-manager-2] [INFO] [1798452190.872648345] [gpsrobot_manual_mode_manager]: PD | error=+2.286 deg v=+0.140 w=+0.0182
+[manual-mode-manager-2] [INFO] [1798452190.874481668] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.018
+[manual-mode-manager-2] [INFO] [1798452190.933639394] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.018
+[manual-mode-manager-2] [INFO] [1798452190.974869332] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.018
+[manual-mode-manager-2] [INFO] [1798452191.034304638] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.018
+[manual-mode-manager-2] [INFO] [1798452191.075582916] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.014
+[manual-mode-manager-2] [INFO] [1798452191.134362512] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.013
+[manual-mode-manager-2] [INFO] [1798452191.184083246] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.013
+[manual-mode-manager-2] [INFO] [1798452191.234082615] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.013
+[manual-mode-manager-2] [INFO] [1798452191.277270094] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.013
+[manual-mode-manager-2] [INFO] [1798452191.384722651] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.009
+[manual-mode-manager-2] [INFO] [1798452191.434254353] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.007
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | mode manager guard
+[manual-mode-manager-2] [WARN] [1798452191.532538231] [gpsrobot_manual_mode_manager]: MANUAL GUARD STOP | request watchdog | release and new press required
+[manual-mode-manager-2] [INFO] [1798452191.533250577] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[esp32-serial-3] [INFO] [1798452191.558497576] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-38274,count2=-38624,rpm1=17.38,rpm2=10.20,pwm1=23,pwm2=35
+[camera-c920-1] [INFO] [1798452191.585021819] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452192.658750943] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38328,count2=-38672,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.140 R=+0.140 m/s | command
+[manual-mode-manager-2] [INFO] [1798452192.677628988] [gpsrobot_manual_mode_manager]: PD REF = 3.968 deg
+[manual-mode-manager-2] [INFO] [1798452192.678637294] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.140 w=-0.0004
+[manual-mode-manager-2] [INFO] [1798452192.680407924] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452192.733819693] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452192.783791632] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452192.833645850] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452192.874894815] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452192.933945895] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452192.983675579] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452193.034270775] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452193.084033977] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[manual-mode-manager-2] [WARN] [1798452193.132796409] [gpsrobot_manual_mode_manager]: MANUAL GUARD STOP | request watchdog | release and new press required
+[manual-mode-manager-2] [INFO] [1798452193.133787171] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | mode manager guard
+[camera-c920-1] [INFO] [1798452193.585461624] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452193.758186595] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38335,count2=-38679,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452194.758810461] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38335,count2=-38679,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.210 R=+0.210 m/s | command
+[manual-mode-manager-2] [INFO] [1798452195.252090711] [gpsrobot_manual_mode_manager]: PD REF = 3.894 deg
+[manual-mode-manager-2] [INFO] [1798452195.252716117] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.210 w=-0.0003
+[manual-mode-manager-2] [INFO] [1798452195.253875198] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452195.334347835] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452195.383684679] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452195.407692407] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452195.474753988] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452195.534283592] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452195.575048652] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.001
+[camera-c920-1] [INFO] [1798452195.586271009] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798452195.633612955] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452195.674410899] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.001
+[manual-mode-manager-2] [INFO] [1798452195.733544708] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[esp32-serial-3] [INFO] [1798452195.758313136] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-38339,count2=-38683,rpm1=0.82,rpm2=0.49,pwm1=36,pwm2=41
+[manual-mode-manager-2] [INFO] [1798452195.776935462] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452195.834298551] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452195.875918616] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452195.934275974] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452195.976824297] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.006
+[manual-mode-manager-2] [INFO] [1798452196.034601233] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.009
+[manual-mode-manager-2] [INFO] [1798452196.074154854] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.010
+[manual-mode-manager-2] [INFO] [1798452196.134208476] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.004
+[manual-mode-manager-2] [INFO] [1798452196.176317784] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.004
+[manual-mode-manager-2] [INFO] [1798452196.233614506] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.002
+[manual-mode-manager-2] [INFO] [1798452196.277178193] [gpsrobot_manual_mode_manager]: PD | error=-0.346 deg v=+0.210 w=-0.0082
+[manual-mode-manager-2] [INFO] [1798452196.278631430] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.008
+[manual-mode-manager-2] [INFO] [1798452196.333610942] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.013
+[manual-mode-manager-2] [INFO] [1798452196.377150261] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.015
+[manual-mode-manager-2] [INFO] [1798452196.433820866] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.006
+[manual-mode-manager-2] [INFO] [1798452196.474438952] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.005
+[manual-mode-manager-2] [INFO] [1798452196.533770020] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.007
+[manual-mode-manager-2] [INFO] [1798452196.574759053] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.016
+[manual-mode-manager-2] [INFO] [1798452196.634311483] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.009
+[manual-mode-manager-2] [INFO] [1798452196.674578502] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.006
+[manual-mode-manager-2] [INFO] [1798452196.733705339] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.003
+[esp32-serial-3] [INFO] [1798452196.758041807] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-38562,count2=-38916,rpm1=16.88,rpm2=16.53,pwm1=29,pwm2=36
+[manual-mode-manager-2] [INFO] [1798452196.775284157] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.001
+[manual-mode-manager-2] [INFO] [1798452196.833758717] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.001
+[manual-mode-manager-2] [INFO] [1798452196.874079290] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452196.934288989] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.002
+[manual-mode-manager-2] [INFO] [1798452196.975519906] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.002
+[manual-mode-manager-2] [INFO] [1798452197.033727758] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.009
+[manual-mode-manager-2] [INFO] [1798452197.075394703] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.010
+[manual-mode-manager-2] [INFO] [1798452197.133621459] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.013
+[manual-mode-manager-2] [INFO] [1798452197.179041917] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.014
+[manual-mode-manager-2] [INFO] [1798452197.233625877] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.014
+[manual-mode-manager-2] [INFO] [1798452197.276354492] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.015
+[manual-mode-manager-2] [INFO] [1798452197.282312113] [gpsrobot_manual_mode_manager]: PD | error=+0.568 deg v=+0.210 w=+0.0154
+[manual-mode-manager-2] [INFO] [1798452197.334288415] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.009
+[manual-mode-manager-2] [INFO] [1798452197.373954250] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.010
+[manual-mode-manager-2] [INFO] [1798452197.433974559] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452197.474302562] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.008
+[manual-mode-manager-2] [INFO] [1798452197.533588182] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.004
+[manual-mode-manager-2] [INFO] [1798452197.574627969] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.005
+[manual-mode-manager-2] [INFO] [1798452197.634197014] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.017
+[camera-c920-1] [INFO] [1798452197.649694103] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798452197.674504096] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.022
+[manual-mode-manager-2] [INFO] [1798452197.733909601] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.004
+[manual-mode-manager-2] [INFO] [1798452197.775396634] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.003
+[manual-mode-manager-2] [INFO] [1798452197.833734257] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.003
+[esp32-serial-3] [INFO] [1798452197.858984853] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-38826,count2=-39159,rpm1=-0.01,rpm2=-0.40,pwm1=42,pwm2=50
+[manual-mode-manager-2] [INFO] [1798452197.875154559] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.006
+[manual-mode-manager-2] [INFO] [1798452197.933803412] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.006
+[manual-mode-manager-2] [INFO] [1798452197.975066717] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.006
+[manual-mode-manager-2] [INFO] [1798452198.033636130] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.006
+[manual-mode-manager-2] [INFO] [1798452198.075116394] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.006
+[manual-mode-manager-2] [INFO] [1798452198.133921384] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.005
+[manual-mode-manager-2] [INFO] [1798452198.174587243] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.005
+[manual-mode-manager-2] [INFO] [1798452198.233643606] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.005
+[manual-mode-manager-2] [INFO] [1798452198.278150309] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.006
+[manual-mode-manager-2] [INFO] [1798452198.332371932] [gpsrobot_manual_mode_manager]: PD | error=+0.546 deg v=+0.210 w=+0.0055
+[manual-mode-manager-2] [INFO] [1798452198.333415866] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.006
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452198.355796457] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.210 R=+0.210 m/s | command
+[manual-mode-manager-2] [INFO] [1798452198.490227749] [gpsrobot_manual_mode_manager]: PD REF = 3.367 deg
+[manual-mode-manager-2] [INFO] [1798452198.491888402] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452198.583767500] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452198.633703158] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452198.683640578] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452198.734096053] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452198.775013876] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452198.833829467] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452198.880406685] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452198.934273493] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[esp32-serial-3] [INFO] [1798452198.958912067] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-38824,count2=-39156,rpm1=0.01,rpm2=-0.00,pwm1=34,pwm2=38
+[manual-mode-manager-2] [INFO] [1798452198.975152209] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452199.033610376] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452199.074292932] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452199.133766384] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452199.174919512] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452199.233742881] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.001
+[manual-mode-manager-2] [INFO] [1798452199.274412231] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452199.332478346] [gpsrobot_manual_mode_manager]: PD | error=-0.011 deg v=+0.210 w=-0.0013
+[manual-mode-manager-2] [INFO] [1798452199.334337829] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.001
+[manual-mode-manager-2] [INFO] [1798452199.375161832] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452199.433842060] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.001
+[esp32-serial-3] [INFO] [1798452199.458322932] [gpsrobot_serial_bridge]: ESP32: FAULT ENCODER_OR_STALL
+[manual-mode-manager-2] [INFO] [1798452199.475128279] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452199.533816834] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452199.574519820] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[manual-mode-manager-2] [INFO] [1798452199.633609440] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.001
+[camera-c920-1] [INFO] [1798452199.649933134] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798452199.675300020] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452199.733677917] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452199.780385775] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452199.833634204] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452199.875342920] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452199.934021716] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452199.977202966] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452200.033654344] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.210 w=+0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452200.036559204] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[esp32-serial-3] [INFO] [1798452200.058530727] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452201.158358591] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452201.717908586] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452202.258923417] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.140 R=+0.140 m/s | command
+[manual-mode-manager-2] [INFO] [1798452203.293323269] [gpsrobot_manual_mode_manager]: PD REF = 3.354 deg
+[manual-mode-manager-2] [INFO] [1798452203.294938873] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.140 w=-0.0000
+[manual-mode-manager-2] [INFO] [1798452203.296450623] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[esp32-serial-3] [INFO] [1798452203.358368290] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[manual-mode-manager-2] [INFO] [1798452203.383906078] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.433619546] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.482973420] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.534293134] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.575173275] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.633593924] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.675085583] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=+0.000
+[camera-c920-1] [INFO] [1798452203.718173197] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798452203.733934621] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.776366200] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.833642147] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.874855671] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.933649711] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452203.975718921] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452204.034256915] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452204.075038348] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452204.133687496] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452204.175704518] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452204.233896371] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452204.275044301] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452204.332489823] [gpsrobot_manual_mode_manager]: PD | error=-0.001 deg v=+0.140 w=-0.0000
+[manual-mode-manager-2] [INFO] [1798452204.333741734] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452204.339794085] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[esp32-serial-3] [INFO] [1798452204.458465631] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452205.558336358] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452205.718630562] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452206.658830757] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452207.658491380] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452207.783011197] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452208.758481127] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.140 R=+0.140 m/s | command
+[manual-mode-manager-2] [INFO] [1798452209.539495013] [gpsrobot_manual_mode_manager]: PD REF = 3.336 deg
+[manual-mode-manager-2] [INFO] [1798452209.540781912] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.140 w=-0.0000
+[manual-mode-manager-2] [INFO] [1798452209.542061847] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452209.634476299] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452209.684238353] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452209.733930180] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[esp32-serial-3] [INFO] [1798452209.758903793] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[manual-mode-manager-2] [INFO] [1798452209.775105937] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452209.833643408] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[camera-c920-1] [INFO] [1798452209.850616070] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798452209.876047730] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452209.934327226] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452209.977450305] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452210.033596031] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452210.076097998] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452210.133702455] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452210.176923601] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.140 w=-0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452210.182032951] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[esp32-serial-3] [INFO] [1798452210.858789133] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.510 R=+0.510 m/s | command
+[manual-mode-manager-2] [INFO] [1798452211.281432521] [gpsrobot_manual_mode_manager]: PD REF = 3.336 deg
+[manual-mode-manager-2] [INFO] [1798452211.282277926] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.300 w=-0.0000
+[manual-mode-manager-2] [INFO] [1798452211.283031661] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.335018987] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.383585498] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.434250617] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.483292368] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.533881498] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.582680634] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.633848587] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.676855367] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.733716722] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.777124066] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.834171195] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452211.876536139] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[camera-c920-1] [INFO] [1798452211.915159480] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798452211.933718312] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[esp32-serial-3] [INFO] [1798452211.958551153] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[manual-mode-manager-2] [INFO] [1798452211.980782694] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452212.033682251] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452212.084502055] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452212.133732439] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452212.175983495] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452212.206075906] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.510 R=+0.510 m/s | command
+[manual-mode-manager-2] [INFO] [1798452212.765944671] [gpsrobot_manual_mode_manager]: PD REF = 3.336 deg
+[manual-mode-manager-2] [INFO] [1798452212.766954186] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.300 w=+0.0002
+[manual-mode-manager-2] [INFO] [1798452212.768762555] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452212.833800936] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=+0.000
+[manual-mode-manager-2] [INFO] [1798452212.884390710] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452212.903577709] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[esp32-serial-3] [INFO] [1798452212.958400848] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[manual-mode-manager-2] [INFO] [1798452212.976749867] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452213.033741075] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[manual-mode-manager-2] [INFO] [1798452213.075708730] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | command
+[manual-mode-manager-2] [INFO] [1798452213.113521485] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[camera-c920-1] [INFO] [1798452213.983734000] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798452214.058444532] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-38823,count2=-39157,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [webrtc-manual-4]: sending signal 'SIGINT' to process[webrtc-manual-4]
+[INFO] [esp32-serial-3]: sending signal 'SIGINT' to process[esp32-serial-3]
+[INFO] [manual-mode-manager-2]: sending signal 'SIGINT' to process[manual-mode-manager-2]
+[INFO] [camera-c920-1]: sending signal 'SIGINT' to process[camera-c920-1]
+[webrtc-manual-4] INFO WebRTC state: closed
+[manual-mode-manager-2] Traceback (most recent call last):
+[manual-mode-manager-2]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s2.py", line 286, in <module>
+[manual-mode-manager-2]     if __name__ == '__main__': main()
+[manual-mode-manager-2]                                ^^^^^^
+[manual-mode-manager-2]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s2.py", line 283, in main
+[manual-mode-manager-2]     node.destroy_node()
+[manual-mode-manager-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1958, in destroy_node
+[manual-mode-manager-2]     self.destroy_subscription(self._subscriptions[0])
+[manual-mode-manager-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1854, in destroy_subscription
+[manual-mode-manager-2]     subscription.destroy()
+[manual-mode-manager-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/subscription.py", line 101, in destroy
+[manual-mode-manager-2]     self.handle.destroy_when_not_in_use()
+[manual-mode-manager-2] KeyboardInterrupt
+[esp32-serial-3] Traceback (most recent call last):
+[esp32-serial-3]   File "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py", line 292, in <module>
+[esp32-serial-3]     main()
+[esp32-serial-3]   File "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py", line 284, in main
+[esp32-serial-3]     node.close()
+[esp32-serial-3]   File "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py", line 268, in close
+[esp32-serial-3]     self.esp.close()
+[esp32-serial-3]   File "/usr/lib/python3/dist-packages/serial/serialposix.py", line 533, in close
+[esp32-serial-3]     os.close(self.fd)
+[esp32-serial-3] KeyboardInterrupt
+[webrtc-manual-4] ERROR Task exception was never retrieved
+[webrtc-manual-4] future: <Task finished name='Task-22' coro=<RTCRtpSender._run_rtcp() done, defined at /home/nguyendang/GPSRobot_Project/.venv_webrtc/lib/python3.12/site-packages/aiortc/rtcrtpsender.py:609> exception=KeyboardInterrupt()>
+[webrtc-manual-4] Traceback (most recent call last):
+[webrtc-manual-4]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_webrtc_server_speed_s2.py", line 330, in <module>
+[webrtc-manual-4]     asyncio.run(main())
+[webrtc-manual-4]   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+[webrtc-manual-4]     return runner.run(main)
+[webrtc-manual-4]            ^^^^^^^^^^^^^^^^
+[webrtc-manual-4]   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+[webrtc-manual-4]     return self._loop.run_until_complete(task)
+[webrtc-manual-4]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[webrtc-manual-4]   File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+[webrtc-manual-4]     self.run_forever()
+[webrtc-manual-4]   File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+[webrtc-manual-4]     self._run_once()
+[webrtc-manual-4]   File "/usr/lib/python3.12/asyncio/base_events.py", line 1987, in _run_once
+[webrtc-manual-4]     handle._run()
+[webrtc-manual-4]   File "/usr/lib/python3.12/asyncio/events.py", line 88, in _run
+[webrtc-manual-4]     self._context.run(self._callback, *self._args)
+[webrtc-manual-4]   File "/home/nguyendang/GPSRobot_Project/.venv_webrtc/lib/python3.12/site-packages/aiortc/rtcrtpsender.py", line 670, in _run_rtcp
+[webrtc-manual-4]     await self._send_rtcp([packet])
+[webrtc-manual-4]   File "/home/nguyendang/GPSRobot_Project/.venv_webrtc/lib/python3.12/site-packages/aiortc/rtcrtpsender.py", line 682, in _send_rtcp
+[webrtc-manual-4]     await self.transport._send_rtp(payload)
+[webrtc-manual-4]   File "/home/nguyendang/GPSRobot_Project/.venv_webrtc/lib/python3.12/site-packages/aiortc/rtcdtlstransport.py", line 786, in _send_rtp
+[webrtc-manual-4]     data = self._tx_srtp.protect_rtcp(data)
+[webrtc-manual-4]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[webrtc-manual-4]   File "/home/nguyendang/GPSRobot_Project/.venv_webrtc/lib/python3.12/site-packages/pylibsrtp/__init__.py", line 280, in protect_rtcp
+[webrtc-manual-4]     return self.__process(packet, lib.srtp_protect_rtcp, SRTP_MAX_SRTCP_TRAILER_LEN)
+[webrtc-manual-4]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[webrtc-manual-4]   File "/home/nguyendang/GPSRobot_Project/.venv_webrtc/lib/python3.12/site-packages/pylibsrtp/__init__.py", line 321, in __process
+[webrtc-manual-4]     _srtp_assert(func(self._srtp[0], self._cdata, len_p))
+[webrtc-manual-4]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[webrtc-manual-4]   File "/usr/lib/python3.12/asyncio/runners.py", line 157, in _on_sigint
+[webrtc-manual-4]     raise KeyboardInterrupt()
+[webrtc-manual-4] KeyboardInterrupt
+[ERROR] [manual-mode-manager-2]: process has died [pid 59430, exit code -2, cmd '/usr/bin/python3 -u /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s2.py'].
+[camera-c920-1] Traceback (most recent call last):
+[camera-c920-1]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py", line 119, in <module>
+[camera-c920-1]     main()
+[camera-c920-1]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py", line 112, in main
+[camera-c920-1]     node.destroy_node()
+[camera-c920-1]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py", line 97, in destroy_node
+[camera-c920-1]     self.cap.release()
+[camera-c920-1] KeyboardInterrupt
+[ERROR] [esp32-serial-3]: process has died [pid 59431, exit code -2, cmd '/usr/bin/python3 -u /home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py --ros-args -p port:=/dev/gpsrobot_esp32 -p enable_motors:=true -p manual_stand:=true'].
+[ERROR] [camera-c920-1]: process has died [pid 59429, exit code -2, cmd '/usr/bin/python3 -u /home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py'].
+[INFO] [webrtc-manual-4]: process has finished cleanly [pid 59432]

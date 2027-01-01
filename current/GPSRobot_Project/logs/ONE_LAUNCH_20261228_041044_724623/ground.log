@@ -1,0 +1,303 @@
+SPEED S2 LIVE stage 4: motor power OFF at startup; supervised closed flat area only.
+[INFO] [launch]: All log files can be found below /home/nguyendang/.ros/log/2026-12-28-04-10-53-259344-nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF-32646
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: MANUAL GROUND LIVE | AUTO isolated | SPEED S2 stage 4 max 1.00 m/s | 1.20 rad/s | GPS not required | IMU PD enabled
+[INFO] [camera-c920-1]: process started with pid [32698]
+[INFO] [manual-mode-manager-2]: process started with pid [32699]
+[INFO] [esp32-serial-3]: process started with pid [32700]
+[INFO] [webrtc-manual-4]: process started with pid [32701]
+[manual-mode-manager-2] [WARN] [1798449053.995866186] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | press guard v2 | AUTO isolated
+[manual-mode-manager-2] [INFO] [1798449054.034872758] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[camera-c920-1] [INFO] [1798449054.614737707] [gpsrobot_camera_node]: C920 CAMERA READY
+[esp32-serial-3] [INFO] [1798449056.014271844] [gpsrobot_serial_bridge]: ESP32 port=/dev/gpsrobot_esp32 enable_motors=True
+[esp32-serial-3] [INFO] [1798449056.102273440] [gpsrobot_serial_bridge]: ESP32: PONG GPSROBOT_MANUAL_SPEED_S2
+[esp32-serial-3] [INFO] [1798449056.202503168] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449056.620233052] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=20.3
+[esp32-serial-3] [INFO] [1798449057.302351976] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449058.402556475] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449058.620916858] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=30.0
+[esp32-serial-3] [INFO] [1798449059.402370466] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449060.402420912] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449060.621105708] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=22.0
+[esp32-serial-3] [INFO] [1798449061.502609393] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449062.502314839] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449062.622093402] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=30.0
+[esp32-serial-3] [INFO] [1798449063.602478101] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449064.602543897] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449064.685178804] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=22.8
+[esp32-serial-3] [INFO] [1798449065.702523153] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449066.685322399] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=26.5
+[esp32-serial-3] [INFO] [1798449066.702430328] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449067.802562108] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449068.717180378] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=29.0
+[esp32-serial-3] [INFO] [1798449068.902617529] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449069.902042721] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449070.717285739] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=19.5
+[esp32-serial-3] [INFO] [1798449071.002890503] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449072.002846254] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449072.749320359] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=25.6
+[esp32-serial-3] [INFO] [1798449073.102350640] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449074.103433386] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449074.785120248] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=23.6
+[esp32-serial-3] [INFO] [1798449075.202497446] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449076.202535772] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449076.816858122] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=22.1
+[esp32-serial-3] [INFO] [1798449077.202489090] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449078.303134702] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449078.823567342] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=24.9
+[esp32-serial-3] [INFO] [1798449079.303733895] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449080.403580788] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449080.887718193] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449081.503720474] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449082.503554442] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449082.955417188] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449083.603342958] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449084.703594094] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449085.015529809] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449085.703514833] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449086.803569408] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449087.018948012] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449087.803372712] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449088.903351882] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449089.087117438] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449089.903228979] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449091.002495632] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449091.087415064] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449092.003145369] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449093.003606876] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449093.149083474] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449094.102844836] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449095.102583824] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449095.151724994] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449096.103717616] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449097.103507662] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449097.213565624] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449098.203623879] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449099.283362221] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449099.303693483] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449100.403419527] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449101.347242658] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449101.502603609] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449102.603317581] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449103.348301422] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449103.602666075] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449104.703591398] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449105.378554772] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.8
+[esp32-serial-3] [INFO] [1798449105.703155259] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449106.703603067] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449107.446700661] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449107.703099344] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449108.803341239] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449109.447144962] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449109.903205920] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449110.903374212] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449111.515120756] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449111.903369250] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449113.003188234] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449113.579122485] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449114.003753584] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449115.003592795] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449115.646579453] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449116.103275944] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449117.203290015] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449117.709330786] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449118.303575869] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449119.402898542] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449119.711221274] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449120.403605869] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449121.503743744] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449121.774565880] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449122.602403845] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449123.603594412] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449123.810924442] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=19.2
+[esp32-serial-3] [INFO] [1798449124.702796112] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449125.703087017] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449125.869673413] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=16.0
+[esp32-serial-3] [INFO] [1798449126.802479870] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449127.802524206] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449127.869769109] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=20.5
+[esp32-serial-3] [INFO] [1798449128.803440145] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449129.903269923] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449129.907456795] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.7
+[esp32-serial-3] [INFO] [1798449131.003765231] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449131.936698407] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=16.3
+[esp32-serial-3] [INFO] [1798449132.103561524] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449133.103173617] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449133.938489118] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449134.203598682] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449135.203679807] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449135.938986600] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449136.203641298] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449137.303633108] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449138.005976485] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449138.403061675] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449139.402750760] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449140.007178063] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449140.503552374] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449141.603720934] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449142.073453680] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449142.603720845] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449143.703518946] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449144.139083824] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449144.803524228] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449145.903591097] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449146.203895238] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449146.903312712] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449148.003537441] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449148.204218042] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449149.103509832] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449150.103505763] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('172.31.30.245', 41055) -> ('172.31.100.112', 47470)) State.FROZEN -> State.WAITING
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('100.93.33.100', 36431) -> ('172.31.100.112', 47470)) State.FROZEN -> State.WAITING
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('10.0.3.1', 49608) -> ('172.31.100.112', 47470)) State.FROZEN -> State.WAITING
+[webrtc-manual-4] INFO WebRTC state: connecting
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('172.31.30.245', 41055) -> ('172.31.100.112', 47470)) State.WAITING -> State.IN_PROGRESS
+[camera-c920-1] [INFO] [1798449150.270871955] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('172.31.30.245', 41055) -> ('172.31.100.112', 47470)) State.IN_PROGRESS -> State.SUCCEEDED
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('100.93.33.100', 36431) -> ('172.31.100.112', 47470)) State.WAITING -> removed
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('10.0.3.1', 49608) -> ('172.31.100.112', 47470)) State.WAITING -> removed
+[webrtc-manual-4] INFO Connection(0) ICE completed
+[webrtc-manual-4] INFO WebRTC state: connected
+[webrtc-manual-4] INFO Connection(0) Discovered peer reflexive candidate Candidate(M9CW7RjWZ9 1 udp 1845501695 100.69.27.41 47470 typ prflx)
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('100.93.33.100', 36431) -> ('100.69.27.41', 47470)) State.WAITING -> State.IN_PROGRESS
+[webrtc-manual-4] INFO Connection(0) Check CandidatePair(('100.93.33.100', 36431) -> ('100.69.27.41', 47470)) State.IN_PROGRESS -> State.SUCCEEDED
+[esp32-serial-3] [INFO] [1798449151.203240552] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449152.303689451] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449152.334556711] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449153.403342683] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449154.335377665] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449154.403489902] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449155.503161061] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449156.399545172] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449156.503529206] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449157.603168839] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449158.466721819] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449158.703265029] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449159.803185623] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449160.534607267] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449160.903609020] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449161.903709068] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449162.599776671] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449163.003605863] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-45,count2=-47,rpm1=-0.00,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.300 R=+0.300 m/s | command
+[manual-mode-manager-2] [INFO] [1798449163.144395211] [gpsrobot_manual_mode_manager]: PD REF = 0.467 deg
+[manual-mode-manager-2] [INFO] [1798449163.145479292] [gpsrobot_manual_mode_manager]: PD | error=+0.000 deg v=+0.300 w=+0.0000
+[manual-mode-manager-2] [INFO] [1798449163.147281097] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=+0.000
+[manual-mode-manager-2] [INFO] [1798449163.186263622] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=+0.000
+[manual-mode-manager-2] [INFO] [1798449163.236463310] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=+0.000
+[manual-mode-manager-2] [INFO] [1798449163.285988796] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=+0.000
+[manual-mode-manager-2] [INFO] [1798449163.323672818] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=+0.000
+[manual-mode-manager-2] [INFO] [1798449163.386619025] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=+0.000
+[manual-mode-manager-2] [INFO] [1798449163.424923209] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=+0.000
+[manual-mode-manager-2] [INFO] [1798449163.486323479] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.003
+[manual-mode-manager-2] [INFO] [1798449163.523084403] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.002
+[manual-mode-manager-2] [INFO] [1798449163.586295184] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.003
+[manual-mode-manager-2] [INFO] [1798449163.624173922] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.002
+[manual-mode-manager-2] [INFO] [1798449163.686367858] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.002
+[manual-mode-manager-2] [INFO] [1798449163.723984896] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.002
+[manual-mode-manager-2] [INFO] [1798449163.786962080] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.003
+[manual-mode-manager-2] [INFO] [1798449163.825156539] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.004
+[manual-mode-manager-2] [INFO] [1798449163.886303815] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.004
+[manual-mode-manager-2] [INFO] [1798449163.924037000] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.009
+[manual-mode-manager-2] [INFO] [1798449163.986293794] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.011
+[esp32-serial-3] [INFO] [1798449164.003354043] [gpsrobot_serial_bridge]: ESP32: STATE,mode=2,count1=-56,count2=-62,rpm1=3.83,rpm2=4.54,pwm1=43,pwm2=49
+[manual-mode-manager-2] [INFO] [1798449164.025755397] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.019
+[manual-mode-manager-2] [INFO] [1798449164.086756430] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.022
+[manual-mode-manager-2] [INFO] [1798449164.124025195] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.010
+[manual-mode-manager-2] [INFO] [1798449164.185128339] [gpsrobot_manual_mode_manager]: PD | error=-0.840 deg v=+0.300 w=-0.0093
+[manual-mode-manager-2] [INFO] [1798449164.186992111] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.009
+[manual-mode-manager-2] [INFO] [1798449164.224048578] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.012
+[manual-mode-manager-2] [INFO] [1798449164.286889227] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.014
+[manual-mode-manager-2] [INFO] [1798449164.323246495] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.044
+[manual-mode-manager-2] [INFO] [1798449164.386449753] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.049
+[manual-mode-manager-2] [INFO] [1798449164.427083372] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.055
+[manual-mode-manager-2] [INFO] [1798449164.486371736] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.060
+[manual-mode-manager-2] [INFO] [1798449164.524118096] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.063
+[manual-mode-manager-2] [INFO] [1798449164.586855512] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.076
+[manual-mode-manager-2] [INFO] [1798449164.626501540] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.072
+[camera-c920-1] [INFO] [1798449164.662728233] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[manual-mode-manager-2] [INFO] [1798449164.686817971] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.077
+[manual-mode-manager-2] [INFO] [1798449164.725166088] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.075
+[manual-mode-manager-2] [INFO] [1798449164.786289740] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.300 w=-0.100
+[manual-mode-manager-2] [WARN] [1798449165.000279886] [gpsrobot_manual_mode_manager]: MANUAL GUARD STOP | IMU invalid | release and new press required
+[manual-mode-manager-2] [INFO] [1798449165.002013384] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | mode manager guard
+[esp32-serial-3] [INFO] [1798449165.103696336] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-336,count2=-658,rpm1=20.97,rpm2=66.93,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.300 R=+0.300 m/s | command
+[esp32-serial-3] [INFO] [1798449166.203388845] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-389,count2=-1005,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[manual-mode-manager-2] [WARN] [1798449166.205947267] [gpsrobot_manual_mode_manager]: MANUAL GUARD STOP | IMU unavailable | release and new press required
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | mode manager guard
+[camera-c920-1] [INFO] [1798449166.663237715] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=13.5
+[esp32-serial-3] [INFO] [1798449167.303575020] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-389,count2=-1005,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.300 R=+0.300 m/s | command
+[manual-mode-manager-2] [WARN] [1798449167.554836934] [gpsrobot_manual_mode_manager]: MANUAL GUARD STOP | IMU unavailable | release and new press required
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | mode manager guard
+[esp32-serial-3] [INFO] [1798449168.303556620] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-389,count2=-1005,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449168.729110755] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=15.0
+[esp32-serial-3] [INFO] [1798449169.403689969] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-389,count2=-1005,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449170.503489004] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-391,count2=-959,rpm1=0.00,rpm2=-15.04,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449170.829974166] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=12.9
+[esp32-serial-3] [INFO] [1798449171.603393108] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-192,count2=-361,rpm1=-21.78,rpm2=-32.37,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449172.703791249] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-42,count2=-171,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449172.831447747] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=19.5
+[esp32-serial-3] [INFO] [1798449173.803576704] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-42,count2=-171,rpm1=-0.00,rpm2=-0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449174.863420164] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=18.2
+[esp32-serial-3] [INFO] [1798449174.903406364] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-46,count2=-177,rpm1=-7.80,rpm2=0.00,pwm1=0,pwm2=0
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | FORWARD | L=+0.300 R=+0.300 m/s | command
+[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | mode manager guard
+[manual-mode-manager-2] [WARN] [1798449175.736302973] [gpsrobot_manual_mode_manager]: MANUAL GUARD STOP | IMU unavailable | release and new press required
+[esp32-serial-3] [INFO] [1798449176.003713611] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-90,count2=-183,rpm1=0.00,rpm2=0.03,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449176.926812615] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=16.5
+[esp32-serial-3] [INFO] [1798449177.003583829] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-90,count2=-183,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449178.002577656] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-106,count2=-183,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449178.992364824] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=17.9
+[esp32-serial-3] [INFO] [1798449179.103604164] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-106,count2=-183,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449180.203234088] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-106,count2=-183,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449180.995178186] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=17.0
+[esp32-serial-3] [INFO] [1798449181.303258222] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-106,count2=-183,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798449182.403536724] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-106,count2=-183,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798449183.027554092] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=19.7
+[esp32-serial-3] [INFO] [1798449183.503469781] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-106,count2=-183,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [webrtc-manual-4]: sending signal 'SIGINT' to process[webrtc-manual-4]
+[INFO] [esp32-serial-3]: sending signal 'SIGINT' to process[esp32-serial-3]
+[INFO] [manual-mode-manager-2]: sending signal 'SIGINT' to process[manual-mode-manager-2]
+[INFO] [camera-c920-1]: sending signal 'SIGINT' to process[camera-c920-1]
+[webrtc-manual-4] INFO WebRTC state: closed
+[esp32-serial-3] Traceback (most recent call last):
+[esp32-serial-3]   File "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py", line 292, in <module>
+[esp32-serial-3]     main()
+[esp32-serial-3]   File "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py", line 285, in main
+[esp32-serial-3]     node.destroy_node()
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1962, in destroy_node
+[esp32-serial-3]     self.destroy_service(self._services[0])
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1886, in destroy_service
+[esp32-serial-3]     service.destroy()
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/service.py", line 123, in destroy
+[esp32-serial-3]     self.__service.destroy_when_not_in_use()
+[esp32-serial-3] KeyboardInterrupt
+[manual-mode-manager-2] Traceback (most recent call last):
+[manual-mode-manager-2]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s2.py", line 286, in <module>
+[manual-mode-manager-2]     if __name__ == '__main__': main()
+[manual-mode-manager-2]                                ^^^^^^
+[manual-mode-manager-2]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s2.py", line 283, in main
+[manual-mode-manager-2]     node.destroy_node()
+[manual-mode-manager-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1962, in destroy_node
+[manual-mode-manager-2]     self.destroy_service(self._services[0])
+[manual-mode-manager-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1886, in destroy_service
+[manual-mode-manager-2]     service.destroy()
+[manual-mode-manager-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/service.py", line 123, in destroy
+[manual-mode-manager-2]     self.__service.destroy_when_not_in_use()
+[manual-mode-manager-2] KeyboardInterrupt
+[camera-c920-1] Traceback (most recent call last):
+[camera-c920-1]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py", line 119, in <module>
+[camera-c920-1]     main()
+[camera-c920-1]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py", line 112, in main
+[camera-c920-1]     node.destroy_node()
+[camera-c920-1]   File "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py", line 97, in destroy_node
+[camera-c920-1]     self.cap.release()
+[camera-c920-1] KeyboardInterrupt
+[ERROR] [manual-mode-manager-2]: process has died [pid 32699, exit code -2, cmd '/usr/bin/python3 -u /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s2.py'].
+[ERROR] [esp32-serial-3]: process has died [pid 32700, exit code -2, cmd '/usr/bin/python3 -u /home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py --ros-args -p port:=/dev/gpsrobot_esp32 -p enable_motors:=true -p manual_stand:=true'].
+[ERROR] [camera-c920-1]: process has died [pid 32698, exit code -2, cmd '/usr/bin/python3 -u /home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py'].
+[INFO] [webrtc-manual-4]: process has finished cleanly [pid 32701]

@@ -1,0 +1,16 @@
+MODEL 1: {0: 'bench', 1: 'bicycle', 2: 'bus', 3: 'bus_stop', 4: 'cane', 5: 'car', 6: 'curb', 7: 'dog', 8: 'fire_hydrant', 9: 'motorcycle', 10: 'person', 11: 'pole', 12: 'spherical_roadblock', 13: 'stairs', 14: 'stop_sign', 15: 'street_light', 16: 'traffic_light', 17: 'train', 18: 'tree', 19: 'truck', 20: 'warning_column', 21: 'waste_container'}
+MODEL 2: {0: 'pothole', 1: 'road'}
+PREVIEW MODE - NO MOTOR CONTROL
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+Traceback (most recent call last):
+  File "/home/nguyendang/GPSRobot_AI/perception_preview_v1.py", line 328, in <module>
+    main()
+  File "/home/nguyendang/GPSRobot_AI/perception_preview_v1.py", line 310, in main
+    node.run()
+  File "/home/nguyendang/GPSRobot_AI/perception_preview_v1.py", line 224, in run
+    self.publish_json(
+  File "/home/nguyendang/GPSRobot_AI/perception_preview_v1.py", line 89, in publish_json
+    publisher.publish(msg)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423

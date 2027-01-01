@@ -1,0 +1,4 @@
+MODEL 1: {0: 'bench', 1: 'bicycle', 2: 'bus', 3: 'bus_stop', 4: 'cane', 5: 'car', 6: 'curb', 7: 'dog', 8: 'fire_hydrant', 9: 'motorcycle', 10: 'person', 11: 'pole', 12: 'spherical_roadblock', 13: 'stairs', 14: 'stop_sign', 15: 'street_light', 16: 'traffic_light', 17: 'train', 18: 'tree', 19: 'truck', 20: 'warning_column', 21: 'waste_container'}
+MODEL 2: {0: 'pothole', 1: 'road'}
+PREVIEW MODE - NO MOTOR CONTROL
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.

@@ -1,0 +1,781 @@
+===== GPSROBOT 2WD INVENTORY =====
+Fri Jan  1 07:00:33 AM EST 2027
+===== SYSTEM =====
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+ROS_DOMAIN_ID=unset
+===== PROJECT DIRECTORIES =====
+/home/nguyendang/AndroidStudioProjects/GPSRobot
+/home/nguyendang/AndroidStudioProjects/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/AndroidStudioProjects/GPSRobot/app/src/androidTest/java/com/example/gpsrobot
+/home/nguyendang/AndroidStudioProjects/GPSRobot/app/src/test/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Project
+/home/nguyendang/GPSRobot_Project/android/GPSRobot
+/home/nguyendang/GPSRobot_Project/android/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Project/android/GPSRobot/app/src/androidTest/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Project/android/GPSRobot/app/src/test/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_adaptive
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_wgs84
+/home/nguyendang/gpsrobot_system_adaptive
+/home/nguyendang/gpsrobot_system_rpp_v2
+/home/nguyendang/gpsrobot_backup
+/home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3
+/home/nguyendang/Bản tải về/GPSRobot_Adaptive
+/home/nguyendang/Bản tải về/GPSRobot_RPP_V2
+/home/nguyendang/Bản tải về/GPSRobot_S2_Addon_V1
+/home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V4
+/home/nguyendang/Bản tải về/GPSRobot_RoadCenter_V1
+/home/nguyendang/Bản tải về/GPSRobot_EKF_LOCAL
+/home/nguyendang/Bản tải về/GPSRobot_GPS_Fallback_V1
+/home/nguyendang/Bản tải về/GPSRobot_Integrated_S2_V2
+/home/nguyendang/Bản tải về/GPSRobot_Integrated_S2_V2/firmware/GPSRobot_S2_DUAL_V2
+/home/nguyendang/Bản tải về/GPSRobot_FULL_INTEGRATION_V1
+/home/nguyendang/Bản tải về/GPSRobot_LIVE_Manual_V1
+/home/nguyendang/Bản tải về/GPSRobot_ROS2_Align_V1
+/home/nguyendang/Bản tải về/GPSRobot_Map_START_V5
+/home/nguyendang/Bản tải về/GPSRobot_Navigation_Align_V1
+/home/nguyendang/gpsrobot_internet
+/home/nguyendang/GPSRobot_Versions
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/AndroidStudioProjects/GPSRobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/AndroidStudioProjects/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/AndroidStudioProjects/GPSRobot/app/src/androidTest/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/AndroidStudioProjects/GPSRobot/app/src/test/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/android/GPSRobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/android/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/android/GPSRobot/app/src/androidTest/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/android/GPSRobot/app/src/test/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_adaptive
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_wgs84
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/gpsrobot_system_rpp_v2
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/gpsrobot_system
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/gpsrobot_system_wgs84
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/AndroidStudioProjects/GPSRobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/AndroidStudioProjects/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/AndroidStudioProjects/GPSRobot/app/src/androidTest/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/AndroidStudioProjects/GPSRobot/app/src/test/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/android/GPSRobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/android/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/android/GPSRobot/app/src/androidTest/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/android/GPSRobot/app/src/test/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_adaptive
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_wgs84
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/gpsrobot_system_rpp_v2
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/gpsrobot_system
+/home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/gpsrobot_system_wgs84
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/AndroidStudioProjects/GPSRobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/AndroidStudioProjects/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/AndroidStudioProjects/GPSRobot/app/src/androidTest/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/AndroidStudioProjects/GPSRobot/app/src/test/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/android/GPSRobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/android/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/android/GPSRobot/app/src/androidTest/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/android/GPSRobot/app/src/test/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_adaptive
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_wgs84
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/gpsrobot_system_rpp_v2
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/gpsrobot_system
+/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/gpsrobot_system_wgs84
+/home/nguyendang/GPSRobot_Backups
+/home/nguyendang/GPSRobot_Backups/MANUAL_INTEGRATION_DRY_20261205_045117_060061/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/MANUAL_INTEGRATION_DRY_20261205_045117_060061/GPSRobot_ESP32
+/home/nguyendang/GPSRobot_Backups/MANUAL_STAND_20261205_051132_064398/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/MANUAL_STAND_20261205_051132_064398/GPSRobot_ESP32
+/home/nguyendang/GPSRobot_Backups/MANUAL_SLIDER_BRIDGE_FIX_20261205_053527_411404/GPSRobot_ESP32
+/home/nguyendang/GPSRobot_Backups/MANUAL_BIG_VIDEO_20261205_043352_504828/AndroidStudioProjects/GPSRobot
+/home/nguyendang/GPSRobot_Backups/MANUAL_BIG_VIDEO_20261205_043352_504828/AndroidStudioProjects/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Backups/MANUAL_BIG_VIDEO_20261205_043352_504828/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/MANUAL_SLIDER_20261205_052923_613014/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/MANUAL_SLIDER_20261205_052923_613014/GPSRobot_ESP32
+/home/nguyendang/GPSRobot_Backups/START_ASSIST_V2_20261205_061118_296798/GPSRobot_USB_V2
+/home/nguyendang/GPSRobot_Backups/MANUAL_REARM_GUARD_20261205_044322_182713/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/MANUAL_LAYOUT_20261205_042958_832578/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/LOAD_ASSIST_V3_20261205_062217_912429/GPSRobot_USB_V2
+/home/nguyendang/GPSRobot_Backups/MANUAL_GATE_V2_20261205_045550_593422/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/ANDROID_CAMERA_20261205_040744_329737/AndroidStudioProjects/GPSRobot
+/home/nguyendang/GPSRobot_Backups/ANDROID_CAMERA_20261205_040744_329737/AndroidStudioProjects/GPSRobot/app/src/main/java/com/example/gpsrobot
+/home/nguyendang/GPSRobot_Backups/ANDROID_CAMERA_20261205_040744_329737/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/MANUAL_SPEED_S1_20261206_021754_106944/GPSRobot_USB_V2
+/home/nguyendang/GPSRobot_Backups/MANUAL_DRY_20261205_041921_978956/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/MANUAL_VIEWPORT_FIX_20261205_043929_146238/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/START_ASSIST_20261205_060911_166700/GPSRobot_USB_V2
+/home/nguyendang/GPSRobot_Backups/MANUAL_GROUND_20261205_054549_296674/GPSRobot_Project
+/home/nguyendang/GPSRobot_Backups/MANUAL_SPEED_S2_20261206_022628_378494/GPSRobot_USB_V2
+/home/nguyendang/gpsrobot_system
+/home/nguyendang/GPSRobot_AI
+/home/nguyendang/GPSRobot_ESP32
+/home/nguyendang/GPSRobot_ESP32/GPSRobot_USB_V2
+/home/nguyendang/GPSRobot_Local_Test_20261226_060659
+/home/nguyendang/GPSRobot_Map_Backup_20261231_050543
+/home/nguyendang/GPSRobot_Map_Backup_20261231_050543/main/java/com/example/gpsrobot
+/home/nguyendang/gpsrobot_system_wgs84
+/home/nguyendang/GPSRobot_Backup
+===== PROJECT FILES =====
+10931 bytes | /home/nguyendang/GPSRobot_2WD_INVENTORY.txt
+8070 bytes | /home/nguyendang/.rviz2/gpsrobot_diff.rviz
+9190 bytes | /home/nguyendang/.rviz2/GPSRobot_REAL.rviz
+493 bytes | /home/nguyendang/GPSRobot_Project/logs/ekf_local.log
+71 bytes | /home/nguyendang/GPSRobot_Project/logs/ekf_local_v3.log
+71 bytes | /home/nguyendang/GPSRobot_Project/logs/ekf_global_v3.log
+296 bytes | /home/nguyendang/GPSRobot_Project/logs/ekf_local_v3_integrated.log
+4483 bytes | /home/nguyendang/GPSRobot_Project/calibration/encoder_v3_distance3m_20261226_043429.csv
+20433 bytes | /home/nguyendang/GPSRobot_Project/calibration/encoder_v3_trial2_20261226_042519.csv
+20475 bytes | /home/nguyendang/GPSRobot_Project/calibration/encoder_v3_trial2_20261226_060057.csv
+3996 bytes | /home/nguyendang/GPSRobot_Project/calibration/encoder_v3_20261226_041108.csv
+11415 bytes | /home/nguyendang/GPSRobot_Project/calibration/encoder_v3_motion_20261226_041650.csv
+11345 bytes | /home/nguyendang/GPSRobot_Project/calibration/encoder_v3_trial2_20261226_061439.csv
+19469 bytes | /home/nguyendang/GPSRobot_Project/calibration/encoder_v3_trial2_20261226_061021.csv
+10894 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_distance_v52.py
+2679 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py
+13638 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_distance_v5.py
+10404 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s2.py.bak_20261224_041718
+22619 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_webrtc_server_speed_s2.py
+17461 bytes | /home/nguyendang/GPSRobot_Project/vision/__pycache__/gpsrobot_manual_mode_manager_distance_v52.cpython-312.pyc
+5183 bytes | /home/nguyendang/GPSRobot_Project/vision/__pycache__/gpsrobot_camera_node.cpython-312.pyc
+2585 bytes | /home/nguyendang/GPSRobot_Project/vision/__pycache__/gpsrobot_line_odom_v5.cpython-312.pyc
+20907 bytes | /home/nguyendang/GPSRobot_Project/vision/__pycache__/gpsrobot_manual_mode_manager_distance_v5.cpython-312.pyc
+16921 bytes | /home/nguyendang/GPSRobot_Project/vision/__pycache__/gpsrobot_manual_mode_manager_speed_s2.cpython-312.pyc
+21108 bytes | /home/nguyendang/GPSRobot_Project/vision/__pycache__/gpsrobot_manual_mode_manager_distance_v51.cpython-312.pyc
+17419 bytes | /home/nguyendang/GPSRobot_Project/vision/__pycache__/gpsrobot_manual_mode_manager_distance_v4.cpython-312.pyc
+1125 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_line_odom_v5.py
+13827 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_distance_v51.py
+10894 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_distance_v4.py
+6351 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager.py
+10404 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s2.py
+21270 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+19286 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_webrtc_server.py.save
+6440 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s1.py
+22108 bytes | /home/nguyendang/GPSRobot_Project/vision/gpsrobot_webrtc_server_speed_s1.py
+3824 bytes | /home/nguyendang/GPSRobot_Project/ros2/src/vehicle_description/worlds/gpsrobot_sensors_world.sdf
+2158 bytes | /home/nguyendang/GPSRobot_Project/localization/gpsrobot_gps_pose_preview.py
+958 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_global_v3.bak_1798361509.yaml
+1812 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_global_preview.yaml
+1325 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_global_v3.bak_1798362509.yaml
+1305 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_local.yaml.bak
+1649 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_global_v3.yaml
+981 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_local_v2.yaml
+959 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_global_v3.bak_1798361367.yaml
+1246 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_local.yaml
+982 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_local_v3.yaml
+986 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_local_v3_trial.yaml
+949 bytes | /home/nguyendang/GPSRobot_Project/localization/start_ekf_local.sh.bak
+1246 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_local.yaml.bak_20261224_043243
+949 bytes | /home/nguyendang/GPSRobot_Project/localization/start_ekf_local.sh
+1000 bytes | /home/nguyendang/GPSRobot_Project/localization/ekf_local_v3_integrated.yaml
+3561 bytes | /home/nguyendang/GPSRobot_Project/localization/gpsrobot_imu_gyro_for_ekf.py
+721 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_speed.sh
+887 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_distance_v5.sh
+178 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_one_launch_v6.sh
+3300 bytes | /home/nguyendang/GPSRobot_Project/launch/stop_old_gpsrobot.py
+8321 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_real_all.launch.py.bak_bench_20261204_052815
+3872 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_speed_s2.launch.py
+8316 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_real_all.launch.py.bak_rpp_20261204_054121
+887 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_distance_v4.sh
+3883 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_distance_v52.launch.py
+23693 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_one_launch_v6.py
+6634 bytes | /home/nguyendang/GPSRobot_Project/launch/__pycache__/gpsrobot_manual_speed_s2.launch.cpython-312.pyc
+6649 bytes | /home/nguyendang/GPSRobot_Project/launch/__pycache__/gpsrobot_manual_distance_v52.launch.cpython-312.pyc
+40139 bytes | /home/nguyendang/GPSRobot_Project/launch/__pycache__/gpsrobot_one_launch_v6.cpython-312.pyc
+6649 bytes | /home/nguyendang/GPSRobot_Project/launch/__pycache__/gpsrobot_manual_distance_v51.launch.cpython-312.pyc
+5828 bytes | /home/nguyendang/GPSRobot_Project/launch/__pycache__/gpsrobot_manual_speed_s1.launch.cpython-312.pyc
+6643 bytes | /home/nguyendang/GPSRobot_Project/launch/__pycache__/gpsrobot_manual_distance_v5.launch.cpython-312.pyc
+6599 bytes | /home/nguyendang/GPSRobot_Project/launch/__pycache__/gpsrobot_manual_distance_v4.launch.cpython-312.pyc
+5766 bytes | /home/nguyendang/GPSRobot_Project/launch/__pycache__/gpsrobot_manual_ground.launch.cpython-312.pyc
+11729 bytes | /home/nguyendang/GPSRobot_Project/launch/__pycache__/gpsrobot_real_all.launch.cpython-312.pyc
+888 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_distance_v52.sh
+884 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_speed_s2.sh
+3881 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_distance_v5.launch.py
+3237 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_speed_s1.launch.py
+3883 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_distance_v51.launch.py
+3878 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_distance_v4.launch.py
+1896 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot.sh
+9384 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_real_all.launch.py
+888 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_distance_v51.sh
+3170 bytes | /home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_ground.launch.py
+36272 bytes | /home/nguyendang/GPSRobot_Project/navigation/real/gpsrobot_unified_s2_v2_dry.py
+14429 bytes | /home/nguyendang/GPSRobot_Project/navigation/real/__pycache__/gpsrobot_rpp_real_v4.cpython-312.pyc
+16089 bytes | /home/nguyendang/GPSRobot_Project/navigation/real/gpsrobot_mode_supervisor_v1.py
+9426 bytes | /home/nguyendang/GPSRobot_Project/navigation/real/gpsrobot_rpp_real_v4.py
+6103 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_adaptive/regulated_pp.py
+1593 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_adaptive/gpsrobot_all.launch.py
+1486 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_adaptive/__pycache__/gpsrobot_local_wgs84.cpython-312.pyc
+2491 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_adaptive/__pycache__/gpsrobot_all.launch.cpython-312.pyc
+563 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_adaptive/gpsrobot_local_wgs84.py
+1596 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/gpsrobot_all.launch.py
+8717 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/regulated_pp_v2.py
+1484 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/__pycache__/gpsrobot_local_wgs84.cpython-312.pyc
+2492 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/__pycache__/gpsrobot_all.launch.cpython-312.pyc
+563 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system/gpsrobot_all.launch.py
+2482 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system/__pycache__/gpsrobot_all.launch.cpython-312.pyc
+1596 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/gpsrobot_all.launch.py
+9351 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/regulated_pp_v2.py
+1484 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/__pycache__/gpsrobot_local_wgs84.cpython-312.pyc
+2519 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/__pycache__/gpsrobot_all.launch.cpython-312.pyc
+19786 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/__pycache__/regulated_pp_v2.cpython-312.pyc
+563 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_wgs84/gpsrobot_all.launch.py
+1483 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_wgs84/__pycache__/gpsrobot_local_wgs84.cpython-312.pyc
+2488 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_wgs84/__pycache__/gpsrobot_all.launch.cpython-312.pyc
+563 bytes | /home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_wgs84/gpsrobot_local_wgs84.py
+28939 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_heading_enu_v6_verify.py
+4928 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_hwt905_ros.py
+6216 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_gnss_ros_v3.bak_1798362206.py
+4624 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_hwt905_ros.py.bak_20261204_073119
+9571 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_heading_enu_v5_trial.py
+7853 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_heading_enu_v4.bak_1798362509.py
+4295 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_bias_v3.py
+5178 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_recovery_v4.py
+5291 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_wheel_odom_v3.py
+8310 bytes | /home/nguyendang/GPSRobot_Project/sensors/__pycache__/gpsrobot_imu_recovery_v4.cpython-312.pyc
+6976 bytes | /home/nguyendang/GPSRobot_Project/sensors/__pycache__/gpsrobot_imu_bias_v3.cpython-312.pyc
+5824 bytes | /home/nguyendang/GPSRobot_Project/sensors/__pycache__/gpsrobot_imu_ros_bridge.cpython-312.pyc
+8248 bytes | /home/nguyendang/GPSRobot_Project/sensors/__pycache__/gpsrobot_imu_bias_v4.cpython-312.pyc
+7782 bytes | /home/nguyendang/GPSRobot_Project/sensors/__pycache__/gpsrobot_encoder_calibration_v3.cpython-312.pyc
+15046 bytes | /home/nguyendang/GPSRobot_Project/sensors/__pycache__/gpsrobot_heading_enu_v4.cpython-312.pyc
+12245 bytes | /home/nguyendang/GPSRobot_Project/sensors/__pycache__/gpsrobot_gnss_ros_v3.cpython-312.pyc
+12088 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_gnss_ros_v3.py
+5255 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_bias_v4.py
+4549 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_wheel_odom_real.py.bak_20261224_043243
+3746 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_hwt905_ros.py.bak_20261204_063116
+5358 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_encoder_calibration_v3.py
+9074 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_heading_enu_v4.py
+4572 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_wheel_odom_real.py
+5185 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_recovery_v4.bak_1798362009.py
+3928 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_ros_bridge.py
+3515 bytes | /home/nguyendang/GPSRobot_Project/sensors/gpsrobot_hwt905_ros.py.bak_20261204_030212
+2175 bytes | /home/nguyendang/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_20261118_031350
+2174 bytes | /home/nguyendang/GPSRobot_Project/scripts/start_gpsrobot.sh
+2104 bytes | /home/nguyendang/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_before_fix
+176 bytes | /home/nguyendang/GPSRobot_Project/scripts/gpsrobot_autostart.sh
+2160 bytes | /home/nguyendang/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_20261118_025730
+5100 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_um980_to_firebase_v2.py
+7526 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_path_planner_real.py
+6585 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_firebase_bench_dry.py.bak_lease_20261204_060159
+13453 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_firebase_bench_dry.py
+13280 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_path_planner_real_v3.py
+11667 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_firebase_bench_dry.py.bak_stand_20261204_074527_580275
+4389 bytes | /home/nguyendang/GPSRobot_Project/firebase/firebase_ros_stop.py
+8078 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_um980_nmea_ros.py.bak_course_20261204_044532
+4538 bytes | /home/nguyendang/GPSRobot_Project/firebase/firebase_ros_real_preview_v4.py
+5487 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_firebase_bench_dry.py.bak_network_20261204_060011
+13015 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_firebase_bench_dry.py.bak_lease_20261204_075125_607041
+7115 bytes | /home/nguyendang/GPSRobot_Project/firebase/__pycache__/firebase_ros_real_preview_v4.cpython-312.pyc
+15742 bytes | /home/nguyendang/GPSRobot_Project/firebase/__pycache__/gpsrobot_live_bridge_v4.cpython-312.pyc
+6514 bytes | /home/nguyendang/GPSRobot_Project/firebase/__pycache__/firebase_ros_stop.cpython-312.pyc
+11743 bytes | /home/nguyendang/GPSRobot_Project/firebase/__pycache__/firebase_ros_commands.cpython-312.pyc
+8072 bytes | /home/nguyendang/GPSRobot_Project/firebase/__pycache__/gpsrobot_firebase_waypoints_real.cpython-312.pyc
+7776 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_um980_nmea_ros.py.bak_20261204_044129
+5385 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_firebase_waypoints_real.py
+8840 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_live_bridge_v4.py
+7886 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_firebase_bench_dry.py.bak_heading_20261204_062718_014415
+4493 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_firebase_bench_dry.py.bak_rpp_20261204_054121
+6703 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_firebase_bench_dry.py.bak_ack_20261204_060454_034692
+8009 bytes | /home/nguyendang/GPSRobot_Project/firebase/firebase_ros_commands.py
+8036 bytes | /home/nguyendang/GPSRobot_Project/firebase/backup_login_20261117_035904/firebase_ros_commands.py
+13119 bytes | /home/nguyendang/GPSRobot_Project/firebase/firebase_ros_real_preview_v5.py
+10070 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_um980_nmea_ros.py
+10091 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_path_planner_real_v2.py
+3222 bytes | /home/nguyendang/GPSRobot_Project/firebase/gpsrobot_um980_to_firebase.py
+1419 bytes | /home/nguyendang/GPSRobot_Project/backups/heading_preview_20261204_073620_306720/localization/ekf_global_preview.yaml
+1969 bytes | /home/nguyendang/GPSRobot_Project/backups/heading_preview_20261204_073620_306720/localization/gpsrobot_imu_gyro_for_ekf.py
+11728 bytes | /home/nguyendang/GPSRobot_Project/backups/heading_preview_20261204_073620_306720/firebase/gpsrobot_firebase_bench_dry.py
+4538 bytes | /home/nguyendang/GPSRobot_Project/backups/APP_AUTO_PREVIEW_V5_20261227_045452_826067/firebase_ros_real_preview_v4.py
+8656 bytes | /home/nguyendang/GPSRobot_Project/backups/APP_AUTO_PREVIEW_V5_20261227_045452_826067/gpsrobot_rpp_real_v4.py
+20677 bytes | /home/nguyendang/GPSRobot_Project/backups/HEADING_SYNC_V7_20261228_044823_033934/gpsrobot_heading_enu_v6_verify.py
+981 bytes | /home/nguyendang/GPSRobot_Project/backups/LOCALIZATION_V3_20261227_030958/ekf_local_v2.yaml
+4572 bytes | /home/nguyendang/GPSRobot_Project/backups/LOCALIZATION_V3_20261227_030958/gpsrobot_wheel_odom_real.py
+11835 bytes | /home/nguyendang/GPSRobot_Project/backups/GNSS_WARM_REPAIR_20261228_061236_760282/gpsrobot_gnss_ros_v3.py
+138315 bytes | /home/nguyendang/GPSRobot_Project/backups/GPSRobot_REAL_20261203_050848.tar.gz
+3362249 bytes | /home/nguyendang/GPSRobot_Project/backups/GPSRobot_Simulation_V1.tar.gz
+19269 bytes | /home/nguyendang/GPSRobot_Project/backups/IMU_MOUNT_FIX_20261228_042723_034229/gpsrobot_imu_heading_v2.py
+6801 bytes | /home/nguyendang/GPSRobot_Project/backups/GNSS_FRESHNESS_20261228_044126_867543/gpsrobot_gnss_ros_v3.py
+7684 bytes | /home/nguyendang/GPSRobot_Project/backups/RPP_PREVIEW_20261227_043103_332629/gpsrobot_rpp_real_v4.py
+12735 bytes | /home/nguyendang/GPSRobot_Project/backups/INTEGRATED_REPAIR_20261228_055438_866561/firebase_ros_real_preview_v5.py
+31603 bytes | /home/nguyendang/GPSRobot_MAP_FIX.zip
+64718171 bytes | /home/nguyendang/Màn hình nền/GPSRobot_MAP_FIX.apk
+6103 bytes | /home/nguyendang/gpsrobot_system_adaptive/regulated_pp.py
+1593 bytes | /home/nguyendang/gpsrobot_system_adaptive/gpsrobot_all.launch.py
+1486 bytes | /home/nguyendang/gpsrobot_system_adaptive/__pycache__/gpsrobot_local_wgs84.cpython-312.pyc
+2491 bytes | /home/nguyendang/gpsrobot_system_adaptive/__pycache__/gpsrobot_all.launch.cpython-312.pyc
+563 bytes | /home/nguyendang/gpsrobot_system_adaptive/gpsrobot_local_wgs84.py
+11943 bytes | /home/nguyendang/GPSRobot_GLOBAL_SOURCE.txt
+106188063 bytes | /home/nguyendang/GPSRobot_SOURCE_FIX.tar.gz
+1596 bytes | /home/nguyendang/gpsrobot_system_rpp_v2/gpsrobot_all.launch.py
+8717 bytes | /home/nguyendang/gpsrobot_system_rpp_v2/regulated_pp_v2.py
+1484 bytes | /home/nguyendang/gpsrobot_system_rpp_v2/__pycache__/gpsrobot_local_wgs84.cpython-312.pyc
+2492 bytes | /home/nguyendang/gpsrobot_system_rpp_v2/__pycache__/gpsrobot_all.launch.cpython-312.pyc
+563 bytes | /home/nguyendang/gpsrobot_system_rpp_v2/gpsrobot_local_wgs84.py
+3608 bytes | /home/nguyendang/GPSRobot_LOCALIZATION_CHECK.txt
+8098 bytes | /home/nguyendang/gpsrobot_pure_pursuit.py.bak
+52596 bytes | /home/nguyendang/GPSRobot_FIX_SOURCE.txt
+163876375 bytes | /home/nguyendang/GPSRobot_AUTO_FIX.tar.gz
+20331 bytes | /home/nguyendang/GPSRobot_INDOOR_DIAG.txt
+54093 bytes | /home/nguyendang/Bản tải về/GPSRobot_AUTO_SENSOR_TRIAL.zip
+44271 bytes | /home/nguyendang/Bản tải về/GPSRobot_FIELD_RESULT_V3.json
+15518 bytes | /home/nguyendang/Bản tải về/GPSRobot_AUTO_SOURCE.zip
+5837 bytes | /home/nguyendang/Bản tải về/GPSRobot_GPS_ENU_V3 (1).tar.gz
+13370 bytes | /home/nguyendang/Bản tải về/GPSRobot_GoogleMaps_Patch.zip
+22046 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_s_20261116_114723.zip
+38742 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_slider_install.py
+14570 bytes | /home/nguyendang/Bản tải về/gpsrobot_start_assist_prepare.py
+6694 bytes | /home/nguyendang/Bản tải về/gpsrobot_imu_rotation_test.py
+126634 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI_CAMERA_AUTO.py
+31595 bytes | /home/nguyendang/Bản tải về/GPSRobot_RPP_V2_Android.log
+5100 bytes | /home/nguyendang/Bản tải về/gpsrobot_um980_to_firebase_v2.py
+129770 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI_APP_ROUTE.py
+2407 bytes | /home/nguyendang/Bản tải về/gpsrobot_sim_gps.py.bak
+5837 bytes | /home/nguyendang/Bản tải về/GPSRobot_GPS_ENU_V3.tar.gz
+8563 bytes | /home/nguyendang/Bản tải về/GPSRobot_Map_START_V5.zip
+18349 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_imu_heading_v2.py.bak_MEDIAN_20261224_031853
+18033 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_imu_heading_v2.py.bak_20261224_031505
+20840 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/__pycache__/gpsrobot_gnss_v4_live_map.cpython-312.pyc
+6610 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/__pycache__/gpsrobot_sensor_preview_v3.cpython-312.pyc
+11661 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_gnss_v4_live_map.py
+3292 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_sensor_preview_v3.py
+19142 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_imu_heading_v2.py.bak_20261224_044640
+18790 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_imu_heading_v2.py.bak_HOLD_V2_20261224_033051
+20300 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_imu_heading_v2.py
+3680 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_s_20261116_114723.json
+125011 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Update_Source.zip
+7240 bytes | /home/nguyendang/Bản tải về/GPSRobot_Calibrate_Camera.py
+6103 bytes | /home/nguyendang/Bản tải về/GPSRobot_Adaptive/regulated_pp.py
+304079 bytes | /home/nguyendang/Bản tải về/GPSRobot_GPS_V3_Data.tar.gz
+6415 bytes | /home/nguyendang/Bản tải về/GPSRobot_OneCommand_V5_1.py
+29181 bytes | /home/nguyendang/Bản tải về/gpsrobot_heading_sensor_trial.py
+133767 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_HEADING_APP_DRY.py
+99041 bytes | /home/nguyendang/Bản tải về/GPSRobot_INTEGRATED_REPAIR_V1.py
+7526 bytes | /home/nguyendang/Bản tải về/gpsrobot_path_planner_real.py
+45741 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_s_20261116_114723.csv
+27307 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_long_straight_20261116_113252.zip
+13621 bytes | /home/nguyendang/Bản tải về/GPSRobot_FIELD_RESULT_V4.json
+17121 bytes | /home/nguyendang/Bản tải về/GPSRobot_Navigation_Align_V1.zip
+31350 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3.zip
+215841 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_112300.csv
+3866 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_curve_20261116_114336.json
+250995 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_mixed_20261116_095729.zip
+226728 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_111237.csv
+46391 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_stand_install.py
+56167 bytes | /home/nguyendang/Bản tải về/GPSRobot_logs.zip
+19815 bytes | /home/nguyendang/Bản tải về/gpsrobot_auto_heading_preview_install.py
+13503 bytes | /home/nguyendang/Bản tải về/GPSRobot_GNSS_WARM_REPAIR.py
+9227 bytes | /home/nguyendang/Bản tải về/gpsrobot_gnss_v2.py
+6323 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_111826.json
+2395 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_oblique_20261116_115003.json
+66116 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_oblique_20261116_115003.csv
+7345 bytes | /home/nguyendang/Bản tải về/create_gpsrobot_2wd_planet.py
+15744 bytes | /home/nguyendang/Bản tải về/gpsrobot_bench_ack_fix.py
+5667 bytes | /home/nguyendang/Bản tải về/GPSRobot_pp_mixed_20261116_094710.json
+6550 bytes | /home/nguyendang/Bản tải về/GPSRobot_ONE_LAUNCH_PREVIEW.sh
+14899 bytes | /home/nguyendang/Bản tải về/GPSRobot_LIVE_Manual_V1.zip
+130002 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI_GNSS_DEMO.py
+36272 bytes | /home/nguyendang/Bản tải về/GPSRobot_UNIFIED_S2_V2.py
+11454 bytes | /home/nguyendang/Bản tải về/GPSRobot_USB_V2_CURRENT.ino
+3394 bytes | /home/nguyendang/Bản tải về/GPSRobot_OneCommand.py
+530594 bytes | /home/nguyendang/Bản tải về/GPSRobot_FIX_DATA.zip
+116755 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8.py.bak_ppp_20261230_040930
+98231 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_111826.zip
+5182 bytes | /home/nguyendang/Bản tải về/gpsrobot_imu_map_reference.py
+18096 bytes | /home/nguyendang/Bản tải về/GPSRobot_IMU_MOUNT_FIX_V1.py
+6334 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_110123.json
+7688 bytes | /home/nguyendang/Bản tải về/gpsrobot_waypoint_nav_fixed.py
+2171 bytes | /home/nguyendang/Bản tải về/gpsrobot_stand_lease2_install.py
+13656 bytes | /home/nguyendang/Bản tải về/GPSRobot_Adaptive_reupload (1).zip
+44178 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_curve_20261116_114336.csv
+63049 bytes | /home/nguyendang/Bản tải về/GPSRobot_MAP_FIX_V2.py
+28745 bytes | /home/nguyendang/Bản tải về/GPSRobot_APP_AUTO_PREVIEW_V5.py
+6297 bytes | /home/nguyendang/Bản tải về/gpsrobot_imu_ellipsoid_v1.py
+24790 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Source.zip
+6341 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_112834.json
+7393 bytes | /home/nguyendang/Bản tải về/gpsrobot_bench_rpp_install.py
+3443 bytes | /home/nguyendang/Bản tải về/gpsrobot_start_wgs84.sh
+8098 bytes | /home/nguyendang/Bản tải về/gpsrobot_pure_pursuit.py
+21406 bytes | /home/nguyendang/Bản tải về/GPSRobot_APP_AUTO_SOURCE.zip
+23281 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_rounded_20261116_114139.zip
+7224 bytes | /home/nguyendang/Bản tải về/gpsrobot_ekf_sim.py
+34067 bytes | /home/nguyendang/Bản tải về/GPSRobot_Integrated_S2_V2 (1).zip
+14824 bytes | /home/nguyendang/Bản tải về/gpsrobot_start_assist_prepare_v2.py
+44205 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_curve_20261116_115819.csv
+11107 bytes | /home/nguyendang/Bản tải về/gpsrobot_pure_pursuit_diff_fixed.py
+4011 bytes | /home/nguyendang/Bản tải về/GPSRobot_S2_Addon_V1.zip
+33295 bytes | /home/nguyendang/Bản tải về/GPSRobot_INTEGRATED_RESULT_V1.json
+6974 bytes | /home/nguyendang/Bản tải về/GPSRobot_Fix_StartRoute.py
+449601 bytes | /home/nguyendang/Bản tải về/Bao_cao_tien_do_GPSRobot_mo_phong_so_sanh_Tran_Phuong_Nam_2026.docx
+2359 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_sharp_20261116_113919.json
+8543 bytes | /home/nguyendang/Bản tải về/GPSRobot_OneCommand_RouteFix.py
+4389 bytes | /home/nguyendang/Bản tải về/firebase_ros_stop.py
+27053455 bytes | /home/nguyendang/Bản tải về/GPSRobot_Zoom_V8.apk
+94424 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_111237.zip
+53446 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_integration_dry_install.py
+20353 bytes | /home/nguyendang/Bản tải về/GPSRobot_2WD_REAL_SAFE.ino
+8717 bytes | /home/nguyendang/Bản tải về/GPSRobot_RPP_V2/regulated_pp_v2.py
+64717245 bytes | /home/nguyendang/Bản tải về/GPSRobot_Zoom_V8_MAP_FIX_V2.apk
+4606 bytes | /home/nguyendang/Bản tải về/gpsrobot_start.sh
+9429 bytes | /home/nguyendang/Bản tải về/gpsrobot_gnss_v4.py
+21454 bytes | /home/nguyendang/Bản tải về/GPSRobot_GNSS_FRESHNESS_FIX_V1.py
+2346 bytes | /home/nguyendang/Bản tải về/gpsrobot_sim_gps.py.save
+14542 bytes | /home/nguyendang/Bản tải về/gpsrobot_load_assist_v3_prepare.py
+19795 bytes | /home/nguyendang/Bản tải về/GPSRobot_Manual_Integration.zip
+8377 bytes | /home/nguyendang/Bản tải về/gpsrobot_add_sensors.py
+7151 bytes | /home/nguyendang/Bản tải về/gpsrobot_diff_autodrive.py
+10557 bytes | /home/nguyendang/Bản tải về/gpsrobot_gnss_v3.py
+125783 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI.py.bak_ppp_20261230_040930
+393521 bytes | /home/nguyendang/Bản tải về/GPSRobot_pp_mixed_20261116_094710.csv
+127929 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI_RELATIVE.py
+128716 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI.py
+8477 bytes | /home/nguyendang/Bản tải về/GPSRobot_GPS_Fallback_V1.zip
+5099 bytes | /home/nguyendang/Bản tải về/gpsrobot_imu_field_test.py
+19457 bytes | /home/nguyendang/Bản tải về/GPSRobot_LIVE_Connect_V3.zip
+19285 bytes | /home/nguyendang/Bản tải về/cai_dat_gpsrobot_2wd_mot_lenh.py
+4525 bytes | /home/nguyendang/Bản tải về/gpsrobot_test_ekf.py
+61479 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_speed_s2_prepare.py
+2898 bytes | /home/nguyendang/Bản tải về/GPSRobot_EKF_LOCAL.tar.gz
+15639 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V4.zip
+210538 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_112834.csv
+12922 bytes | /home/nguyendang/Bản tải về/gpsrobot_pure_pursuit_ekf.py
+6661 bytes | /home/nguyendang/Bản tải về/install_gpsrobot_bench_dry.py
+130813 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_ODOM_FIX.py
+6328 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_112300.json
+33210 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_sharp_20261116_113919.zip
+21301 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_curve_20261116_115819.zip
+64717717 bytes | /home/nguyendang/Bản tải về/GPSRobot_AUTO_PREVIEW_V5.apk
+11932 bytes | /home/nguyendang/Bản tải về/GPSRobot_C920_Reconnect_Patch.py
+61392 bytes | /home/nguyendang/Bản tải về/GPSRobot_FIELD_VALIDATION_V2.py
+64648327 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_20261230_025121_a3d1.apk
+13656 bytes | /home/nguyendang/Bản tải về/GPSRobot_Adaptive_reupload.zip
+11911 bytes | /home/nguyendang/Bản tải về/gpsrobot_localization_baseline.py
+6935 bytes | /home/nguyendang/Bản tải về/__pycache__/gpsrobot_sim_gps.cpython-312.pyc
+8553 bytes | /home/nguyendang/Bản tải về/__pycache__/create_gpsrobot_2wd_planet.cpython-312.pyc
+23814 bytes | /home/nguyendang/Bản tải về/__pycache__/gpsrobot_gnss_v4.cpython-312.pyc
+6919 bytes | /home/nguyendang/Bản tải về/__pycache__/gpsrobot_sim_gps_diff.cpython-312.pyc
+139634 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_speed_s1_prepare.py
+1305 bytes | /home/nguyendang/Bản tải về/GPSRobot_EKF_LOCAL/localization/ekf_local.yaml
+949 bytes | /home/nguyendang/Bản tải về/GPSRobot_EKF_LOCAL/localization/start_ekf_local.sh
+1969 bytes | /home/nguyendang/Bản tải về/GPSRobot_EKF_LOCAL/localization/gpsrobot_imu_gyro_for_ekf.py
+18936 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_dry_install.py
+2887 bytes | /home/nguyendang/Bản tải về/GPSRobot_GLOBAL_PREVIEW.tar.gz
+16089 bytes | /home/nguyendang/Bản tải về/GPSRobot_MODE_SUPERVISOR_V1.py
+17822 bytes | /home/nguyendang/Bản tải về/GPSRobot_RPP_V2 (1).zip
+21738 bytes | /home/nguyendang/Bản tải về/GPSRobot_FINAL_Source.tar.gz
+7403 bytes | /home/nguyendang/Bản tải về/GPSRobot_ONE_LAUNCH_PREVIEW_V2.sh
+19773 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_layout_fix.py
+15402 bytes | /home/nguyendang/Bản tải về/GPSRobot_S2_Source.tar.gz
+20677 bytes | /home/nguyendang/Bản tải về/GPSRobot_HEADING_V6_VERIFY.py
+120063 bytes | /home/nguyendang/Bản tải về/GPSRobot_IMU_Data_20261207_035156.tar.gz
+17618 bytes | /home/nguyendang/Bản tải về/GPSRobot_RPP_REAL_V4_upgrade.py
+9427 bytes | /home/nguyendang/Bản tải về/GPSRobot_Pixel_Trial_Patch.py
+1410 bytes | /home/nguyendang/Bản tải về/GPSRobot_GNSS_FRESHNESS_RESULT_V1.json
+13522 bytes | /home/nguyendang/Bản tải về/gpsrobot_imu_heading_turn_v1.py
+5377 bytes | /home/nguyendang/Bản tải về/gpsrobot_b2b_ppp_v1.py
+7014 bytes | /home/nguyendang/Bản tải về/gpsrobot_waypoint_nav.py
+15215 bytes | /home/nguyendang/Bản tải về/gpsrobot_heading_stand_install.py
+192688 bytes | /home/nguyendang/Bản tải về/GPSRobot_Android_Map_Source.zip
+69498 bytes | /home/nguyendang/Bản tải về/GPSRobot_FIELD_VALIDATION_V3.py
+7468 bytes | /home/nguyendang/Bản tải về/gpsrobot_gps_imu_live_v1 (1).py
+7468 bytes | /home/nguyendang/Bản tải về/gpsrobot_gps_imu_live_v1.py
+33448 bytes | /home/nguyendang/Bản tải về/GPSRobot_REAL_Source.zip
+166515 bytes | /home/nguyendang/Bản tải về/GPSRobot_pp_mixed_20261116_094710.zip
+14335 bytes | /home/nguyendang/Bản tải về/gpsrobot_bench_lease_fix.py
+2687 bytes | /home/nguyendang/Bản tải về/gpsrobot_imu_mag_calibration.py
+5385 bytes | /home/nguyendang/Bản tải về/gpsrobot_firebase_waypoints_real.py
+79235 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_ground_install.py
+5226 bytes | /home/nguyendang/Bản tải về/gpsrobot_sim_gps.py
+2085 bytes | /home/nguyendang/Bản tải về/GPSRobot_MAP_FIX.py
+27763 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_big_video_install.py
+81733 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_sharp_20261116_113919.csv
+5838 bytes | /home/nguyendang/Bản tải về/GPSRobot_ONE_LAUNCH.tar.gz
+20908 bytes | /home/nguyendang/Bản tải về/GPSRobot_RawVideo_V1_Patch.py
+3892 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_curve_20261116_115819.json
+5837 bytes | /home/nguyendang/Bản tải về/GPSRobot_GPS_ENU_V3 (2).tar.gz
+119688 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8.py
+96823 bytes | /home/nguyendang/Bản tải về/GPSRobot_V7_AI.py
+12770 bytes | /home/nguyendang/Bản tải về/GPSRobot_Integrated_S2_V2/firmware/GPSRobot_S2_DUAL_V2/GPSRobot_S2_DUAL_V2.ino
+235011 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_111826.csv
+595974 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_mixed_20261116_095729.csv
+5669 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_mixed_20261116_095729.json
+27576 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_oblique_20261116_115003.zip
+116258 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8.py.bak_20261230_034320
+17822 bytes | /home/nguyendang/Bản tải về/GPSRobot_RPP_V2.zip
+87795 bytes | /home/nguyendang/Bản tải về/GPSRobot_V7.py
+2898 bytes | /home/nguyendang/Bản tải về/GPSRobot_EKF_LOCAL (1).tar.gz
+5838 bytes | /home/nguyendang/Bản tải về/GPSRobot_ONE_LAUNCH (1).tar.gz
+6788212 bytes | /home/nguyendang/Bản tải về/best_landuong.pt
+11948 bytes | /home/nguyendang/Bản tải về/setup_gpsrobot_2wd_phone.py
+5874 bytes | /home/nguyendang/Bản tải về/GPSRobot_ROS2_Align_V1.zip
+6733 bytes | /home/nguyendang/Bản tải về/install_gpsrobot_bench_dry_v2.py
+67901 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_long_straight_20261116_113252.csv
+88632 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_112834.zip
+6339 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_111237.json
+13088 bytes | /home/nguyendang/Bản tải về/gpsrobot_bench_network_patch.py
+5211 bytes | /home/nguyendang/Bản tải về/gpsrobot_sim_gps_diff.py
+3589 bytes | /home/nguyendang/Bản tải về/gpsrobot_ekf_android.py
+4549 bytes | /home/nguyendang/Bản tải về/gpsrobot_wheel_odom_real.py
+7453 bytes | /home/nguyendang/Bản tải về/test_gpsrobot_2wd_rpp_v2.py
+34067 bytes | /home/nguyendang/Bản tải về/GPSRobot_Integrated_S2_V2.zip
+129970 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI_GNSS_FALLBACK.py
+183583 bytes | /home/nguyendang/Bản tải về/GPSRobot_MAP_SOURCE.tar.gz
+8859 bytes | /home/nguyendang/Bản tải về/gpsrobot_webrtc_server.py
+23693 bytes | /home/nguyendang/Bản tải về/GPSRobot_ONE_LAUNCH_V6.py
+130002 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI_AUTO_RELAXED.py
+2519 bytes | /home/nguyendang/Bản tải về/gpsrobot_rviz_actual_path.py
+129197 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI_SENSOR_TRIAL.py
+90421 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_112300.zip
+5989 bytes | /home/nguyendang/Bản tải về/GPSRobot_IMU_Heading_Turn_V1.zip
+7308 bytes | /home/nguyendang/Bản tải về/GPSRobot_IMU_Heading_V2.zip
+3061 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_rounded_20261116_114139.json
+5837 bytes | /home/nguyendang/Bản tải về/GPSRobot_GPS_ENU_V3 (3).tar.gz
+2382 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_long_straight_20261116_113252.json
+8036 bytes | /home/nguyendang/Bản tải về/firebase_ros_commands.py
+20461 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_viewport_fix.py
+10819 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_slider_bridge_fix.py
+27275 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_gate_v2_install.py
+5838 bytes | /home/nguyendang/Bản tải về/GPSRobot_ONE_LAUNCH (2).tar.gz
+37761 bytes | /home/nguyendang/Bản tải về/MainActivity_GPSRobot_full.kt
+19804 bytes | /home/nguyendang/Bản tải về/GPSRobot_HEADING_SYNC_V7.py
+3855 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_uturn_20261116_115400.json
+131783 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_HEADING_TRIAL.py
+122011 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_110123.zip
+6441 bytes | /home/nguyendang/Bản tải về/GPSRobot_RoadCenter_V1.zip
+18033 bytes | /home/nguyendang/Bản tải về/gpsrobot_imu_heading_v2.py
+64646 bytes | /home/nguyendang/Bản tải về/gpsrobot_android_camera_install.py
+13211 bytes | /home/nguyendang/Bản tải về/gpsrobot_heading_bench_install.py
+15675 bytes | /home/nguyendang/Bản tải về/gpsrobot_heading_fusion_v1.py
+64252 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_uturn_20261116_115400.csv
+7776 bytes | /home/nguyendang/Bản tải về/gpsrobot_um980_nmea_ros.py
+16721 bytes | /home/nguyendang/Bản tải về/setup_gpsrobot_2wd_one_click.py
+134927 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_HEADING_LINK_DRY.py
+4825 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_PPP_PATCH.py
+18796 bytes | /home/nguyendang/Bản tải về/GPSRobot_FULL_INTEGRATION_V1.zip
+20912 bytes | /home/nguyendang/Bản tải về/gpsrobot_manual_rearm_guard_install.py
+21307 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_curve_20261116_114336.zip
+125286 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_AI.py.bak_20261230_034320
+17278 bytes | /home/nguyendang/Bản tải về/GPSRobot_FIELD_REPORT_V1.py
+289549 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_mixed_20261116_110123.csv
+29366 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_uturn_20261116_115400.zip
+10091 bytes | /home/nguyendang/Bản tải về/gpsrobot_path_planner_real_v2.py
+130813 bytes | /home/nguyendang/Bản tải về/GPSRobot_V8_ODOM_FIX_BACKUP.py
+75789 bytes | /home/nguyendang/Bản tải về/GPSRobot_FIELD_VALIDATION_V4.py
+6967 bytes | /home/nguyendang/Bản tải về/gpsrobot_imu_mag_diagnose.py
+50040 bytes | /home/nguyendang/Bản tải về/GPSRobot_rpp_v2_rounded_20261116_114139.csv
+3222 bytes | /home/nguyendang/Bản tải về/gpsrobot_um980_to_firebase.py
+448436 bytes | /home/nguyendang/GPSRobot_V8_DEBUG.zip
+16863 bytes | /home/nguyendang/gpsrobot_pure_pursuit.py
+16258 bytes | /home/nguyendang/gpsrobot_pure_pursuit.py.before_heading_change.bak
+25164 bytes | /home/nguyendang/GPSRobot_Encoder_Source.txt
+8072 bytes | /home/nguyendang/gpsrobot_pure_pursuit_backup.py
+35839 bytes | /home/nguyendang/GPSRobot_V5_SOURCE.txt
+331 bytes | /home/nguyendang/gpsrobot_route.json
+113003 bytes | /home/nguyendang/GPSRobot_GNSS_CHECK.txt
+3824 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/ros2/src/vehicle_description/worlds/gpsrobot_sensors_world.sdf
+6103 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_adaptive/regulated_pp.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_adaptive/gpsrobot_all.launch.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_adaptive/gpsrobot_local_wgs84.py
+1596 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/gpsrobot_all.launch.py
+8717 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/regulated_pp_v2.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system/gpsrobot_all.launch.py
+1596 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/gpsrobot_all.launch.py
+9351 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/regulated_pp_v2.py
+1590 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/gpsrobot_all_2wd_planet.launch.py
+1553 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/__pycache__/gpsrobot_local_wgs84.cpython-312.pyc
+2566 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/__pycache__/gpsrobot_all_2wd_planet.launch.cpython-312.pyc
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_wgs84/gpsrobot_all.launch.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/navigation/gpsrobot_system_wgs84/gpsrobot_local_wgs84.py
+2175 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_20261118_031350
+2174 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/scripts/start_gpsrobot.sh
+2104 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_before_fix
+176 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/scripts/gpsrobot_autostart.sh
+2160 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_20261118_025730
+4389 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/firebase/firebase_ros_stop.py
+8009 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/firebase/firebase_ros_commands.py
+8036 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/GPSRobot_Project/firebase/backup_login_20261117_035904/firebase_ros_commands.py
+1596 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/gpsrobot_system_rpp_v2/gpsrobot_all.launch.py
+8717 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/gpsrobot_system_rpp_v2/regulated_pp_v2.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/gpsrobot_system_rpp_v2/gpsrobot_local_wgs84.py
+0 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/.gpsrobot_2wd_core.lock
+0 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/.gpsrobot_2wd_telemetry.lock
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/gpsrobot_system/gpsrobot_all.launch.py
+4171 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/scripts/gpsrobot_2wd_auto
+6917 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/scripts/gpsrobot_2wd
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/gpsrobot_system_wgs84/gpsrobot_all.launch.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/gpsrobot_system_wgs84/gpsrobot_local_wgs84.py
+0 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/.gpsrobot_2wd_commands.lock
+3824 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/ros2/src/vehicle_description/worlds/gpsrobot_sensors_world.sdf
+6103 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_adaptive/regulated_pp.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_adaptive/gpsrobot_all.launch.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_adaptive/gpsrobot_local_wgs84.py
+1596 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/gpsrobot_all.launch.py
+8717 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/regulated_pp_v2.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system/gpsrobot_all.launch.py
+1596 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/gpsrobot_all.launch.py
+9351 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/regulated_pp_v2.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_wgs84/gpsrobot_all.launch.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/navigation/gpsrobot_system_wgs84/gpsrobot_local_wgs84.py
+2175 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_20261118_031350
+2174 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/scripts/start_gpsrobot.sh
+2104 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_before_fix
+176 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/scripts/gpsrobot_autostart.sh
+2160 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_20261118_025730
+4389 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/firebase/firebase_ros_stop.py
+8009 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/firebase/firebase_ros_commands.py
+8036 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/GPSRobot_Project/firebase/backup_login_20261117_035904/firebase_ros_commands.py
+1596 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/gpsrobot_system_rpp_v2/gpsrobot_all.launch.py
+8717 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/gpsrobot_system_rpp_v2/regulated_pp_v2.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/gpsrobot_system_rpp_v2/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/gpsrobot_system/gpsrobot_all.launch.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/gpsrobot_system_wgs84/gpsrobot_all.launch.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_REAL_DEV/gpsrobot_system_wgs84/gpsrobot_local_wgs84.py
+3824 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/ros2/src/vehicle_description/worlds/gpsrobot_sensors_world.sdf
+6103 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_adaptive/regulated_pp.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_adaptive/gpsrobot_all.launch.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_adaptive/gpsrobot_local_wgs84.py
+1596 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/gpsrobot_all.launch.py
+8717 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/regulated_pp_v2.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system/gpsrobot_all.launch.py
+1596 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/gpsrobot_all.launch.py
+9351 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/regulated_pp_v2.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_wgs84/gpsrobot_all.launch.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/navigation/gpsrobot_system_wgs84/gpsrobot_local_wgs84.py
+2175 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_20261118_031350
+2174 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/scripts/start_gpsrobot.sh
+2104 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_before_fix
+176 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/scripts/gpsrobot_autostart.sh
+2160 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/scripts/start_gpsrobot.sh.backup_20261118_025730
+4389 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/firebase/firebase_ros_stop.py
+8009 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/firebase/firebase_ros_commands.py
+8036 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/GPSRobot_Project/firebase/backup_login_20261117_035904/firebase_ros_commands.py
+1596 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/gpsrobot_system_rpp_v2/gpsrobot_all.launch.py
+8717 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/gpsrobot_system_rpp_v2/regulated_pp_v2.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/gpsrobot_system_rpp_v2/gpsrobot_local_wgs84.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/gpsrobot_system/gpsrobot_all.launch.py
+1593 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/gpsrobot_system_wgs84/gpsrobot_all.launch.py
+563 bytes | /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_SNAPSHOT/gpsrobot_system_wgs84/gpsrobot_local_wgs84.py
+16838 bytes | /home/nguyendang/gpsrobot_pure_pursuit_diff.py
+304472 bytes | /home/nguyendang/GPSRobot_INDOOR_DRY.log
+21524 bytes | /home/nguyendang/__pycache__/gpsrobot_pure_pursuit_diff.cpython-312.pyc
+21545 bytes | /home/nguyendang/__pycache__/gpsrobot_pure_pursuit.cpython-312.pyc
+17160 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_INTEGRATION_DRY_20261205_045117_060061/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+7832 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_INTEGRATION_DRY_20261205_045117_060061/GPSRobot_Project/launch/gpsrobot_real_all.launch.py
+13230 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_INTEGRATION_DRY_20261205_045117_060061/GPSRobot_Project/firebase/gpsrobot_firebase_bench_dry.py
+4883 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_INTEGRATION_DRY_20261205_045117_060061/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge.py
+9692 bytes | /home/nguyendang/GPSRobot_Backups/PRE_PD_HEADING_20261224_034857/gpsrobot_serial_bridge_speed_s2.py
+3634 bytes | /home/nguyendang/GPSRobot_Backups/PRE_PD_HEADING_20261224_034857/gpsrobot_manual_speed_s2.launch.py
+12333 bytes | /home/nguyendang/GPSRobot_Backups/PRE_PD_HEADING_20261224_034857/GPSRobot_USB_V2.ino
+6800 bytes | /home/nguyendang/GPSRobot_Backups/PRE_PD_HEADING_20261224_034857/gpsrobot_manual_mode_manager_speed_s2.py
+3928 bytes | /home/nguyendang/GPSRobot_Backups/PRE_PD_HEADING_20261224_034857/gpsrobot_imu_ros_bridge.py
+5538 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_STAND_20261205_051132_064398/GPSRobot_Project/vision/gpsrobot_manual_mode_manager.py
+19050 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_STAND_20261205_051132_064398/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+9018 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_STAND_20261205_051132_064398/GPSRobot_Project/launch/gpsrobot_real_all.launch.py
+5127 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_STAND_20261205_051132_064398/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge.py
+8090 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_SLIDER_BRIDGE_FIX_20261205_053527_411404/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge.py
+16193 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_BIG_VIDEO_20261205_043352_504828/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+213418863 bytes | /home/nguyendang/GPSRobot_Backups/GPSRobot_REAL_20261204_075758.tar.gz
+137 bytes | /home/nguyendang/GPSRobot_Backups/GPSRobot_REAL_20261204_075758.tar.gz.sha256
+5727 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_SLIDER_20261205_052923_613014/GPSRobot_Project/vision/gpsrobot_manual_mode_manager.py
+19285 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_SLIDER_20261205_052923_613014/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+7985 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_SLIDER_20261205_052923_613014/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge.py
+105861933 bytes | /home/nguyendang/GPSRobot_Backups/GPSRobot_2026-11-16_14-40-42.tar.gz
+12632 bytes | /home/nguyendang/GPSRobot_Backups/START_ASSIST_V2_20261205_061118_296798/GPSRobot_USB_V2/GPSRobot_USB_V2.ino
+11454 bytes | /home/nguyendang/GPSRobot_Backups/START_ASSIST_V2_20261205_061118_296798/GPSRobot_USB_V2.original.ino
+16732 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_REARM_GUARD_20261205_044322_182713/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+15367 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_LAYOUT_20261205_042958_832578/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+12273 bytes | /home/nguyendang/GPSRobot_Backups/LOAD_ASSIST_V3_20261205_062217_912429/GPSRobot_USB_V2/GPSRobot_USB_V2.ino
+11454 bytes | /home/nguyendang/GPSRobot_Backups/LOAD_ASSIST_V3_20261205_062217_912429/GPSRobot_USB_V2.original.ino
+12632 bytes | /home/nguyendang/GPSRobot_Backups/LOAD_ASSIST_V3_20261205_062217_912429/previous_v2/GPSRobot_USB_V2.ino
+3008 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_GATE_V2_20261205_045550_593422/GPSRobot_Project/vision/gpsrobot_manual_mode_manager.py
+18221 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_GATE_V2_20261205_045550_593422/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+2719 bytes | /home/nguyendang/GPSRobot_Backups/GPS_FALLBACK_20261209_024129_493509/gpsrobot_sensor_preview_v3.py
+8859 bytes | /home/nguyendang/GPSRobot_Backups/ANDROID_CAMERA_20261205_040744_329737/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+417 bytes | /home/nguyendang/GPSRobot_Backups/USB_PORTS_20261205_030251/99-gpsrobot.rules
+4923 bytes | /home/nguyendang/GPSRobot_Backups/USB_PORTS_20261205_030251/gpsrobot_hwt905_ros.py
+8416 bytes | /home/nguyendang/GPSRobot_Backups/USB_PORTS_20261205_030251/gpsrobot_real_all.launch.py
+4876 bytes | /home/nguyendang/GPSRobot_Backups/USB_PORTS_20261205_030251/gpsrobot_serial_bridge.py
+12305 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_SPEED_S1_20261206_021754_106944/GPSRobot_USB_V2/GPSRobot_USB_V2.ino
+10046 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_DRY_20261205_041921_978956/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+16695 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_VIEWPORT_FIX_20261205_043929_146238/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+12712 bytes | /home/nguyendang/GPSRobot_Backups/START_ASSIST_20261205_060911_166700/GPSRobot_USB_V2/GPSRobot_USB_V2.ino
+11454 bytes | /home/nguyendang/GPSRobot_Backups/START_ASSIST_20261205_060911_166700/GPSRobot_USB_V2.original.ino
+7679 bytes | /home/nguyendang/GPSRobot_Backups/CAMERA_20261205_030836/gpsrobot_real_all.launch.py
+6113 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_GROUND_20261205_054549_296674/GPSRobot_Project/vision/gpsrobot_manual_mode_manager.py
+20931 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_GROUND_20261205_054549_296674/GPSRobot_Project/vision/gpsrobot_webrtc_server.py
+1128 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_GROUND_20261205_054549_296674/GPSRobot_Project/launch/gpsrobot.sh
+265014211 bytes | /home/nguyendang/GPSRobot_Backups/CHECKPOINT_20261205_063903/GPSRobot_FULL.tar.gz
+12333 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_SPEED_S2_20261206_022628_378494/GPSRobot_USB_V2/GPSRobot_USB_V2.ino.bak_20261223_060310
+12692 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_SPEED_S2_20261206_022628_378494/GPSRobot_USB_V2/GPSRobot_USB_V2.ino
+12333 bytes | /home/nguyendang/GPSRobot_Backups/MANUAL_SPEED_S2_20261206_022628_378494/GPSRobot_USB_V2/GPSRobot_USB_V2.ino.bak_20261223_055806
+170917888 bytes | /home/nguyendang/GPSRobot_Backups/CHECKPOINT_20261205_063842/GPSRobot_FULL.tar.gz
+40456 bytes | /home/nguyendang/GPSRobot_S2_Control.txt
+1085894 bytes | /home/nguyendang/GPSRobot_EKF_LOCAL_TEST.csv
+1593 bytes | /home/nguyendang/gpsrobot_system/gpsrobot_all.launch.py
+2482 bytes | /home/nguyendang/gpsrobot_system/__pycache__/gpsrobot_all.launch.cpython-312.pyc
+132952 bytes | /home/nguyendang/GPSRobot_AUTO_SOURCE.tar.gz
+10067 bytes | /home/nguyendang/gpsrobot_ekf.rviz
+71 bytes | /home/nguyendang/GPSRobot_AI/logs/one_launch_integrated_s2/ekf_local.log
+71 bytes | /home/nguyendang/GPSRobot_AI/logs/one_launch_preview/ekf_local.log
+71 bytes | /home/nguyendang/GPSRobot_AI/logs/one_launch_live_manual/ekf_local.log
+5452997 bytes | /home/nguyendang/GPSRobot_AI/models/best_vatcan.pt
+6788212 bytes | /home/nguyendang/GPSRobot_AI/models/best_landuong.pt
+561 bytes | /home/nguyendang/GPSRobot_AI/ekf_local_wheel_preview.yaml
+10185 bytes | /home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py
+15422 bytes | /home/nguyendang/GPSRobot_ESP32/ros2_bridge/__pycache__/gpsrobot_serial_bridge_distance_v5.cpython-312.pyc
+8318 bytes | /home/nguyendang/GPSRobot_ESP32/ros2_bridge/__pycache__/gpsrobot_serial_bridge.cpython-312.pyc
+9251 bytes | /home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s1.py
+10187 bytes | /home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_distance_v5.py
+8940 bytes | /home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge.py
+11454 bytes | /home/nguyendang/GPSRobot_ESP32/GPSRobot_USB_V2/GPSRobot_USB_V2.ino.bak_tune2
+11454 bytes | /home/nguyendang/GPSRobot_ESP32/GPSRobot_USB_V2/GPSRobot_USB_V2.ino
+11454 bytes | /home/nguyendang/GPSRobot_ESP32/GPSRobot_USB_V2/GPSRobot_USB_V2.ino.before_tune.bak
+11421 bytes | /home/nguyendang/GPSRobot_ESP32/GPSRobot_USB_V2/GPSRobot_USB_V2.ino.bak
+3214467 bytes | /home/nguyendang/GPSRobot_Backup_20261104_170701.zip
+100362 bytes | /home/nguyendang/GPSRobot_V52_RESULT.txt
+3749209 bytes | /home/nguyendang/GPSRobot_Local_Test_20261226_060659/GPSRobot_Local_Test_20261226_060659_0.mcap
+10185 bytes | /home/nguyendang/GPSRobot_Serial_Bridge_S2.txt
+504 bytes | /home/nguyendang/GPSRobot_INDOOR_TEST.log
+183154 bytes | /home/nguyendang/GPSRobot_INDOOR_SOURCE.zip
+77040 bytes | /home/nguyendang/GPSRobot_HEADING_PATCH.txt
+53628 bytes | /home/nguyendang/GPSRobot_AUTO_FINAL_SOURCE.tar.gz
+31275 bytes | /home/nguyendang/GPSRobot_HEADING_FINAL.txt
+1593 bytes | /home/nguyendang/gpsrobot_system_wgs84/gpsrobot_all.launch.py
+1483 bytes | /home/nguyendang/gpsrobot_system_wgs84/__pycache__/gpsrobot_local_wgs84.cpython-312.pyc
+2488 bytes | /home/nguyendang/gpsrobot_system_wgs84/__pycache__/gpsrobot_all.launch.cpython-312.pyc
+563 bytes | /home/nguyendang/gpsrobot_system_wgs84/gpsrobot_local_wgs84.py
+16487 bytes | /home/nguyendang/GPSRobot_Backup/gpsrobot_pure_pursuit.py
+===== USB DEVICES =====
+lrwxrwxrwx 1 root root 6 Jan  1 06:33 /dev/gpsrobot_camera -> video2
+lrwxrwxrwx 1 root root 7 Jan  1 06:33 /dev/gpsrobot_esp32 -> ttyUSB2
+lrwxrwxrwx 1 root root 7 Jan  1 06:33 /dev/gpsrobot_gps -> ttyUSB1
+lrwxrwxrwx 1 root root 7 Jan  1 06:33 /dev/gpsrobot_imu -> ttyUSB0
+===== END =====

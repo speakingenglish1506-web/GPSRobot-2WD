@@ -1,0 +1,62 @@
+SPEED S2 LIVE stage 4: motor power OFF at startup; supervised closed flat area only.
+[INFO] [launch]: All log files can be found below /home/nguyendang/.ros/log/2026-12-28-05-00-37-128215-nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF-58408
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: MANUAL GROUND LIVE | AUTO isolated | SPEED S2 stage 4 max 1.00 m/s | 1.20 rad/s | GPS not required | IMU PD enabled
+[INFO] [camera-c920-1]: process started with pid [58453]
+[INFO] [manual-mode-manager-2]: process started with pid [58454]
+[INFO] [esp32-serial-3]: process started with pid [58455]
+[INFO] [webrtc-manual-4]: process started with pid [58456]
+[manual-mode-manager-2] [WARN] [1798452037.878722243] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | press guard v2 | AUTO isolated
+[manual-mode-manager-2] [INFO] [1798452037.916814390] [gpsrobot_manual_mode_manager]: MODE MANUAL GROUND LIVE | v=+0.000 w=+0.000
+[camera-c920-1] [INFO] [1798452038.783598587] [gpsrobot_camera_node]: C920 CAMERA READY
+[esp32-serial-3] [INFO] [1798452039.889725313] [gpsrobot_serial_bridge]: ESP32 port=/dev/gpsrobot_esp32 enable_motors=True
+[esp32-serial-3] [INFO] [1798452039.978119151] [gpsrobot_serial_bridge]: ESP32: PONG GPSROBOT_MANUAL_SPEED_S2
+[esp32-serial-3] [INFO] [1798452040.078483133] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36998,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452040.813044919] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=20.0
+[esp32-serial-3] [INFO] [1798452041.178105309] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36998,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452042.178511321] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36998,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452042.849746417] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=29.5
+[esp32-serial-3] [INFO] [1798452043.278439565] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36998,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452044.378324724] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36998,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452044.880966408] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=29.5
+[esp32-serial-3] [INFO] [1798452045.478642502] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36998,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[esp32-serial-3] [INFO] [1798452046.578113545] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=-36998,count2=-37340,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0
+[camera-c920-1] [INFO] [1798452046.881396464] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=30.0
+[esp32-serial-3] [ERROR] [1798452047.478035857] [gpsrobot_serial_bridge]: USB connection lost: [Errno 5] Input/output error
+[esp32-serial-3] Traceback (most recent call last):
+[esp32-serial-3]   File "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py", line 292, in <module>
+[esp32-serial-3]     main()
+[esp32-serial-3]   File "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py", line 277, in main
+[esp32-serial-3]     rclpy.spin(node)
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[esp32-serial-3]     executor.spin_once()
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[esp32-serial-3]     self._spin_once_impl(timeout_sec)
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[esp32-serial-3]     raise handler.exception()
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[esp32-serial-3]     result = coro.send(None)
+[esp32-serial-3]              ^^^^^^^^^^^^^^^
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[esp32-serial-3]     await call_coroutine()
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[esp32-serial-3]     await await_or_execute(tmr.callback)
+[esp32-serial-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[esp32-serial-3]     return callback(*args)
+[esp32-serial-3]            ^^^^^^^^^^^^^^^
+[esp32-serial-3]   File "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py", line 218, in on_timer
+[esp32-serial-3]     self.receive()
+[esp32-serial-3]   File "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py", line 173, in receive
+[esp32-serial-3]     size = min(self.esp.in_waiting, 1024)
+[esp32-serial-3]                ^^^^^^^^^^^^^^^^^^^
+[esp32-serial-3]   File "/usr/lib/python3/dist-packages/serial/serialposix.py", line 549, in in_waiting
+[esp32-serial-3]     s = fcntl.ioctl(self.fd, TIOCINQ, TIOCM_zero_str)
+[esp32-serial-3]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[esp32-serial-3] OSError: [Errno 5] Input/output error
+[ERROR] [esp32-serial-3]: process has died [pid 58455, exit code 1, cmd '/usr/bin/python3 -u /home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py --ros-args -p port:=/dev/gpsrobot_esp32 -p enable_motors:=true -p manual_stand:=true'].
+[INFO] [webrtc-manual-4]: sending signal 'SIGINT' to process[webrtc-manual-4]
+[INFO] [manual-mode-manager-2]: sending signal 'SIGINT' to process[manual-mode-manager-2]
+[INFO] [camera-c920-1]: sending signal 'SIGINT' to process[camera-c920-1]
+[INFO] [webrtc-manual-4]: process has finished cleanly [pid 58456]
+[INFO] [camera-c920-1]: process has finished cleanly [pid 58453]
+[INFO] [manual-mode-manager-2]: process has finished cleanly [pid 58454]

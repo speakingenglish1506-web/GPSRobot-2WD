@@ -1,0 +1,5 @@
+GPSRobot LIVE Connect V3
+Extract into Downloads (existing GPSRobot_Integrated_S2_V2). Adds files only.
+Start: bash start_integrated_live.sh 4; type MANUAL. Camera WebRTC page now offers AUTO/MANUAL/STOP, using existing authenticated peer. Existing APK need not change for Camera WebView. Route normal mode uses existing Firebase waypoint path; select REAL GPS and confirm route, not preview mode. Native map START remains old; use Camera AUTO instead.
+AUTO remains locked without explicit physical trial attestation. When on a closed course and all five safety conditions are really checked, stop launcher and restart with bash start_integrated_live.sh 4 --trial. Do not type verification if not checked. Start with motor power off. New AUTO request required, no automatic resumption after loss, use STOP before rearm.
+No changes to firmware, original MANUAL gate, sensor scripts, model, or calibration. Existing pixel patch required. Local Planner may stop on ambiguous road and other faults; this is expected indoors. No claim of physical safety or ROS2 integration test.

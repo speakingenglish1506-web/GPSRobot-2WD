@@ -1,0 +1,6 @@
+[OK] Firebase connected. Skipping old command ID on startup.
+[INFO] [1796290484.819856626] [gpsrobot_firebase_waypoints_real]: READ-ONLY NAVIGATION: receives routes; NO START and NO motor commands
+[INFO] [1796290484.820283781] [gpsrobot_firebase_waypoints_real]: ROS 2 waypoints topic: /gpsrobot/real/waypoints
+[INFO] [1796290492.001557948] [gpsrobot_firebase_waypoints_real]: REAL waypoint list received: 2 points (WGS84 lat/lon); NOT a drive-ready path
+[INFO] [1796290492.853574696] [gpsrobot_firebase_waypoints_real]: Firebase result: ROUTE_RECEIVED_REAL
+[WARN] [1796292230.351106943] [gpsrobot_firebase_waypoints_real]: Firebase read failed: TimeoutError

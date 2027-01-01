@@ -1,0 +1,4 @@
+SUBSYSTEM=="tty", ENV{ID_PATH}=="pci-0000:06:00.4-usb-0:2:1.0", SYMLINK+="gpsrobot_gps"
+SUBSYSTEM=="tty", ENV{ID_PATH}=="pci-0000:06:00.4-usb-0:1:1.0", SYMLINK+="gpsrobot_imu"
+SUBSYSTEM=="tty", ENV{ID_PATH}=="pci-0000:07:00.3-usb-0:1.4:1.0", SYMLINK+="gpsrobot_esp32"
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="08e5", ATTRS{serial}=="AEEA355F", ATTR{index}=="0", SYMLINK+="gpsrobot_camera"

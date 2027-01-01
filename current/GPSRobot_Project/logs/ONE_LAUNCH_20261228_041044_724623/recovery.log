@@ -1,0 +1,62 @@
+[INFO] [1798449058.947960177] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449061.021759694] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449063.021773605] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449065.021809808] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449067.022605391] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449069.122021414] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449071.122664662] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449073.221975342] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449075.322504767] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449077.422213718] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449079.423327547] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449081.424158614] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449083.523916831] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449085.623458072] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449087.724149540] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449089.724098461] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449091.823405927] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449093.823418182] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449095.923595728] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449098.023317881] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449100.023684634] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449102.123539065] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449104.123736843] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449106.124391924] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449108.223636989] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449110.323804371] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449112.324090480] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449114.423358254] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449116.423719014] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449118.424542636] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449120.523894689] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449122.622397891] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449124.722372025] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449126.822880949] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449128.823381814] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449130.923650130] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449132.923821817] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449135.023376570] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449137.123578212] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449139.223777096] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449141.323535722] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449143.323494461] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449145.423395915] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449147.423711138] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449149.424169051] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449151.523732445] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449153.523530746] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449155.623503246] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449157.623604579] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449159.723862491] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449161.823870369] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449163.824176723] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798449165.925069917] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": false}
+[INFO] [1798449168.023437194] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": false}
+[INFO] [1798449170.024088248] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": false}
+[INFO] [1798449172.123821881] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": false}
+[INFO] [1798449174.123824152] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": false}
+[INFO] [1798449176.123637668] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": false}
+[INFO] [1798449178.222497170] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": false}
+[INFO] [1798449180.223108652] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": false}
+[INFO] [1798449182.323112782] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": false}
+[INFO] [1798449184.323509773] [gpsrobot_imu_recovery_v4]: {"state": "LOCKED", "generation": 1, "absolute_verified": false, "requested": false, "stationary": true}

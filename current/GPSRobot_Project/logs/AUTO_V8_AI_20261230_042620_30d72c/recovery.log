@@ -1,0 +1,15 @@
+[INFO] [1798622804.722354431] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622806.769617054] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622808.770758797] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622810.930260590] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622812.998538468] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622815.018309598] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622817.100565935] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622819.097946976] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622821.211146632] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622823.320199890] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622825.418957742] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622827.504293259] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622829.503553195] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622831.584859197] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798622833.733143973] [gpsrobot_imu_recovery_v4]: {"state": "UNAVAILABLE", "generation": 1, "absolute_verified": false, "reason": "timed out"}

@@ -1,0 +1,35 @@
+GPSROBOT SIM 2WD PLANET — CHAY QUA ANDROID/FIREBASE
+====================================================
+
+Ban sao: ~/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET
+Lenh rieng: ~/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/scripts/gpsrobot_2wd
+
+CHUAN BI: dung old SIM, other Firebase bridges, Gazebo launch by Ctrl+C.
+Khong thay doi lenh gpsrobot cu; khong thay doi ~/.bashrc.
+Moi terminal tu source ROS Jazzy va workspace 2WD.
+Tat ca lenh dung ROS_DOMAIN_ID=42, chi trong subprocess.
+
+Terminal 1:
+  "$HOME/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/scripts/gpsrobot_2wd" core
+
+Sau khi Gazebo+RPP V2 san sang, Terminal 2:
+  "$HOME/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/scripts/gpsrobot_2wd" telemetry
+
+Sau khi telemetry ghi FIREBASE OK, Terminal 3:
+  "$HOME/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/scripts/gpsrobot_2wd" commands
+
+Cac script Firebase se hoi API key, email, mat khau neu ban dang dung
+phien ban script nhap bang terminal. TUYET DOI khong gui credentials vao chat.
+Mo app Android da co, chon dich gan tren ban do, gui tuyen, nhan START.
+Xem terminal commands: ROUTE_PROCESSED_SIM va RUNNING_CONFIRMED_SIM.
+Xem /gpsrobot/nav/status: RUNNING -> ARRIVED; Android telemetry duoc cap nhat.
+
+Khi can dung khan trong SIM 2WD (khong thay the E-STOP vat ly):
+  "$HOME/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/scripts/gpsrobot_2wd" stop
+
+Ghi chu:
+- Bridge telemetry cu doc /gpsrobot/sim/fix, KHONG doc truc tiep /gpsrobot/sensors/gps/fix.
+- If publisher /gpsrobot/sim/fix missing, telemetry stops before Firebase login;
+  we must check whether android_position.py publishes it before adapting.
+- Firebase backend chung voi SIM cu; khong chay 2 bridges va 2 robots cung luc.
+- 'GPSRobot SIM 2WD' da test theo odometry, chua kiem chung GPS thuc.

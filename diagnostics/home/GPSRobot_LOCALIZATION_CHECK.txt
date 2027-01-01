@@ -1,0 +1,41 @@
+===== ROS NODES =====
+/gpsrobot_camera_node
+/gpsrobot_imu_ros_bridge
+/gpsrobot_manual_mode_manager
+/gpsrobot_serial_bridge
+/gpsrobot_webrtc_server
+===== ROS TOPICS =====
+/gpsrobot/camera/image_raw/compressed [sensor_msgs/msg/CompressedImage]
+/gpsrobot/control/manual_guard [std_msgs/msg/String]
+/gpsrobot/control/manual_speed_request_v1 [std_msgs/msg/String]
+/gpsrobot/control/manual_stand_cmd [geometry_msgs/msg/TwistStamped]
+/gpsrobot/control/stop_request [std_msgs/msg/String]
+/gpsrobot/real/esp32_status [std_msgs/msg/String]
+/gpsrobot/real/imu_gyro_for_ekf [sensor_msgs/msg/Imu]
+/gpsrobot/real/imu_status [std_msgs/msg/String]
+/gpsrobot/real/imu_yaw_relative [std_msgs/msg/Float64]
+/parameter_events [rcl_interfaces/msg/ParameterEvent]
+/rosout [rcl_interfaces/msg/Log]
+===== LOCALIZATION FILES =====
+/home/nguyendang/GPSRobot_Project/vision/gpsrobot_line_odom_v5.py
+/home/nguyendang/GPSRobot_Project/ros2/src/vehicle_description/config/controllers_diff_ekf.yaml
+/home/nguyendang/GPSRobot_Project/ros2/src/vehicle_description/launch/gazebo_diff_sensors_ekf.launch.py
+/home/nguyendang/GPSRobot_Project/localization/ekf_global_preview.yaml
+/home/nguyendang/GPSRobot_Project/localization/ekf_local.yaml
+/home/nguyendang/GPSRobot_Project/localization/gpsrobot_imu_gyro_for_ekf.py
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_adaptive/ekf_tf.py
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/ekf_tf.py
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system/ekf_tf.py
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_rpp_v2_debug/ekf_tf.py
+/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_wgs84/ekf_tf.py
+/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_wheel_odom_real.py
+/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_ros_bridge.py
+/home/nguyendang/GPSRobot_Project/backups/heading_preview_20261204_073620_306720/localization/ekf_global_preview.yaml
+/home/nguyendang/GPSRobot_Project/backups/heading_preview_20261204_073620_306720/localization/gpsrobot_imu_gyro_for_ekf.py
+/home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_gnss_v4_live_map.py
+===== IMU STATE =====
+{"valid": true, "ready": true, "reason": "Theo d\u00f5i b\u1eb1ng gyro \u2014 h\u01b0\u1edbng B\u1eafc ch\u01b0a ki\u1ec3m ch\u1ee9ng", "progress": 0, "generation": 1, "sample_monotonic_s": 10194.612492244, "sample_age_s": 0.0031639770004403545, "raw": 171.1724853515625, "yaw": -81.1724853515625, "roll": 2.8399658203125, "pitch": -6.43798828125, "gz": 0.0, "norm": 2965.7594305674897, "direction": "Nam", "level": true, "gx": -0.06103515625, "gy": 0.0, "raw_gx": 0.0, "raw_gy": 0.0, "raw_gz": 0.0, "bias_x": -0.045625290068069306, "bias_y": 0.0033236966274752477, "residual_x": -0.015409866181930694, "residual_y": -0.0033236966274752477, "residual_z": -0.03293481203589109, "yaw_rate_rad_s": -0.0005806507910365086, "yaw_relative_rad": 0.20179118143830085, "tracking_rate_rad_s": -0.0005806507910365086, "initial": 177.02972109954612, "turn": -11.561783039373276, "estimate": 165.46793806017286, "estimate_direction": "Nam", "difference": 5.704547291389645, "mag_pct": 1.3654545800284135, "bias_z": 0.03293481203589109, "warning": true, "enu_deg": -75.46793806017286, "enu_rad": -1.3171639988411588, "hold": false, "hold_status": "T\u1eaft", "bias_updates": 0, "absolute_verified": false, "good": 16295, "bad": 0}
+===== SENSOR DEVICES =====
+lrwxrwxrwx 1 root root 6 Dec 26 05:46 /dev/gpsrobot_camera -> video2
+lrwxrwxrwx 1 root root 7 Dec 26 05:45 /dev/gpsrobot_esp32 -> ttyUSB0
+lrwxrwxrwx 1 root root 7 Dec 26 04:08 /dev/gpsrobot_imu -> ttyUSB1

@@ -1,0 +1,583 @@
+===== CONSTANTS =====
+#!/usr/bin/env python3
+"""GPSRobot V8 AI RELATIVE · ODOM FIX · thử nghiệm ROS 2 Jazzy, domain 77.
+Tuyến App được đặt vào hệ tọa độ của xe tại START. Đặt mũi xe cùng chiều
+đoạn đầu. Đích tương đối có thể lệch ghim. Không cần chạy MANUAL lấy hướng.
+Chỉ thử ở sân kín, trống, phẳng, có người giám sát và ngắt nguồn độc lập.
+Tắt động lực trước khi khởi động. Xem --guide. Chưa nghiệm thu trên xe."""
+import argparse, collections, contextlib, fcntl, hashlib, importlib.util, json, math
+import os, re, secrets, signal, stat, struct, subprocess, sys, time
+from pathlib import Path
+from numbers import Real
+
+AI = True
+HOME = Path.home()
+ROOT = HOME / "GPSRobot_Project"
+SELF = Path(__file__).resolve()
+V6 = ROOT / "launch/gpsrobot_one_launch_v6.py"
+BRIDGE = HOME / "GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py"
+CORE = ROOT / "navigation/real/rpp_core_v4.py"
+GPS = ROOT / "sensors/gpsrobot_gnss_ros_v3.py"
+VISION = ROOT / "vision"
+APP = ROOT / "firebase/firebase_ros_real_preview_v5.py"
+AIROOT = HOME / "GPSRobot_AI"
+AIPY = AIROOT / ".venv-road/bin/python"
+WEBPY = ROOT / ".venv_webrtc/bin/python"
+SYS = "/usr/bin/python3"
+DEVICES = ["/dev/gpsrobot_"+s for s in ("esp32","imu","gps","camera")]
+RAW = "/gpsrobot/camera/image_raw/compressed"
+HUD = "/gpsrobot/diagnostics/auto_v8"
+CLOUD = "/gpsrobot/control/route_grant_v8"
+S2 = "/gpsrobot/diagnostics/serial_v8"
+ROAD = "/gpsrobot/ai/status_v8"
+OVERLAY = "/gpsrobot/ai/preview_v8/compressed"
+MAN = "/gpsrobot/control/manual_speed_request_v1"
+ZERO = (0.,0.)
+RUN = {"ALIGN","ALIGN_WAIT_STOP","TRACK","BRAKE_CORNER","TURN_CORNER","BRAKE_GOAL","WAIT_STOP"}
+MAX_V=.10
+MAX_W=.30
+MAX_LEN=2000.  # route length from App; retain existing ENU operating envelope
+# Conservative trial screens. These are not GNSS accuracy guarantees.
+MAX_SIGMA=2.0
+MAX_START=3.0  # initial GNSS-to-route separation, not a travel distance
+MAX_DEVIATION=.75
+MAX_AUTO_SEC=110.  # default before a route is bound
+STRAIGHT=False  # retained in V8 transport for compatibility
+REL_CONTROLLER='RPP_RELATIVE_V8'
+LOG_HEARTBEAT=.30
+LINK_TTL=.25
+def clock(): return time.monotonic()
+def ok(x, why):
+    if not x: raise ValueError(why)
+def finite(*xs):
+    try: return all(type(x) in (float,int) and math.isfinite(x) for x in xs)
+    except OverflowError: return False
+def age(t, now, ttl): return finite(t,now) and 0 <= now-t <= ttl
+def wrap(x): return math.atan2(math.sin(x),math.cos(x))
+def sha(path):
+    with open(path,"rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+def load(name,path):
+    sys.path.insert(0,str(path.parent))
+    spec=importlib.util.spec_from_file_location(name,path)
+    mod=importlib.util.module_from_spec(spec)
+    sys.modules[name]=mod
+    spec.loader.exec_module(mod)
+    return mod
+def wire(obj):
+    return json.dumps(obj,separators=(',',':'),allow_nan=False,ensure_ascii=False)
+def obj(s):
+    d=json.loads(s)
+    ok(isinstance(d,dict),'FORMAT')
+    return d
+def wallstamp(m):
+    return m.header.stamp.sec*10**9 + m.header.stamp.nanosec
+def fresh_header(node,m,limit):
+    k=wallstamp(m)
+    ok(k>0 and 0 <= node.get_clock().now().nanoseconds-k <= int(limit*1e9),'STAMP')
+    return k
+def ident(p):
+    x=os.stat(p)
+    ok(stat.S_ISCHR(x.st_mode) and os.access(p,os.R_OK|os.W_OK),"Không truy cập được "+p)
+    return (os.path.realpath(p),x.st_dev,x.st_ino,x.st_rdev)
+def check_unique(node,topic,name):
+    a=node.get_publishers_info_by_topic(topic)
+    return len(a)==1 and a[0].node_name==name and a[0].node_namespace=='/'
+def route_hash(points):
+    ok(isinstance(points,(list,tuple)) and 4<=len(points)<=2000 and len(points)%2==0,'ROUTE_SIZE')
+    h=hashlib.sha256()
+    for i,v in enumerate(points):
+        ok(finite(v) and abs(v)<=(90 if i%2==0 else 180),'COORDINATE')
+        h.update(struct.pack('!d',float(v) if v else 0.0))
+    return h.hexdigest()
+def getcore():
+    ok(sha(CORE)=='7e5bfc0970f99dd98dc3d7bad461651976e476cbf93a71de1cc6e218a579977f','RPP Core khác bản V4')
+    for filename,expected in [('path_geometry.py','222b6443f7fb1588090f0471a59ed3c33eebd2f5bf5fdaf56e632b77f9fccdc7'),
+                              ('speed_plan.py','609e8ac7449381d67b0e3672931e95b0d366e3777c95c430e0451a7de63cebb2')]:
+        ok(sha(CORE.parents[1]/'gpsrobot_system_rpp_v2'/filename)==expected,'Khác bản '+filename)
+    c=load("_v8core",CORE)
+    c.GOAL_TOL=.25
+    c.CFG=dict(c.CFG,max_linear_velocity=MAX_V,max_angular_velocity=MAX_W,
+               max_wheel_velocity=.16,max_lateral_acceleration=.08)
+    class TrialPlan(c.SpeedPlan):
+        def speed(self,s):
+            # The +/-0.20 m curvature stencil straddles a mandatory, stationary
+            # pivot. Use only the outbound envelope when leaving that pivot.
+            # Controller.step still applies point curvature, accel and braking.
+            v=super().speed(s)
+            for corner,*_ in self.corners:
+                if corner<s<corner+.20:
+                    v=min(MAX_V,super().speed(corner+.20))
+                    break
+            for i,end in enumerate(self.stop_s):
+                if s<end:
+                    gap=end-s-(.8*c.CORNER_TOL if i<len(self.corners) else .8*c.GOAL_TOL)
+                    return min(v,.08 if gap<.25 else .09 if gap<.55 else MAX_V)
+            return v
+    c.SpeedPlan=TrialPlan
+    return c
+
+def guide():
+    print(__doc__)
+    print("""Dùng với GPSRobot_Project V6 + S2 GROUND4, App V8 và hai bộ trọng số của xe.
+  --self-test       Mô phỏng ngoại tuyến, không cần ROS hoặc nguồn động cơ.
+  --dry             Mở các node và nhận tuyến, chỉ phát lệnh 0. Mặc định.
+  --relative-live   Cho phép AUTO tương đối sau START trên bản đồ V8.
+Dừng phiên cũ bằng Ctrl+C. Ngắt nguồn động lực, vẫn cấp điện cho cảm biến
+và ESP32. Khởi động --dry. Đăng nhập Firebase nếu hệ thống V6 yêu cầu.
+Mở bản đồ, chọn tuyến mới và XÁC NHẬN ĐƯỜNG ĐI. Chờ DRY_ROUTE_OK.
+Kiểm tra chiều ảnh C920, cảm biến, vùng trống, phanh và ngắt khẩn độc lập.
+Kết thúc DRY bằng Ctrl+C. Mỗi lần chạy cần xác nhận tuyến mới.
+Trong sân kín, đặt đầu xe cùng chiều đoạn đầu, bắt đầu với đường thẳng trống.
+Mở --relative-live khi động lực còn TẮT. Chọn và xác nhận tuyến mới.
+ROUTE_OK báo đang chờ mở video bằng START. Trước khi cấp nguồn động lực
+phải kiểm tra xe đang đứng yên, lệnh v và ω đều bằng 0, đường còn trống.
+Bấm START một lần, giữ tab Camera. Nếu có nguy hiểm, ngắt động lực ngay.
+STOP, mất video, mất cảm biến hoặc đổi tuyến sẽ hủy lượt. Không tự chạy lại.
+ARRIVED là dừng theo quãng đường và hình học tương đối. Không xác nhận
+đã đến ghim GPS. Góc đặt ban đầu, trượt bánh và sai số IMU làm lệch đích.
+AI chỉ chỉnh lái nhẹ khi thấy rõ hai biên vùng đường. Có thể bỏ sót vật cản.
+Thử nghiệm này không dành cho giao thông, ngã rẽ có người hoặc nơi có xe.
+START_DISTANCE là GPS cách đầu tuyến hơn 3 m hoặc thiếu tọa độ đầu tuyến.
+WAIT_NEW_ROUTE nghĩa là cần xác nhận lại. AI_NO_ROAD cần kiểm tra ảnh C920.
+Không dùng --sensor-trial, không cần nhập góc hoặc chạy MANUAL lấy hướng.""")
+
+# Startup time from successful, strictly increasing epochs. Silence during warmup
+# is measured from last unique epoch, never from a not-yet-published fix.
+class EpochGate:
+    def __init__(self):
+        self.last_epoch=self.last_rx=self.best=self.lag=self.last_gap=None
+        self.gaps=0
+        self.ready=False
+        self.warm=collections.deque(maxlen=96)
+    def interrupt(self):
+        self.warm.clear()
+        self.ready=False
+    def quiet(self,t):
+        return self.last_rx is None or not age(self.last_rx,t,.35)
+    def observe(self,epoch,rx):
+        if not finite(epoch,rx):
+            self.interrupt()
+            return False,"GNSS_BAD_EPOCH"
+        if self.last_epoch is not None:
+            if epoch==self.last_epoch:
+                if self.quiet(rx):self.interrupt()
+                return False,"GNSS_DUPLICATE_EPOCH"
+            if epoch<self.last_epoch or rx<=self.last_rx:
+                self.interrupt()
+                return False,"GNSS_EPOCH_REVERSED"
+            if epoch-self.last_epoch>.350001 or self.quiet(rx):
+                self.last_gap=rx-self.last_rx;self.gaps+=1
+                self.interrupt()
+        self.last_epoch,self.last_rx=epoch,rx
+        phase=rx-epoch
+        if self.best is not None and self.best-phase>.2:self.interrupt()
+        self.best=phase if self.best is None else min(self.best,phase)
+        self.lag=max(0.,phase-self.best)
+        if self.lag>.35:
+            self.interrupt()
+            return False,"GNSS_EPOCH_BACKLOG"
+        if not self.ready:
+            self.warm.append((epoch,rx,phase))
+            while len(self.warm)>1 and rx-self.warm[1][1]>=3.:self.warm.popleft()
+===== RPP =====
+def run_rpp():
+    # No global pose subscription. Only the driver holding a fresh START can
+    # supply an anchored local pose. This node has no motor command publisher.
+    mod=load('_v8preview',ROOT/'navigation/real/gpsrobot_rpp_real_v4.py')
+    core=getcore()
+    origin=ROOT/'localization/enu_origin_v3_trial.json'
+    initial=sha(origin)
+    class Preview(mod.Node):
+        def __init__(self):
+            super().__init__('gpsrobot_rpp_real_v4')
+            self.origin=obj(origin.read_text())
+            self.permit={}
+            self.reset()
+            self.create_subscription(mod.Float64MultiArray,'/gpsrobot/nav/waypoints_v8',self.on_route,10)
+            self.create_subscription(mod.String,HUD,self.receive,1)
+            self.cmd=self.create_publisher(mod.TwistStamped,'/gpsrobot/diagnostics/rpp_real_candidate_v4',10)
+            self.status=self.create_publisher(mod.String,'/gpsrobot/diagnostics/rpp_real_status_v4',10)
+            self.create_timer(.1,self.tick)
+        def reset(self):
+            self.ticket=secrets.token_hex(12)
+            self.binding=None
+            self.control=core.Controller()
+            self.last_tick=self.plan=self.route_digest=self.map_start=self.bearing=None
+            self.wait='WAIT_ROUTE'
+        def receive(self,m):
+            try:self.permit=obj(m.data)
+            except Exception:self.permit={}
+        def on_route(self,m):
+            self.reset()
+            try:
+                raw=list(m.data)
+                if not raw:return
+                digest=route_hash(raw)
+                ok(sha(origin)==initial,'ENU_ORIGIN_CHANGED')
+                pts=[mod.enu(a,b,self.origin['lat'],self.origin['lon']) for a,b in zip(raw[::2],raw[1::2])]
+                plan,theta=relative_route(core,pts)
+                self.bearing=(90.-math.degrees(theta))%360.
+                self.map_start=pts[0]
+                self.plan=plan
+                self.route_digest=digest
+            except Exception as exc:
+                self.wait='ROUTE_REJECTED_'+str(exc)[:45]
+                self.get_logger().warning(self.wait)
+        def tick(self):
+            t=clock()
+            v=w=0.
+            d=self.permit
+            token=d.get('run')
+            state='WAIT_STOP' if self.plan else self.wait
+            enabled=(self.plan is not None and isinstance(token,str) and bool(re.fullmatch('[0-9a-f]{24}',token))
+                     and age(d.get('at'),t,.18) and d.get('ticket')==self.ticket and d.get('live') is True
+                     and d.get('digest')==self.route_digest and d.get('mode')=='AUTO' and d.get('relative') is True)
+            if self.binding and (not enabled or token!=self.binding):
+                if not self.control.latched:self.control.halt('REARM_NEW_ROUTE')
+            if enabled and not self.control.latched:
+                if self.binding is None:self.binding=token
+                dt=.1 if self.last_tick is None else t-self.last_tick
+                try:
+                    v,w,state=relative_step(self.control,self.plan,d.get('relative_pose'),dt)
+                except Exception as exc:
+                    v,w,state=self.control.halt('RPP_ERROR_'+str(exc)[:32])
+            self.last_tick=t if enabled else None
+            if self.control.latched:v,w,state=0.,0.,self.control.latched
+            out=dict(mode='REAL_PREVIEW',motor_enabled=False,state=state,
+                route_ready=self.plan is not None,route_digest=self.route_digest,
+                route_bearing_deg=self.bearing,map_start=self.map_start,
+                v8_authorized=enabled,motion_status_topic=HUD,
+                ticket=self.ticket,run=self.binding,controller=REL_CONTROLLER,
+                length_m=self.plan.s[-1] if self.plan else None,
+                sample_monotonic_s=t,preview_v=v,preview_w=w,
+                rearm_required=self.control.latched is not None,
+                corner_index=self.control.corner_index,corners_total=len(self.plan.corners) if self.plan else 0,
+                remaining_m=self.control.remaining,deviation_m=self.control.deviation)
+            cmd=mod.TwistStamped()
+            cmd.header.stamp=self.get_clock().now().to_msg()
+            cmd.header.frame_id='base_link'
+            cmd.twist.linear.x=float(v)
+            cmd.twist.angular.z=float(w)
+            self.cmd.publish(cmd)
+            self.status.publish(message(mod.String,out))
+    spin_one(mod.rclpy,Preview)
+
+def run_firebase():
+    # Use installed V5 login/credentials, route validation, Android ACK and STOP.
+    # A preview START is never an actuator authorization.
+    fb=load('_v8app',APP)
+    ctx={'node':None,'req':None,'grant':None,'next':0.}
+    def fingerprint(command):
+        return hashlib.sha256(json.dumps(command,sort_keys=True,allow_nan=False).encode()).digest()
+    def publish(data):
+        n=ctx['node']
+        if n is not None and fb.rclpy.ok():
+            m=fb.String();m.data=wire(data);n.lease.publish(m)
+    def revoke(reason):
+        ctx['grant']=None
+        publish(dict(at=clock(),ok=False,reason=reason))
+    class Cloud(fb.Firebase):
+        def get(self,path,*a,**kw):
+            before=clock()
+            try:response=super().get(path,*a,**kw)
+            except Exception:
+                if path==fb.COMMAND_PATH and ctx['node'] is not None:revoke('FIREBASE_LOST')
+                raise
+            if path==fb.COMMAND_PATH and ctx['node'] is not None:
+                cmd=response if isinstance(response,dict) else {}
+                if cmd.get('id')!=ctx['req']:
+                    ctx['req']=cmd.get('id')
+                    revoke('APP_STOP_OR_NEW_COMMAND')
+                grant=ctx['grant']
+                if grant and (cmd.get('action')!='PREVIEW_ROUTE_V5' or cmd.get('mode')!='REAL_PREVIEW_V5'
+                        or cmd.get('route_id')!=grant['route_id']):
+                    revoke('APP_STOP_OR_NEW_COMMAND')
+                    return response
+                if grant and clock()>=ctx['next']:
+                    ctx['next']=clock()+.45
+                    try:
+                        ok(cmd.get('action')=='PREVIEW_ROUTE_V5' and cmd.get('mode')=='REAL_PREVIEW_V5'
+                           and cmd.get('id')==grant['request'] and cmd.get('route_id')==grant['route_id'],'CLOUD_COMMAND')
+                        cloud=super().get('robot/route_preview_v1')
+                        ok(fb.correlated_route(cmd,cloud)==grant['digest'] and age(before,clock(),1.45),'CLOUD_CHANGED')
+                        publish(dict(grant,at=before))
+                    except Exception:revoke('CLOUD_UNCONFIRMED')
+            return response
+    class Commands(fb.CommandNode):
+        def create_publisher(self, msg_type, topic, *args, **kw):
+            if topic == '/gpsrobot/nav/waypoints':
+===== WEBRTC =====
+<div id="v8hint">Chờ video và kết nối điều khiển.</div>
+<div id="v8note"></div>
+</div>
+<button type="button" id="v8stop">STOP</button>
+<span id="v8trial" hidden></span>
+</section>
+<style>
+#v8box{position:sticky;top:0;z-index:9;background:#13242b;border:1px solid #365360;color:#f1fbff;border-radius:10px;padding:8px;margin:4px 0 7px;line-height:1.3;display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,26%);gap:6px;align-items:center}
+#v8line{font-size:13px;font-weight:700;color:#93ead1}
+#v8hint,#v8note{font-size:12px;margin-top:3px;color:#d5e3ea}
+#v8note{color:#ffd893}
+#v8note:empty{display:none}
+#v8box button{touch-action:manipulation;user-select:none;border-radius:8px;color:white;font-weight:750;min-height:52px;padding:9px;font-size:17px}
+#v8stop{background:#b5222a;border:1px solid #fc828a}
+#v8trial{grid-column:span 2;background:#0c745e;border:1px solid #67c4ae}
+#v8trial:disabled{background:#34434c;color:#9cb0b8}
+#v8stop:active{background:#811620}
+</style>"""
+WEB_JS=r"""
+const trial8=document.getElementById('v8trial'), stop8=document.getElementById('v8stop');
+const line8=document.getElementById('v8line'),hint8=document.getElementById('v8hint'),note8=document.getElementById('v8note');
+let waiting8=null,run8=null,report8={},challenge8='',rx8=-Infinity,used8=false,touched8=false;
+const now8=()=>performance.now();
+function end8(note){
+ if(waiting8||run8)note8.textContent=note||'Đã hủy AUTO. Kiểm tra xe dừng hẳn.';
+ waiting8=null;run8=null;trial8.disabled=true;
+}
+function cancel8(note){end8(note);release();}
+function manualStop8(){touched8=true;cancel8('Đã yêu cầu STOP. Kiểm tra xe dừng hẳn.');}
+stop8.onpointerdown=e=>{e.preventDefault();manualStop8();};
+stop8.onclick=manualStop8;
+stop8.oncontextmenu=e=>e.preventDefault();
+function current8(s){
+ return s && s.generation===generation && pc && dc && pc===s.peer && dc===s.channel && !document.hidden &&
+ !['closed','failed','disconnected'].includes(pc.connectionState) && !['closed','closing'].includes(dc.readyState);
+}
+function fresh8(){
+ return ready() && held===null && now8()-rx8<220 && !!challenge8 && !!report8.token &&
+ report8.live===true && report8.paired===true && (report8.mode==='READY'||report8.mode==='AUTO');
+}
+function match8(x,a){return x.rid===a.route_id && x.hash===a.digest && x.trial===a.straight;}
+function active8(){
+ return current8(run8) && fresh8() && match8(run8,report8) && report8.token===run8.token &&
+ report8.ticket===run8.ticket && (run8.ack ? report8.mode==='AUTO' && report8.run===run8.ack :
+ now8()-run8.at<430 && now8()<run8.until && Date.now()<run8.wall);
+}
+function startFromMap8(rid,hash,proof,ms){
+ // A map tap is consumed even if the camera or validation fails. Starting
+ // or re-opening the video in any other way never sets a pending request.
+ if(touched8||used8||pc||dc||held||document.hidden||!Number.isInteger(ms)||ms<1||ms>8000 ||
+ !/^[0-9a-f]{32}$/.test(rid)||!/^[0-9a-f]{64}$/.test(hash)||!/^[0-9a-f]{32}$/.test(proof))return false;
+ used8=true;
+ const until=now8()+ms,wall=Date.now()+ms;
+ start();
+ if(!pc||!dc||document.hidden)return false;
+ waiting8={generation,peer:pc,channel:dc,rid,hash,proof,until,wall,trial:false,ticket:'',first:false,video:false};
+ note8.textContent='Đã nhận START. Đang kết nối và đối chiếu tuyến. STOP để hủy.';
+ return true;
+}
+function begin8(p){
+ if(!current8(p)||!fresh8()||!match8(p,report8)||report8.mode!=='READY'||!report8.ticket||
+    now8()>=p.until||Date.now()>=p.wall||dc.bufferedAmount>4096){cancel8('Chưa sẵn sàng. Xác nhận lại tuyến.');return;}
+ waiting8=null;
+ run8={...p,at:now8(),token:report8.token,ticket:report8.ticket,ack:null,first:true};
+ trial8.disabled=true;
+ note8.textContent='Đang chờ xe phản hồi START…';
+ send('STOP'); // neutral manual axes, independent V8 START field
+}
+function expired8(p){
+ return !current8(p) || held!==null || now8()>=p.until || Date.now()>=p.wall ||
+ (p.first && now8()-rx8>=220) || (p.video && !ready());
+}
+function process8(a){
+ const p=waiting8;
+ if(expired8(p)){cancel8('START hết hạn hoặc mất tín hiệu. Xác nhận tuyến mới.');return;}
+ if(!a.mode||!match8(p,a)||!a.ticket||(p.ticket&&p.ticket!==a.ticket)){
+  cancel8('Không khớp tuyến hoặc thiếu trạng thái xe. Xác nhận lại.');return;
+ }
+ p.ticket=a.ticket;p.first=true;
+ if(!a.live||a.mode==='DRY'){cancel8('DRY · Đã nhận tuyến. Động cơ khóa.');return;}
+ if(!['READY','WAIT_VIDEO_RELEASE','STABILIZING'].includes(a.reason) ||
+    !['IDLE','READY'].includes(a.mode)){
+   cancel8('Đã hủy START · '+(a.reason||a.mode)+'. Xác nhận lại sau khi xử lý.');return;
+ }
+ if(ready())p.video=true;
+ if(a.mode==='READY' && fresh8())begin8(p);
+}
+function display8(d){
+ const previous=rx8;
+ report8=d.info||{};challenge8=d.challenge||'';rx8=now8();
+ const a=report8,auto=a.mode==='AUTO',fmt=x=>typeof x==='number'?x.toFixed(2):'–';
+ if((run8||waiting8?.first) && rx8-previous>=220)cancel8('Mất phản hồi. Kiểm tra xe dừng hẳn.');
+ if(run8){
+  if(!active8() || (auto && !a.run))cancel8(a.stop==='ARRIVED'?'Đã đến đích tương đối. Kiểm tra xe dừng hẳn.':'AUTO đã hủy. Kiểm tra trạng thái xe.');
+  else if(auto){run8.ack=a.run;note8.textContent='AUTO tương đối. Bấm STOP để dừng.';}
+ }
+ if(waiting8)process8(a);
+ trial8.hidden=true;
+ trial8.disabled=used8||!fresh8()||a.mode!=='READY'||a.straight!==true;
+ if(!a.mode){line8.textContent='MẤT TRẠNG THÁI XE';hint8.textContent='Kiểm tra kết nối và xe.';return;}
+ line8.textContent=(a.live?'LIVE':'DRY')+' · '+'TƯƠNG ĐỐI'+' · '+a.mode+
+  (a.reason!==a.mode?' · '+(a.reason||''):'')+' · '+(a.digest||'').slice(0,6);
+ hint8.textContent=(auto?'v '+fmt(a.v)+' m/s · Còn '+fmt(a.remaining)+' m':
+ a.mode==='READY'?'Cùng chiều đoạn đầu · Dài '+fmt(a.length)+' m · Lệch '+fmt(a.start_dist)+' m':
+ (a.manual||'')+' · '+(a.head||'')+' · '+fmt(a.length)+' m')+
+ (a.ai?' · AI '+(a.ai_state||'CHỜ'):'')+(!auto&&a.stop&&a.stop!=='WAIT_ROUTE'?' · '+a.stop:'');
+ if(a.odom_note)hint8.textContent+=' · '+a.odom_note;
+}
+function packet8(){
+ if(run8&&!active8())end8('Hết tín hiệu AUTO. Kiểm tra xe dừng hẳn.');
+ if(!run8)return ['IDLE',0,'',challenge8,'','',''];
+ const first=run8.first,proof=first?run8.proof:'';
+ run8.first=false;run8.proof='';
+ return [first?'START':'PING',1,run8.token,challenge8,run8.rid,run8.hash,proof];
+}
+function clear8(){
+ end8();report8={};challenge8='';rx8=-Infinity;trial8.hidden=true;
+ line8.textContent='Chưa có phản hồi mới từ xe';
+ hint8.textContent='Kiểm tra video, kết nối và trạng thái xe.';
+}
+setInterval(()=>{
+ if(waiting8&&expired8(waiting8))cancel8('Kết nối chậm hoặc đã hủy. Xác nhận lại tuyến.');
+ if(run8&&!active8())cancel8('Mất kết nối hoặc chưa nhận AUTO. Kiểm tra xe dừng hẳn.');
+ if(!fresh8()||report8.mode!=='READY'||used8)trial8.disabled=true;
+ if(rx8!==-Infinity&&now8()-rx8>350){line8.textContent='MẤT PHẢN HỒI XE';hint8.textContent='Kiểm tra xe và kết nối.';}
+},40);
+"""
+def page8(page):
+    def sub(a,b):
+        nonlocal page
+        ok(page.count(a)==1,"WebRTC V6 khác giao diện dự kiến")
+        page=page.replace(a,b)
+    sub('<div id="videoBox">',WEB_BOX+'<div id="videoBox">')
+    sub('function showSpeed(){',WEB_JS+'\nfunction showSpeed(){')
+    sub('function release(){held=null;', 'function release(){end8();held=null;')
+    sub('JSON.stringify({seq:id,dir,press:', 'JSON.stringify({v8:packet8(),seq:id,dir,press:')
+    # Keep the WebRTC neutral heartbeat and the visible dedicated STOP.
+    # No directional controls are active in this profile.
+    a=page.index('for(const b of buttons){b.disabled=')
+    z=page.index("window.addEventListener('blur',release);",a)
+    page=page[:a]+"for(const b of buttons){b.disabled=true;}\n"+page[z:]
+    sub("for(const b of buttons)b.disabled=b.dataset.dir!=='STOP'&&!ok;", "")
+    sub('lastAckSeq=m.seq;lastAck=performance.now();',"""lastAckSeq=m.seq;
+    const reply8=sentAt.get(m.seq);if(!reply8||performance.now()-reply8.time>200){
+        if(run8||waiting8)cancel8('Phản hồi chậm. Kiểm tra xe.');return;}
+    lastAck=performance.now();display8(m.v8||{});""")
+    sub("if(dc===c){held=null;", "if(dc===c){clear8();held=null;")
+    sub('function attachChannel(p){','function attachChannel(p){clear8();')
+    sub("manual.textContent=m.dir+", "manual.textContent=report8.mode==='AUTO'?'AUTO tương đối':m.dir+")
+    sub("if(!ok&&held!==null)release();","if(!ok&&(held!==null||run8))release();")
+    sub("send(ok&&held?held.dir:'STOP');},100);","send('STOP');},75);")
+    sub("window.addEventListener('blur',release);","window.addEventListener('blur',manualStop8);")
+    sub("if(document.hidden)release();","if(document.hidden)manualStop8();")
+    sub("document.getElementById('stop').onclick=stop;", "document.getElementById('stop').onclick=()=>{touched8=true;stop();};")
+    sub("function stop(){release();dc=null;", "function stop(){release();clear8();dc=null;")
+    sub("if(pc===p)status.textContent='WebRTC: '+p.connectionState;",
+        "if(pc===p){status.textContent='WebRTC: '+p.connectionState;if(['disconnected','closed','failed'].includes(p.connectionState))manualStop8();}")
+    sub("MANUAL SPEED S2 ·","GPSRobot V8"+(" + AI" if AI else "")+" · S2 ·")
+    page=page.replace('</style>', '#pad,#speedBox{display:none!important}</style>',1)
+    page=page.replace('Ready - MANUAL ', 'AUTO tương đối · ')
+    return page
+
+
+def run_video():
+    v=load('_v8web',VISION/'gpsrobot_webrtc_server_speed_s2.py')
+    v.PAGE=page8(v.PAGE)
+    class Source(v.CameraSource):
+        def __init__(self):
+            super().__init__()
+            self.hud={}
+            self.create_subscription(v.String,HUD,self.status8,1)
+            if AI:self.create_subscription(v.CompressedImage,OVERLAY,self.overlay,v.qos_profile_sensor_data)
+        def status8(self,m):
+            try:self.hud=obj(m.data)
+            except Exception:self.hud={}
+        def on_image(self,m):
+            try:fresh_header(self,m,.40)
+            except Exception:
+                self.latest=None
+                return
+            if AI and age(getattr(self,'ov_at',None),clock(),.26):return
+            super().on_image(m)
+        def overlay(self,m):
+            try:
+                fresh_header(self,m,.36)
+                self.ov_at=clock()
+                super().on_image(m)
+                self.latest=(self.seq,self.ov_at-(self.get_clock().now().nanoseconds-wallstamp(m))/1e9,bytes(m.data))
+            except Exception:self.ov_at=None
+        def publish_manual(self,manual,direction,released=False):
+            if self.active_manual is not manual or not v.rclpy.ok():return
+            manual.ros_seq+=1
+            z=manual.extra if released and direction=='STOP' and manual.extra else ['IDLE',0,'',clock(),'','']
+            d=dict(session=manual.session,seq=manual.ros_seq,press=manual.press,dir=direction,
+                   released=released,speed=8 if direction=='STOP' else manual.speed,
+                   turn=40 if direction=='STOP' else manual.turn,stamp_ns=time.monotonic_ns(),v8=z)
+            self.manual_pub.publish(message(v.String,d))
+    class Manual(v.DryManual):
+        def __init__(self,source):
+            super().__init__(source)
+            self.extra=None
+            self.probes=collections.deque(maxlen=8)
+            self.seen_start=False
+            self.active8=None
+        def stop(self,reason='watchdog'):
+            self.active8=None
+            return super().stop(reason)
+        def on_message(self,raw):
+            try:
+                ok(self.source.active_manual is self and isinstance(raw,str) and len(raw)<=400,'PACKET')
+                d=obj(raw)
+                data=d.pop('v8')
+                ok(isinstance(data,list) and len(data)==7,'PROTOCOL')
+                act,num,token,challenge,rid,digest,proof=data
+                ok(set(d)=={'seq','dir','press','speed','turn'} and type(d['seq']) is int and
+                   0<d['seq']<2**53 and isinstance(challenge,str) and len(challenge)<=16,'ORDER')
+                if d['seq']<=self.seq:return
+                now=clock()
+                stamp=next((t for k,t in reversed(self.probes) if k==challenge),None)
+                info=self.source.hud
+                check_action8(act,num,token,rid,digest,proof,info,now)
+                if act!='IDLE':
+                    ok(info.get('operator')==self.session and d['dir']=='STOP' and
+                       stamp is not None and age(stamp,now,.20)
+                       and self.source.latest and age(self.source.latest[1],now,.45),'STALE')
+                    binding=(num,token,rid,digest)
+                    if act=='START':
+                        ok(not self.seen_start and not self.active8,'REPLAY')
+                        self.seen_start=True
+                        self.active8=binding
+                    else:ok(self.active8==binding,'NO_START')
+                else:self.active8=None
+                self.extra=[act,num,token,stamp if stamp is not None else now,rid,digest]
+                real=self.channel
+                owner=self
+                class Ack:
+                    def __getattr__(self,k):return getattr(real,k)
+                    def send(self,s):
+                        info=owner.source.hud.copy()
+                        info.pop('relative_pose',None)
+                        if not age(info.get('at'),clock(),.18):info={}
+                        if info:
+                            info['paired']=info.pop('operator',None)==owner.session
+                            if not info['paired']:info['token']=''
+                        probe=secrets.token_hex(8)
+                        owner.probes.append((probe,clock()))
+                        a=obj(s);a['v8']=dict(info=info,challenge=probe)
+                        real.send(wire(a))
+                self.channel=Ack()
+                try:
+                    super().on_message(wire(d))
+                    ok(self.seq==d['seq'],'IGNORED_REQUEST')
+                finally:self.channel=real
+            except Exception:self.stop('V8 invalid or late packet')
+            finally:self.extra=None
+
+
+    v.CameraSource=Source;v.DryManual=Manual
+    v.logging.basicConfig(level=v.logging.WARNING)
+    v.asyncio.run(v.main())
+
+
+BASE_HASHES={
+    "imu_http": "7d3cabde8b3f8fa700228438d1deb97fdd9a6185e8f30a5bc47960555695cb31",
+    "imu_bridge": "f2d83e7a9affba0f1d03a67107edc0645c9e59de4e65cc964e4258d8327ebee8",
+    "ground": "2752791bb62714f841463f04442ca9e3ab7db74f3445ea417bfcf610666c74d7",
+    "wheel_legacy": "509e4bf07fdfd0c3812b2038fc500f5c9ff1c967fbb4cb010c772e7472551795",
+    "wheel_v3": "b873bda1b153f964d9db89c2ca10f00cd8d19aae1b1aa221ee2922ec8ced0fc5",
+    "bias": "7f97655ab66199069b8207b872220a7e506a8fe9d758007face6eb7b873f8050",
+    "recovery": "01e0313db8fd1823f4b53753b706f3841eeaeb709fda6fb31264ca47c1787c59",
+    "gnss": "75cd3404174cca97c087526ca3c473037873aa92be1cdbddfa3fec9f9d414a5e",
+    "local_legacy": "302949e681176f4b268db2aa23f1f05bdca5d75bdc3e0cb8867e8b29e33a155e",
+    "local_trial": "9e3d3d5c69aa7153ddbdcba5f95e37afb85b2df7bbf7715cfef037321748d347",
+    "local_integrated": "9134f30d0fa067537ceeeac9a7752cf239e867e7297c2563ce3228396aa28f11",

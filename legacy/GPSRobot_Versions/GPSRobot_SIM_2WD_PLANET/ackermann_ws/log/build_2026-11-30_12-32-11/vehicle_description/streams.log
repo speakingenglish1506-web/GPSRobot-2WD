@@ -1,0 +1,64 @@
+[0.013s] Invoking command in '/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/src/vehicle_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description
+[0.352s] -- The C compiler identification is GNU 13.3.0
+[0.739s] -- The CXX compiler identification is GNU 13.3.0
+[0.768s] -- Detecting C compiler ABI info
+[0.901s] -- Detecting C compiler ABI info - done
+[0.909s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.909s] -- Detecting C compile features
+[0.910s] -- Detecting C compile features - done
+[0.922s] -- Detecting CXX compiler ABI info
+[1.040s] -- Detecting CXX compiler ABI info - done
+[1.047s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.048s] -- Detecting CXX compile features
+[1.048s] -- Detecting CXX compile features - done
+[1.059s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[1.231s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.321s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[1.483s] -- Configuring done (1.3s)
+[1.486s] -- Generating done (0.0s)
+[1.488s] -- Build files have been written to: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description
+[1.494s] Invoked command in '/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/src/vehicle_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description
+[1.495s] Invoking command in '/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description -- -j12 -l12
+[1.547s] Invoked command in '/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description -- -j12 -l12
+[1.559s] Invoking command in '/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description
+[1.568s] -- Install configuration: ""
+[1.568s] -- Execute custom install script
+[1.569s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/urdf/vehicle.urdf.xacro
+[1.580s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/urdf/vehicle_2wd_planet.urdf.xacro
+[1.590s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/urdf/vehicle_diff.urdf.xacro
+[1.601s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/urdf/vehicle_diff.urdf.xacro.bak_before_inertia
+[1.612s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/urdf/vehicle_diff_sensors.urdf.xacro
+[1.622s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/urdf/vehicle_diff_sensors_ekf.urdf.xacro
+[1.633s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/launch/display.launch.py
+[1.644s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/launch/gazebo.launch.py
+[1.654s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/launch/gazebo.launch.py.bak
+[1.665s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/launch/gazebo_2wd_planet.launch.py
+[1.675s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/launch/gazebo_diff.launch.py
+[1.685s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/launch/gazebo_diff_sensors.launch.py
+[1.696s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/launch/gazebo_diff_sensors_ekf.launch.py
+[1.707s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/launch/gps_real.launch.py
+[1.719s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/config/controllers.yaml
+[1.730s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/config/controllers_2wd_planet.yaml
+[1.740s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/config/controllers_diff.yaml
+[1.751s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/config/controllers_diff_ekf.yaml
+[1.762s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/config/vehicle.rviz
+[1.774s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/meshes/Lexus.dae
+[1.785s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/worlds/ackermann_world.sdf
+[1.796s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/worlds/gpsrobot_sensors_world.sdf
+[1.808s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/lib/vehicle_description/four_wd_helper.py
+[1.819s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/ament_index/resource_index/package_run_dependencies/vehicle_description
+[1.830s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/ament_index/resource_index/parent_prefix_path/vehicle_description
+[1.841s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/environment/ament_prefix_path.sh
+[1.852s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/environment/ament_prefix_path.dsv
+[1.862s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/environment/path.sh
+[1.873s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/environment/path.dsv
+[1.885s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/local_setup.bash
+[1.897s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/local_setup.sh
+[1.912s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/local_setup.zsh
+[1.924s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/local_setup.dsv
+[1.936s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/package.dsv
+[1.949s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/ament_index/resource_index/packages/vehicle_description
+[1.962s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/cmake/vehicle_descriptionConfig.cmake
+[1.973s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/cmake/vehicle_descriptionConfig-version.cmake
+[1.985s] -- Symlinking: /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/install/vehicle_description/share/vehicle_description/package.xml
+[1.999s] Invoked command in '/home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/nguyendang/GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET/ackermann_ws/build/vehicle_description

@@ -1,0 +1,21 @@
+[INFO] [1798703349.963684448] [gpsrobot_imu_bias_v3]: IMU BIAS V3: waiting for stationary calibration
+[INFO] [1798703377.027459408] [gpsrobot_imu_bias_v3]: BIAS=-0.007556 deg/s | STD=0.137863 deg/s
+[INFO] [1798703391.128328507] [gpsrobot_imu_bias_v3]: BIAS=-0.008312 deg/s | STD=0.047956 deg/s
+[INFO] [1798703405.178087527] [gpsrobot_imu_bias_v3]: BIAS=-0.009795 deg/s | STD=0.022403 deg/s
+[INFO] [1798703419.231464291] [gpsrobot_imu_bias_v3]: BIAS=-0.010225 deg/s | STD=0.025151 deg/s
+[INFO] [1798703433.285816643] [gpsrobot_imu_bias_v3]: BIAS=-0.011475 deg/s | STD=0.075718 deg/s
+[INFO] [1798703462.678132991] [gpsrobot_imu_bias_v3]: BIAS=-0.006502 deg/s | STD=0.168658 deg/s
+[INFO] [1798703476.732154006] [gpsrobot_imu_bias_v3]: BIAS=-0.009110 deg/s | STD=0.017936 deg/s
+[INFO] [1798703490.828977737] [gpsrobot_imu_bias_v3]: BIAS=-0.010708 deg/s | STD=0.021137 deg/s
+[INFO] [1798703504.880942015] [gpsrobot_imu_bias_v3]: BIAS=-0.012801 deg/s | STD=0.085318 deg/s
+[INFO] [1798703538.331386270] [gpsrobot_imu_bias_v3]: BIAS=-0.009966 deg/s | STD=0.159389 deg/s
+[INFO] [1798703552.382158025] [gpsrobot_imu_bias_v3]: BIAS=-0.006945 deg/s | STD=0.098921 deg/s
+[INFO] [1798703581.531853652] [gpsrobot_imu_bias_v3]: BIAS=-0.008864 deg/s | STD=0.106022 deg/s
+[INFO] [1798703603.580750767] [gpsrobot_imu_bias_v3]: BIAS=-0.009770 deg/s | STD=0.093968 deg/s
+[INFO] [1798703617.631215640] [gpsrobot_imu_bias_v3]: BIAS=-0.009851 deg/s | STD=0.025042 deg/s
+[INFO] [1798703647.431510485] [gpsrobot_imu_bias_v3]: BIAS=-0.008187 deg/s | STD=0.078512 deg/s
+[INFO] [1798703690.079539343] [gpsrobot_imu_bias_v3]: BIAS=-0.010123 deg/s | STD=0.071308 deg/s
+[INFO] [1798703704.130284178] [gpsrobot_imu_bias_v3]: BIAS=-0.010177 deg/s | STD=0.027390 deg/s
+[INFO] [1798703718.179646545] [gpsrobot_imu_bias_v3]: BIAS=-0.011279 deg/s | STD=0.022161 deg/s
+[INFO] [1798703732.279454249] [gpsrobot_imu_bias_v3]: BIAS=-0.011621 deg/s | STD=0.024045 deg/s
+[INFO] [1798703746.331403908] [gpsrobot_imu_bias_v3]: BIAS=-0.011613 deg/s | STD=0.026535 deg/s

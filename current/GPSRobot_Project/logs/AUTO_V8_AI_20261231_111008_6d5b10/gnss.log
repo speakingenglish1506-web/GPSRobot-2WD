@@ -1,0 +1,7 @@
+[INFO] [1798733458.791365473] [gpsrobot_gnss_ros_v3]: GNSS V3 started; waiting for valid BESTNAVA
+[INFO] [1798733463.652362235] [gpsrobot_gnss_ros_v3]: ENU x=707.506 y=-9165.781 sigmaE=1.405 sigmaN=1.666
+[INFO] [1798733468.754786378] [gpsrobot_gnss_ros_v3]: ENU x=707.441 y=-9165.721 sigmaE=1.445 sigmaN=1.743
+[INFO] [1798733473.853461246] [gpsrobot_gnss_ros_v3]: ENU x=706.648 y=-9165.755 sigmaE=1.294 sigmaN=1.667
+[INFO] [1798733478.852187234] [gpsrobot_gnss_ros_v3]: ENU x=706.257 y=-9165.810 sigmaE=1.333 sigmaN=1.645
+[INFO] [1798733485.392913082] [gpsrobot_gnss_ros_v3]: ENU x=705.833 y=-9165.914 sigmaE=1.363 sigmaN=1.757
+[INFO] [1798733490.392350451] [gpsrobot_gnss_ros_v3]: ENU x=706.477 y=-9165.666 sigmaE=1.340 sigmaN=1.742

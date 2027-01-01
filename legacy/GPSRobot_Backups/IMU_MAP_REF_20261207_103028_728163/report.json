@@ -1,0 +1,7 @@
+{
+  "complete": false,
+  "reference_bearing_deg": 43.43681719752166,
+  "reference_length_m": 153.13361873367404,
+  "note": "Approximate map reference, not surveyed truth. +X mounting assumption: heading=90-yaw. No permanent calibration.",
+  "points": []
+}

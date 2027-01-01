@@ -1,0 +1,26 @@
+{
+  "samples": 1201,
+  "relative_valid": true,
+  "raw": {
+    "rms_m": 0.9178490067398166,
+    "p95_m": 1.3809762706410302,
+    "first_last_m": 1.6486951236415741,
+    "max_m": 1.433597131454903
+  },
+  "relative": {
+    "rms_m": 0.016893503501970275,
+    "p95_m": 0.03346035194336634,
+    "first_last_m": 0.01999650951369105,
+    "max_m": 0.037244467976678845
+  },
+  "anchor_lat": 18.676548054560435,
+  "anchor_lon": 105.7016484510515,
+  "raw_reported_horizontal_sigma_median_m": 2.614513295051299,
+  "speed_p95_m_s": 0.006,
+  "span_s": 120.0,
+  "mean_raw_vs_relative_offset_m": 0.37708270382135073,
+  "note": "Relative displacement is NOT absolute accuracy. Anchor bias and Doppler drift remain. No AUTO use.",
+  "rejected_nav": 0,
+  "static_test_valid": true,
+  "relative_scatter_target_10cm": true
+}

@@ -1,0 +1,5 @@
+PASS ODOM · mẫu thử NumPy float64, kiểm tra phương sai.
+PASS AI · mask giả lập, vùng rủi ro, giao thức ảnh
+PASS RELATIVE · 4 tuyến giả lập 11,48–12,39 m, quay hệ trục, rẽ trái/phải, dừng, AI chỉnh lái và báo lỗi
+PASS mô phỏng · START một lần, GNSS, dừng, chống chạy lại và 8 tuyến RPP → lệnh S2 [404, 410, 684, 684, 672, 764, 204, 910]
+Không mở cổng USB, không khởi động ROS, chưa thử xe hoặc trọng số AI thật.

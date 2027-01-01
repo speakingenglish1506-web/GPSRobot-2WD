@@ -1,0 +1,15 @@
+[INFO] [1798625670.590428490] [gpsrobot_imu_bias_v3]: IMU BIAS V3: waiting for stationary calibration
+[INFO] [1798625694.960161950] [gpsrobot_imu_bias_v3]: BIAS=-0.027800 deg/s | STD=0.036717 deg/s
+[INFO] [1798625709.057768156] [gpsrobot_imu_bias_v3]: BIAS=-0.028732 deg/s | STD=0.048042 deg/s
+[INFO] [1798625723.157304628] [gpsrobot_imu_bias_v3]: BIAS=-0.029260 deg/s | STD=0.066661 deg/s
+[INFO] [1798625737.256891818] [gpsrobot_imu_bias_v3]: BIAS=-0.029171 deg/s | STD=0.077694 deg/s
+[INFO] [1798625762.008010955] [gpsrobot_imu_bias_v3]: BIAS=-0.032515 deg/s | STD=0.080081 deg/s
+[INFO] [1798625776.108437999] [gpsrobot_imu_bias_v3]: BIAS=-0.032744 deg/s | STD=0.048796 deg/s
+[INFO] [1798625790.208691018] [gpsrobot_imu_bias_v3]: BIAS=-0.032943 deg/s | STD=0.046595 deg/s
+[INFO] [1798625804.270093483] [gpsrobot_imu_bias_v3]: BIAS=-0.033073 deg/s | STD=0.044594 deg/s
+[INFO] [1798625818.361390354] [gpsrobot_imu_bias_v3]: BIAS=-0.033017 deg/s | STD=0.027043 deg/s
+[INFO] [1798625832.457745829] [gpsrobot_imu_bias_v3]: BIAS=-0.032322 deg/s | STD=0.027057 deg/s
+[INFO] [1798625846.507086005] [gpsrobot_imu_bias_v3]: BIAS=-0.030363 deg/s | STD=0.081520 deg/s
+[INFO] [1798625860.608491032] [gpsrobot_imu_bias_v3]: BIAS=-0.028360 deg/s | STD=0.071426 deg/s
+[INFO] [1798625874.711477134] [gpsrobot_imu_bias_v3]: BIAS=-0.028224 deg/s | STD=0.043876 deg/s
+[INFO] [1798625901.112267403] [gpsrobot_imu_bias_v3]: BIAS=-0.027099 deg/s | STD=0.077976 deg/s

@@ -1,0 +1,318 @@
+[INFO] [1796809678.379980105] [gpsrobot_real_gps_firebase]: REAL GPS Firebase bridge: /gps/fix; NO motor control
+[WARN] [1796809679.691958785] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809684.686333933] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809691.014009905] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809696.687567833] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809701.689580461] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809706.647947067] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809712.691914309] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809718.692572114] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809724.676883927] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809729.692816533] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809735.718434075] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809741.667782025] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809746.701791986] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809752.719645028] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809757.681012413] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809763.692189934] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809768.701348460] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809774.668514432] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809779.651856108] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809784.690121670] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809789.770424969] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809794.690911206] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809800.700092343] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809805.686032144] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809811.447479401] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809816.673153526] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809823.326249063] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809828.042206629] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809832.955451512] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809839.013604790] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809844.630734311] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809850.161907838] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809855.000625259] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809860.998819072] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809865.657669015] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809872.067660161] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809877.407330234] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809883.134159718] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809889.043056075] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809893.667196521] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809900.133026854] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809906.074697889] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809911.090054296] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809916.671572587] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809922.457754378] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809927.999347942] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809933.420392177] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809939.183573352] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809944.696737110] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809950.319845571] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[ERROR] [1796809955.438265438] [gpsrobot_real_gps_firebase]: Firebase connection/write failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)>
+[WARN] [1796809956.464438163] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809961.988548379] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809970.594935382] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809973.146990326] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809977.689676350] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809983.130381333] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809988.998869678] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796809994.895462703] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796810000.287345089] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796810006.017615467] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796810012.347046057] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796810018.063688231] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[WARN] [1796810024.191356052] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[INFO] [1796810027.013796688] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75927244, lon=105.69482527
+[INFO] [1796810032.168113615] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75937398, lon=105.69487811
+[INFO] [1796810037.677822489] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75940371, lon=105.69488093
+[INFO] [1796810042.657866807] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930738, lon=105.69487365
+[INFO] [1796810049.140738914] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936839, lon=105.69485285
+[INFO] [1796810054.247759098] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931432, lon=105.69484502
+[INFO] [1796810059.698564281] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932180, lon=105.69483429
+[INFO] [1796810066.015285330] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933456, lon=105.69484165
+[INFO] [1796810072.148958998] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934801, lon=105.69485055
+[INFO] [1796810078.082418347] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931950, lon=105.69485633
+[INFO] [1796810083.106227600] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931393, lon=105.69485608
+[INFO] [1796810089.159377815] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929126, lon=105.69485698
+[INFO] [1796810094.662197764] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75924525, lon=105.69484948
+[INFO] [1796810099.986935903] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75922089, lon=105.69484005
+[INFO] [1796810104.741427251] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75923590, lon=105.69483469
+[INFO] [1796810110.010734925] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75922563, lon=105.69483460
+[INFO] [1796810115.664161549] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75921792, lon=105.69483887
+[INFO] [1796810121.689092870] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75928634, lon=105.69485463
+[INFO] [1796810126.981786846] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932243, lon=105.69485866
+[INFO] [1796810133.078839115] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930011, lon=105.69486037
+[INFO] [1796810138.056206241] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931097, lon=105.69485965
+[INFO] [1796810145.832994818] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929771, lon=105.69485805
+[WARN] [1796810146.460196550] [gpsrobot_real_gps_firebase]: FIREBASE OK | GPS no fresh fix; position cleared
+[INFO] [1796810147.013742675] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75928278, lon=105.69485799
+[INFO] [1796810152.965291707] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930527, lon=105.69485755
+[INFO] [1796810159.354179177] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929772, lon=105.69485546
+[INFO] [1796810164.472521838] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932066, lon=105.69485768
+[INFO] [1796810169.070369620] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931151, lon=105.69487572
+[INFO] [1796810174.095747834] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931129, lon=105.69487674
+[INFO] [1796810179.961401841] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929801, lon=105.69485922
+[INFO] [1796810185.148060882] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75927460, lon=105.69484491
+[INFO] [1796810191.079096249] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75928048, lon=105.69484761
+[INFO] [1796810196.756653075] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75927447, lon=105.69484066
+[INFO] [1796810203.158899716] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929408, lon=105.69484666
+[INFO] [1796810209.006856558] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75927742, lon=105.69484497
+[INFO] [1796810213.676261580] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929508, lon=105.69484886
+[INFO] [1796810220.164949266] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929329, lon=105.69485125
+[INFO] [1796810225.031284691] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932020, lon=105.69485794
+[INFO] [1796810229.773663966] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931967, lon=105.69486023
+[INFO] [1796810235.097397626] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930807, lon=105.69486569
+[INFO] [1796810240.965008168] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75928811, lon=105.69486564
+[INFO] [1796810247.074201279] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934237, lon=105.69486256
+[INFO] [1796810253.115179760] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932785, lon=105.69487012
+[INFO] [1796810258.696046274] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931698, lon=105.69487252
+[INFO] [1796810263.690631159] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932812, lon=105.69486751
+[INFO] [1796810270.326857430] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929800, lon=105.69486318
+[INFO] [1796810276.866748249] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933377, lon=105.69486666
+[INFO] [1796810281.707804609] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933918, lon=105.69486728
+[INFO] [1796810287.104364258] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934841, lon=105.69487083
+[INFO] [1796810293.041334398] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935380, lon=105.69487383
+[INFO] [1796810298.175900724] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935755, lon=105.69487135
+[INFO] [1796810304.104073730] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935897, lon=105.69486915
+[INFO] [1796810309.115583727] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934621, lon=105.69487098
+[INFO] [1796810313.692349401] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932410, lon=105.69485873
+[INFO] [1796810318.981585844] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932872, lon=105.69485413
+[INFO] [1796810324.700891445] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929910, lon=105.69484956
+[INFO] [1796810329.675099326] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930329, lon=105.69484584
+[INFO] [1796810335.690100481] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75927931, lon=105.69484355
+[INFO] [1796810341.682642263] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932344, lon=105.69485023
+[INFO] [1796810347.711918866] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931935, lon=105.69485584
+[INFO] [1796810352.964004671] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933165, lon=105.69485370
+[INFO] [1796810358.156648492] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932561, lon=105.69485719
+[INFO] [1796810364.300379679] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931907, lon=105.69486294
+[INFO] [1796810368.963310749] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933110, lon=105.69486517
+[INFO] [1796810374.672383707] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931261, lon=105.69486438
+[INFO] [1796810380.697249184] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932454, lon=105.69486726
+[INFO] [1796810387.029212711] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930622, lon=105.69485933
+[INFO] [1796810393.662815758] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933546, lon=105.69486423
+[INFO] [1796810396.679363221] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931951, lon=105.69486342
+[INFO] [1796810403.095365101] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932698, lon=105.69485943
+[INFO] [1796810409.134982478] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931113, lon=105.69486081
+[INFO] [1796810413.702706918] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930544, lon=105.69486296
+[INFO] [1796810419.980762320] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930139, lon=105.69486357
+[INFO] [1796810426.335930431] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932618, lon=105.69486269
+[INFO] [1796810432.060467442] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934480, lon=105.69486057
+[INFO] [1796810436.988602030] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934231, lon=105.69486232
+[INFO] [1796810443.120449132] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933335, lon=105.69487696
+[INFO] [1796810447.844897280] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930957, lon=105.69487357
+[INFO] [1796810453.781407003] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930544, lon=105.69487191
+[INFO] [1796810458.746533149] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931215, lon=105.69487232
+[INFO] [1796810464.016670922] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932583, lon=105.69487390
+[INFO] [1796810469.703396897] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932609, lon=105.69487466
+[INFO] [1796810474.712797265] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932824, lon=105.69487327
+[INFO] [1796810480.742297565] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933429, lon=105.69487179
+[INFO] [1796810485.726432572] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933753, lon=105.69487213
+[INFO] [1796810491.711750868] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934331, lon=105.69487069
+[INFO] [1796810496.711446655] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934546, lon=105.69487635
+[INFO] [1796810502.698187566] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933075, lon=105.69487607
+[INFO] [1796810508.684868835] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933079, lon=105.69487208
+[INFO] [1796810514.673407899] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933110, lon=105.69487218
+[INFO] [1796810520.702912101] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931145, lon=105.69486907
+[INFO] [1796810526.691631075] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932409, lon=105.69487134
+[INFO] [1796810532.670497569] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932543, lon=105.69487085
+[INFO] [1796810538.681669225] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933984, lon=105.69486928
+[INFO] [1796810543.664633782] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934887, lon=105.69487537
+[INFO] [1796810549.661685590] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934326, lon=105.69487928
+[INFO] [1796810555.702947915] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931902, lon=105.69486762
+[INFO] [1796810561.675234070] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934227, lon=105.69486903
+[INFO] [1796810567.676686108] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933445, lon=105.69486179
+[INFO] [1796810573.688546811] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932861, lon=105.69485940
+[INFO] [1796810579.656452219] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932839, lon=105.69486557
+[INFO] [1796810585.655816357] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932844, lon=105.69486924
+[INFO] [1796810590.684025716] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932024, lon=105.69486292
+[INFO] [1796810596.671556700] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933604, lon=105.69486426
+[INFO] [1796810601.709860901] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934265, lon=105.69486404
+[INFO] [1796810607.675552235] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935510, lon=105.69486987
+[INFO] [1796810613.688978775] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934633, lon=105.69487110
+[INFO] [1796810618.690344732] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930246, lon=105.69486319
+[INFO] [1796810624.685397357] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932120, lon=105.69486998
+[INFO] [1796810629.664168128] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932652, lon=105.69486775
+[INFO] [1796810635.672266325] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932402, lon=105.69486781
+[INFO] [1796810641.682819792] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934196, lon=105.69487147
+[INFO] [1796810647.730564471] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933957, lon=105.69487170
+[INFO] [1796810652.691097729] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933476, lon=105.69486747
+[INFO] [1796810658.669534863] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75937348, lon=105.69487808
+[INFO] [1796810664.664426540] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75937253, lon=105.69487405
+[INFO] [1796810669.676741630] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75937322, lon=105.69487026
+[INFO] [1796810675.766080849] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75938404, lon=105.69487182
+[INFO] [1796810681.680573284] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936825, lon=105.69487234
+[INFO] [1796810686.699799694] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935474, lon=105.69487532
+[INFO] [1796810692.668301974] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936051, lon=105.69487658
+[INFO] [1796810697.703807501] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935369, lon=105.69487554
+[INFO] [1796810703.756090804] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935372, lon=105.69487265
+[INFO] [1796810708.690363140] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936929, lon=105.69487840
+[INFO] [1796810714.754154909] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936619, lon=105.69487334
+[INFO] [1796810719.681914027] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936590, lon=105.69487578
+[INFO] [1796810725.797886455] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936294, lon=105.69487704
+[INFO] [1796810731.933478705] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936175, lon=105.69487705
+[INFO] [1796810738.081994595] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935388, lon=105.69487663
+[INFO] [1796810742.981902279] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935322, lon=105.69487096
+[INFO] [1796810748.117309092] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935070, lon=105.69486951
+[INFO] [1796810754.251759922] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934084, lon=105.69487198
+[INFO] [1796810759.990724964] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933175, lon=105.69487926
+[INFO] [1796810764.667827389] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933324, lon=105.69487154
+[INFO] [1796810770.644978718] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934083, lon=105.69485991
+[INFO] [1796810776.700336828] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935795, lon=105.69486827
+[INFO] [1796810782.721616796] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932727, lon=105.69486282
+[INFO] [1796810789.012215107] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936018, lon=105.69486771
+[INFO] [1796810794.199698026] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75937159, lon=105.69487469
+[INFO] [1796810799.099308391] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75936752, lon=105.69487339
+[INFO] [1796810804.998786517] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933971, lon=105.69486904
+[INFO] [1796810810.979560569] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934206, lon=105.69486995
+[INFO] [1796810817.123426885] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934574, lon=105.69487160
+[INFO] [1796810823.022416759] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931554, lon=105.69486591
+[INFO] [1796810829.015843592] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934564, lon=105.69486896
+[INFO] [1796810834.341586450] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933694, lon=105.69487080
+[INFO] [1796810839.060979393] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932454, lon=105.69487390
+[INFO] [1796810844.188790357] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932822, lon=105.69487586
+[INFO] [1796810850.354006706] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934436, lon=105.69487599
+[INFO] [1796810856.519419034] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933754, lon=105.69488067
+[INFO] [1796810860.995328919] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933187, lon=105.69488074
+[INFO] [1796810866.950783906] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932826, lon=105.69487646
+[INFO] [1796810873.126896899] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931158, lon=105.69487371
+[INFO] [1796810878.720284528] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931559, lon=105.69487459
+[INFO] [1796810884.994513826] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932320, lon=105.69487936
+[INFO] [1796810890.699988910] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933596, lon=105.69487882
+[INFO] [1796810896.658939602] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935848, lon=105.69488647
+[INFO] [1796810902.740240844] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935968, lon=105.69488951
+[INFO] [1796810908.672148180] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934210, lon=105.69488598
+[INFO] [1796810914.667409435] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935678, lon=105.69489322
+[INFO] [1796810920.686993032] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934831, lon=105.69488967
+[INFO] [1796810925.685876441] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933972, lon=105.69488686
+[INFO] [1796810931.659343480] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931694, lon=105.69488302
+[INFO] [1796810937.705625840] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931365, lon=105.69488780
+[INFO] [1796810944.039441647] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930873, lon=105.69488552
+[INFO] [1796810948.713763394] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931394, lon=105.69488712
+[INFO] [1796810954.762805645] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932747, lon=105.69488734
+[INFO] [1796810960.966301904] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931621, lon=105.69488376
+[INFO] [1796810967.010331321] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931839, lon=105.69487817
+[INFO] [1796810972.147008274] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932643, lon=105.69487532
+[INFO] [1796810978.045154148] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931026, lon=105.69486516
+[INFO] [1796810983.147361106] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931477, lon=105.69485490
+[INFO] [1796810988.255509132] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935559, lon=105.69485704
+[INFO] [1796810993.713896789] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932815, lon=105.69485532
+[INFO] [1796810999.985183645] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934025, lon=105.69486333
+[INFO] [1796811005.681845331] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934910, lon=105.69486741
+[INFO] [1796811012.328023238] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933462, lon=105.69487467
+[INFO] [1796811017.684018375] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933090, lon=105.69487434
+[INFO] [1796811022.983366674] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933539, lon=105.69487813
+[INFO] [1796811028.685659108] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933901, lon=105.69487883
+[INFO] [1796811035.014283466] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933680, lon=105.69487953
+[INFO] [1796811039.688230289] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934014, lon=105.69487707
+[INFO] [1796811046.530632628] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932800, lon=105.69487162
+[INFO] [1796811050.669145699] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932065, lon=105.69486629
+[INFO] [1796811057.374158439] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931942, lon=105.69486453
+[INFO] [1796811062.083887307] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932581, lon=105.69486702
+[INFO] [1796811067.003015390] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933876, lon=105.69487273
+[INFO] [1796811072.534524184] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932080, lon=105.69485931
+[INFO] [1796811077.662221510] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930440, lon=105.69484859
+[INFO] [1796811083.999895651] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931015, lon=105.69485387
+[INFO] [1796811090.141792926] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931977, lon=105.69485068
+[INFO] [1796811094.981665014] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931557, lon=105.69484643
+[INFO] [1796811101.146879759] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930592, lon=105.69484770
+[INFO] [1796811106.058264268] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930024, lon=105.69484664
+[INFO] [1796811111.088873848] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75928645, lon=105.69484881
+[INFO] [1796811116.672820610] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929301, lon=105.69485956
+[INFO] [1796811122.949202901] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931944, lon=105.69486452
+[INFO] [1796811128.679891091] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933004, lon=105.69487730
+[INFO] [1796811134.076010865] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934080, lon=105.69487585
+[INFO] [1796811139.691082309] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931030, lon=105.69487076
+[INFO] [1796811146.133094150] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932124, lon=105.69486743
+[INFO] [1796811152.276835586] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935756, lon=105.69489010
+[INFO] [1796811157.708516551] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935684, lon=105.69488530
+[INFO] [1796811163.673835120] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935018, lon=105.69487740
+[INFO] [1796811169.068970281] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75935092, lon=105.69488054
+[INFO] [1796811174.688173669] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934041, lon=105.69487892
+[INFO] [1796811180.011002691] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931689, lon=105.69487720
+[INFO] [1796811185.686826989] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931318, lon=105.69487257
+[INFO] [1796811191.087584309] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930804, lon=105.69486607
+[INFO] [1796811196.212971444] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931028, lon=105.69485879
+[INFO] [1796811202.156272665] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931018, lon=105.69485020
+[INFO] [1796811207.672864145] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930554, lon=105.69484854
+[INFO] [1796811213.013789662] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930289, lon=105.69484433
+[INFO] [1796811219.377373781] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930134, lon=105.69484082
+[INFO] [1796811224.081125617] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930328, lon=105.69484113
+[INFO] [1796811228.994640869] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930478, lon=105.69484229
+[INFO] [1796811234.651292260] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931109, lon=105.69484082
+[INFO] [1796811240.014602387] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75929851, lon=105.69483901
+[INFO] [1796811245.058193264] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931380, lon=105.69484436
+[INFO] [1796811250.695763002] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930752, lon=105.69485877
+[INFO] [1796811256.792937927] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930927, lon=105.69487194
+[INFO] [1796811263.064288135] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75930787, lon=105.69487458
+[INFO] [1796811267.663250912] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931349, lon=105.69486958
+[INFO] [1796811273.081014302] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931632, lon=105.69486991
+[INFO] [1796811278.684492465] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931625, lon=105.69487313
+[INFO] [1796811284.026245663] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75931375, lon=105.69487414
+[INFO] [1796811289.709719818] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932185, lon=105.69487130
+[INFO] [1796811294.699376366] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932226, lon=105.69487025
+[INFO] [1796811299.717259037] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933515, lon=105.69487093
+[INFO] [1796811306.152925523] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932265, lon=105.69486787
+[INFO] [1796811310.681849341] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75932669, lon=105.69486360
+[INFO] [1796811315.699754103] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934121, lon=105.69486446
+[INFO] [1796811322.117855498] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933215, lon=105.69486601
+[INFO] [1796811326.982035394] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75933318, lon=105.69486060
+[INFO] [1796811332.708883179] [gpsrobot_real_gps_firebase]: FIREBASE OK | REAL GPS lat=18.75934393, lon=105.69484994
+Traceback (most recent call last):
+  File "/home/nguyendang/GPSRobot_Project/firebase/gpsrobot_um980_to_firebase_v2.py", line 139, in <module>
+    main()
+  File "/home/nguyendang/GPSRobot_Project/firebase/gpsrobot_um980_to_firebase_v2.py", line 127, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

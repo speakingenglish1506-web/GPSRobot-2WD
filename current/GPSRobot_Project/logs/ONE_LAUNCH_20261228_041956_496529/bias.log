@@ -1,0 +1,2 @@
+[INFO] [1798449608.548246920] [gpsrobot_imu_bias_v3]: IMU BIAS V3: waiting for stationary calibration
+[INFO] [1798449635.656742220] [gpsrobot_imu_bias_v3]: BIAS=-0.029709 deg/s | STD=0.091294 deg/s

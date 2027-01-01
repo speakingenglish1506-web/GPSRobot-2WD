@@ -1,0 +1,25 @@
+{
+  "version": "MOUNT_REFERENCE_V1",
+  "samples": 166,
+  "duration_s": 8.323338072000297,
+  "median_roll_deg": 6.8719482421875,
+  "median_pitch_deg": -4.3890380859375,
+  "mount_offset_deg": 8.148310689562972,
+  "max_tilt_variation_deg": 0.02453592487703076,
+  "mount_up_sensor": [
+    0.07652794714747764,
+    0.11930026390048516,
+    0.9899045006154218
+  ],
+  "body_tilt_limit_deg": 10.0,
+  "reference": "OPERATOR_CONFIRMED_LEVEL_GROUND_MOTOR_POWER_OFF",
+  "absolute_heading_verified": false,
+  "motor_commands_sent": false,
+  "bad_frames": 0,
+  "old_sha256": "0f19779c2bd8a4cd07ccd5d2f18dc96a2582633f29fa23a6726dba1fb07c5476",
+  "new_sha256": "7d3cabde8b3f8fa700228438d1deb97fdd9a6185e8f30a5bc47960555695cb31",
+  "source": "/home/nguyendang/B\u1ea3n t\u1ea3i v\u1ec1/GPSRobot_Android_Navigation_V3/gpsrobot_imu_heading_v2.py",
+  "backup": "/home/nguyendang/GPSRobot_Project/backups/IMU_MOUNT_FIX_20261228_042723_034229",
+  "scope": "IMU mounting reference only",
+  "calibration_evidence": "physical stationary reference, no moving validation"
+}

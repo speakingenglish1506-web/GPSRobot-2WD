@@ -1,0 +1,2 @@
+IMU /dev/gpsrobot_imu | 230400 | http://127.0.0.1:8771/ | Ctrl+C de dung
+IMU FAULT: cause=BODY_TILT, dt=0.0497s, roll=-1.36deg, pitch=2.58deg, body_tilt=10.78deg, limit=10.0deg

@@ -1,0 +1,43 @@
+{
+  "complete": true,
+  "reference_bearing_deg": 134.48271198309845,
+  "reference_length_m": 86.96349617410313,
+  "note": "Approximate map reference, not surveyed truth. +X mounting assumption: heading=90-yaw. No permanent calibration.",
+  "points": [
+    {
+      "hx": -1975.325,
+      "hy": 1058.2625,
+      "hz": 730.75625,
+      "norm_lsb": 2357.0863004110643,
+      "roll_deg": -0.034572601318359375,
+      "pitch_deg": -0.7323760986328125,
+      "gz_deg_s": -0.0347137451171875,
+      "yaw_deg": -61.392940448241966,
+      "yaw_p95_deg": 0.24585349707052728,
+      "samples": 160,
+      "point": "forward",
+      "reference_deg": 134.48271198309845,
+      "heading_assuming_x_enu_deg": 151.39294044824197,
+      "reference_minus_heading_deg": -16.91022846514352,
+      "invalid_frames": 0
+    },
+    {
+      "hx": 2473.7375,
+      "hy": -1200.2125,
+      "hz": -183.0375,
+      "norm_lsb": 2755.613229212598,
+      "roll_deg": 4.136695861816406,
+      "pitch_deg": -1.0026741027832031,
+      "gz_deg_s": -0.03204345703125,
+      "yaw_deg": 115.69042968749353,
+      "yaw_p95_deg": 0.01208496094398015,
+      "samples": 160,
+      "point": "reverse",
+      "reference_deg": 314.48271198309845,
+      "heading_assuming_x_enu_deg": 334.3095703125065,
+      "reference_minus_heading_deg": -19.826858329408026,
+      "invalid_frames": 0
+    }
+  ],
+  "reverse_error_after_forward_offset_deg": -2.9166298642645074
+}

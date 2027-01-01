@@ -1,0 +1,1061 @@
+[WARN] [1796788274.732872902] [gpsrobot_navigation_align_preview]: DIAGNOSTIC ONLY: heading unvalidated; no motor output
+[INFO] [1796788274.921479515] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788276.121171878] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788277.321260227] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788278.521294169] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788279.721458389] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788280.921198292] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788282.121405903] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788283.321385474] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788284.521439683] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788285.521393588] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788286.721285221] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788287.721461003] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788288.721454667] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788289.921210931] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788291.121533526] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788292.321357483] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788293.521212064] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788294.521452789] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788295.721760856] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788296.921423142] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788298.121498732] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788299.321176267] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788300.321446946] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788301.521414419] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788302.521253877] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788303.721324386] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788304.921091242] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788305.921198682] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788307.121414197] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788308.121256801] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788309.121558446] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788310.321759271] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788311.321417058] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788312.321838983] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788313.521168014] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788314.521240498] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788315.521151896] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788316.723653685] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788317.923300126] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788319.121421710] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788320.321486457] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788321.521378239] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788322.721389205] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788323.922594454] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788325.121407254] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788326.121151441] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788327.121347014] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788328.121355500] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788329.122881398] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788330.321236819] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788331.321333790] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788332.321480955] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788333.521244125] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788334.521422031] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788335.521375200] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788336.721458569] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788337.921769397] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788339.121600537] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788340.123611682] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788341.321366415] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788342.321184121] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788343.321304598] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788344.521287435] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788345.521257175] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788346.721120346] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788347.721261386] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788348.921123859] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788349.921335314] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788351.121277573] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788352.321215115] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788353.321319126] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788354.521254193] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788355.721283348] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788356.921348792] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788357.921521152] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788359.121096273] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788360.321119660] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788361.321570486] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788362.521232021] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788363.521194246] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788364.521507975] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788365.721127436] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788366.721182963] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788367.921270552] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788369.121404339] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788370.321527842] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788371.521344558] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788372.721290208] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788373.721401173] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788374.921451702] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788376.121269586] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788377.321258818] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788378.521194045] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788379.521383221] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788380.721181698] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788381.721401776] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788382.921483026] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788384.121274529] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788385.122103343] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788386.321210563] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788387.521238791] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788388.721400028] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788389.921211590] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788390.921426361] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788392.121195344] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788393.321240992] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788394.321315939] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788395.521318469] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788396.721177950] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788397.921187060] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788399.121137303] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788400.321502085] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788401.521399480] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788402.724078626] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788403.921176815] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788405.121188256] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788406.121693318] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788407.321418289] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788408.521331391] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788409.721128190] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788410.721311020] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788411.921470218] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788413.121450865] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788414.121276491] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788415.321136289] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788416.321203749] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788417.321261875] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788418.521227801] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788419.521280315] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788420.521216171] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788421.522898572] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788422.521703981] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788423.721370941] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788424.721522522] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788425.921231073] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788426.921209537] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788428.121302556] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788429.321225663] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788430.321064639] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788431.321251568] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788432.521119369] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788433.721435866] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788434.921517711] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788436.121150750] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788437.121167585] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788438.321243352] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788439.321314893] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788440.521125427] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788441.721197720] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788442.921443007] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788444.121141875] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788445.121208868] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788446.321276753] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788447.321269225] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788448.521210492] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788449.721423331] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788450.921385167] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788452.121262438] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788453.321431909] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788454.521155152] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788455.721181714] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788456.721714906] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788457.721775992] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788458.921727750] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788460.121225356] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788461.121623494] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788462.321298288] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788463.321312455] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788464.321356433] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788465.521234041] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788466.721374119] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788467.721295206] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788468.921342456] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788470.121174976] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788471.321113855] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788472.321417724] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788473.321326045] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788474.321582589] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788475.521568074] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788476.721563866] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788477.921215159] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788479.121158930] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788480.321352860] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788481.321593201] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788482.521247147] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788483.521360113] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788484.721366447] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788485.921226070] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788486.921340024] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788488.121291606] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788489.321181091] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788490.521209393] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788491.721169597] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788492.921176823] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788493.921874080] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788494.923701911] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788496.121263363] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788497.321076011] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788498.321264115] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788499.521286099] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788500.721247523] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788501.921214445] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788502.921534282] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788504.121154524] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788505.121309737] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788506.321395045] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788507.521101798] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788508.521245168] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788509.521671721] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788510.721320480] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788511.721263413] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788512.721553546] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788513.921816043] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788515.121342303] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788516.121224233] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788517.121312573] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788518.321229388] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788519.321506338] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788520.322254199] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788521.521141073] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788522.521399820] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788523.721020210] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788524.921241586] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788526.121606071] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788527.121340939] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788528.121256261] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788529.321172093] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788530.321263143] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788531.321204243] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788532.321324222] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788533.521357186] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788534.721227342] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788535.921216465] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788536.921161539] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788537.921246557] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788539.121189022] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788540.321223355] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788541.521233749] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788542.521433861] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788543.721132330] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788544.721176095] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788545.921267444] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788547.121293802] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788548.321256951] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788549.521146244] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788550.521178506] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788551.721201474] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788552.921366260] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788554.121178178] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788555.121111495] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788556.121241783] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788557.321155348] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788558.321249272] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788559.521244735] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788560.721188067] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788561.721201179] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788562.921325676] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788564.121365753] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788565.321650815] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788566.521173192] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788567.521160196] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788568.721137244] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788569.721177087] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788570.921820253] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788572.121231778] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788573.321127164] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788574.321360850] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788575.521340795] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788576.721138873] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788577.721249969] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788578.921237884] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788579.921177488] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788580.921440308] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788582.121428890] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788583.321274523] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788584.521199115] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788585.521303908] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788586.721214173] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788587.721256937] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788588.921218200] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788590.121465898] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788591.321357453] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788592.521172482] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788593.721504456] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788594.721522015] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788595.721142766] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788596.921292427] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788598.121334149] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788599.321274278] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788600.321349841] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788601.321344933] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788602.521260726] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788603.521481184] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788604.521613619] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788605.721389067] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788606.921149861] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788608.121222228] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788609.121269244] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788610.321105120] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788611.321206533] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788612.521362249] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788613.721505457] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788614.921431400] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788616.121141837] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788617.121422656] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788618.321545213] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788619.521060667] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788620.521412683] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788621.721392758] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788622.721480877] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788623.721398830] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788624.721579018] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788625.921636511] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788626.921600037] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788628.121508449] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788629.321280739] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788630.321513716] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788631.521271715] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788632.521114589] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788633.721478803] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788634.921249599] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788635.921168347] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788636.921801406] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788638.121392899] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788639.121236530] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788640.321104613] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788641.321383070] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788642.521274217] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788643.721637964] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788644.721275951] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788645.921095192] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788646.921855109] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788648.121246393] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788649.121244580] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788650.121416415] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788651.321129147] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788652.521234548] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788653.721174059] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788654.921350915] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788655.921472128] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788657.121245920] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788658.321207237] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788659.321532843] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788660.521128122] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788661.521322952] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788662.721501198] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788663.921349897] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788665.121270760] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788666.121550014] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788667.321247831] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788668.521273729] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788669.521491215] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788670.721637004] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788671.921397926] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788673.121149630] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788674.321656157] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788675.521461844] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788676.721445624] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788677.921378359] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788678.921388064] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788680.121290059] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788681.121334063] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788682.121176114] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788683.321331048] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788684.521151248] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788685.521287316] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788686.721225903] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788687.721246730] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788688.921305738] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788690.121226998] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788691.321245414] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788692.521194391] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788693.721475359] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788694.721361340] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788695.921133212] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788697.121211708] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788698.321208592] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788699.521187352] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788700.521076955] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788701.521334687] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788702.721110384] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788703.721298113] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788704.921178160] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788705.921194197] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788706.921228984] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788708.121435385] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788709.321256522] [gpsrobot_navigation_align_preview]: WAIT_PATH_OR_POSE | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788710.102268660] [gpsrobot_navigation_align_preview]: Path accepted: 104.30 m
+[INFO] [1796788710.522053985] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.11m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788711.721830222] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788712.722119166] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788713.921777459] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788714.922085278] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788716.121615490] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788717.321618425] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788718.321868089] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788719.521938300] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788720.721942736] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788721.721875397] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788722.921567613] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788723.921686314] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788724.921856601] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788725.921852228] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.11m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788726.380320181] [gpsrobot_navigation_align_preview]: Path accepted: 128.72 m
+[INFO] [1796788726.922347672] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.17m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788728.122026662] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.16m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788729.322927828] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788730.521856854] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788731.522234248] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788732.522222779] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788733.722227653] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788734.922265330] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788736.122268157] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788737.321857983] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788738.322088998] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788739.521967566] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788740.522008560] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788741.722211329] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788742.722864992] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788743.921736514] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788744.922321393] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788746.121903989] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788747.321846758] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788748.322118977] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788749.521949747] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788750.722056351] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788751.722032799] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788752.921995651] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788754.121981543] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788755.124666092] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788756.321986167] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788757.322193453] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788758.322229807] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.11m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788759.522103062] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.11m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788760.722190002] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.11m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788761.921942512] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.10m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788763.122511872] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.10m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788764.321920934] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.09m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788765.522168564] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.08m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788766.522175275] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.08m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788767.722135579] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.07m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788768.722059044] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.07m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788769.722014086] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.06m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788770.922111406] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.06m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788772.121889325] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.05m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788773.321832710] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.04m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788774.322097742] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.04m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788775.523248985] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788776.523542729] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788777.722476511] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788778.921971364] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788780.123538603] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788781.124217213] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788782.322158296] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788783.522179803] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788784.722027008] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788785.722407884] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788786.922207709] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788788.124715240] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788789.322379348] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788790.322448913] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788791.522098424] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788792.722097847] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788793.921723407] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788795.122197065] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788796.322297461] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788797.522524270] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788798.722020393] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788799.722390532] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788800.922179650] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788802.122195268] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788803.122128250] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788804.321870356] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788805.522054508] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788806.522320617] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788807.721972463] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.04m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788808.921686207] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.05m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788809.921803695] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.06m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788811.122014763] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.08m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788812.322090864] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.09m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788813.522499350] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.10m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788814.721918623] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.11m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788815.721928421] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788816.922126277] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788818.122098791] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788819.122041388] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788820.122111072] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788821.322062066] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788822.521825152] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788823.521945162] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788824.722152770] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788825.922011665] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.13m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788826.922766504] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788828.121769710] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788829.322449294] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788830.322180515] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788831.522160527] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788832.522148041] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788833.721676752] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788834.721850596] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788835.922086441] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788836.921836189] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788838.122162845] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788839.322327484] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788840.522180853] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788841.522090138] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.16m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788842.722086879] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.16m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788843.922036558] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.16m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788845.121923971] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.17m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788846.121990699] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.17m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788847.122220880] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.18m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788848.322161620] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.18m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788849.522212923] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.18m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788850.721935846] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.18m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788851.722116665] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.19m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788852.722539460] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.19m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788853.921929045] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.20m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788855.121777093] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.22m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788856.126620970] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.23m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788857.322195950] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.25m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788858.321664876] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.26m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788859.321999520] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.28m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788860.521985194] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.30m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788861.721771477] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.31m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788862.922023769] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.33m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788864.121615340] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.34m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788865.122075888] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.35m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788866.322227419] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.36m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788867.522057545] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.38m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788868.522168077] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.39m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788869.522110445] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.40m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788870.722468620] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788871.724350710] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788872.922691130] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.44m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788874.121902288] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788875.322198777] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788876.521846562] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.49m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788877.522139695] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.50m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788878.721844713] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.52m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788879.721977185] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.53m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788880.923589676] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.54m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788882.121872606] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.56m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788883.121995773] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.57m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788884.322082574] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788885.322144781] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788886.521949440] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.59m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788887.522609027] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788888.722105290] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788889.922619176] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788891.122238343] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788892.322373592] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788893.322077641] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788894.322144392] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788895.523168896] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788896.721998734] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788897.722215773] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788898.721978904] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788899.922018629] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788901.122277167] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788902.322039113] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788903.522084521] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788904.722345895] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788905.922139438] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788907.122046558] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788908.322486249] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788909.522069721] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788910.722002094] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788911.721936536] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788912.721973761] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788913.922015531] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788915.122201633] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788916.321844539] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788917.322134822] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788918.521876410] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788919.721926572] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788920.721954197] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788921.721849032] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.59m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788922.921985785] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.59m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788923.921853772] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788924.922108688] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.57m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788926.121927448] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.57m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788927.322065888] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.56m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788928.521956769] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.55m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788929.722436585] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.54m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788930.922161100] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.53m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788931.922007989] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.53m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788933.122129752] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.52m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788934.322195215] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.51m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788935.522452315] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.50m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788936.722278275] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.49m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788937.922021966] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788938.921950513] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788939.921899458] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788940.922156329] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788942.122289408] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788943.321894218] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.45m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788944.522001955] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.45m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788945.722072306] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.45m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788946.921925509] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.45m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788948.122149737] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788949.322036351] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788950.521904268] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788951.722094801] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788952.921940366] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788954.122327959] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788955.321949997] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788956.322183716] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788957.521849602] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788958.721823948] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788959.722017504] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788960.732497633] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788961.921632892] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788962.922466794] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788964.122263195] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788965.121956120] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788966.322265855] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788967.522124996] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788968.721809106] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788969.922186158] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788970.922026985] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.45m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788972.121935871] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.45m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788973.121995496] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.44m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788974.322048484] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.44m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788975.522034728] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.44m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788976.522060929] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788977.722277642] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788978.922076948] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788980.122191820] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788981.321801014] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788982.322274647] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788983.322083017] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788984.522011067] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788985.521944578] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788986.522112047] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788987.721926761] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788988.722228673] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788989.922304478] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788991.122051219] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788992.322566336] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.41m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788993.521993856] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.41m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788994.522231796] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.41m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788995.721934703] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.41m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788996.921640124] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.41m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788998.122231664] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.41m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796788999.321897508] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.40m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789000.322549345] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.40m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789001.522036341] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.39m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789002.521870038] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.39m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789003.722009571] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.39m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789004.921700437] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.39m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789005.922578060] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.39m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789007.121647680] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.38m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789008.322222460] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.38m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789009.321957960] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.38m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789010.522190958] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.38m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789011.722161850] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.37m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789012.921988256] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.37m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789013.921748821] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.37m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789014.921935605] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.36m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789016.121810179] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.36m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789017.122074843] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.36m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789018.122178583] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.35m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789019.321995251] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.34m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789020.322103873] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.33m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789021.522285826] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.32m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789022.721931313] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.31m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789023.722313911] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.30m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789024.921993305] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.29m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789025.921856127] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.29m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789027.122362813] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.29m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789028.122105436] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.28m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789029.321933140] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.28m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789030.521998088] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.28m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789031.721761121] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.27m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789032.721991080] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.26m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789033.722026413] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.26m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789034.722073037] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.25m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789035.921685926] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.25m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789036.921806567] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.24m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789037.922243849] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.24m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789039.122058917] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.23m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789040.121732916] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.22m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789041.322022622] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.22m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789042.522045117] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.21m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789043.721830881] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.21m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789044.721995051] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.20m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789045.722122811] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.20m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789046.922016064] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.19m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789048.121907422] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.18m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789049.322123488] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.17m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789050.522187884] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.16m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789051.721947294] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789052.721938076] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789053.922134515] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789055.122132801] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789056.322116122] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.11m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789057.321934520] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.10m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789058.521545153] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.09m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789059.521792442] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.08m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789060.521934792] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.07m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789061.521997583] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.07m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789062.521887564] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.06m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789063.721733048] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.05m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789064.722001985] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.04m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789065.921600195] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789066.921906515] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789067.922044758] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789069.122007873] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789070.122293462] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.00m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789071.321658631] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.99m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789072.322066922] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.99m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789073.521937954] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.98m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789074.721985569] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.96m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789075.922436709] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789076.921977899] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.94m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789078.121953120] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.93m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789079.122197456] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.92m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789080.321825681] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.91m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789081.321988352] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.90m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789082.522034565] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.89m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789083.721987957] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.88m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789084.921861498] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.87m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789085.922093406] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.86m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789087.122041697] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.86m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789088.122201233] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.85m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789089.322232622] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.84m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789090.322071872] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789091.521873655] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789092.521673080] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789093.522168806] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.81m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789094.522036312] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.80m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789095.522574511] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.79m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789096.721850184] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.78m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789097.722209993] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.78m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789098.722211223] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.77m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789099.922004264] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789101.121949899] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789102.321893093] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789103.521783852] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789104.721976065] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789105.722432156] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789106.921881168] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789108.122094190] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789109.322049692] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789110.522034486] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789111.522058404] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789112.721868700] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789113.722022891] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789114.921821512] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789115.921933981] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789116.922158180] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.75m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789117.922005228] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.75m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789119.121927487] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.74m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789120.322221974] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.73m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789121.521930189] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789122.522100511] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789123.521940377] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789124.721950507] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789125.721880696] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789126.721840428] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789127.722188673] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789128.922449160] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789129.922259232] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789130.923388848] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.69m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789132.122266478] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.69m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789133.122614121] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.69m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789134.321619329] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.69m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789135.322077141] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789136.521974753] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789137.721845769] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789138.722152791] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789139.921749575] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789140.922375808] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789142.122487560] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789143.321830996] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789144.522044259] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789145.522512366] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789146.722081305] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.69m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789147.921940581] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.69m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789149.122000688] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789150.322175789] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789151.521957607] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789152.521638268] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789153.522133543] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789154.721897290] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789155.722007064] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789156.721739308] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789157.921866767] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789158.922090447] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789160.121995003] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789161.122395623] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789162.321938407] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789163.321749515] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789164.321934846] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789165.322020243] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789166.322490421] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789167.322125501] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789168.525303670] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789169.721916181] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789170.722048244] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789171.922067083] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789173.121919454] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789174.122037504] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789175.121913982] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789176.122047413] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.73m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789177.322539947] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.73m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789178.521962902] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.73m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789179.522342123] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.73m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789180.721918340] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.74m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789181.722578630] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.74m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789182.922007247] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.74m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789183.922335887] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.74m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789185.122043127] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.74m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789186.321725076] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.75m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789187.322415819] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.75m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789188.521923347] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789189.721736105] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789190.921691060] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.77m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789191.922096666] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.77m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789193.122102081] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.78m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789194.322392153] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.79m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789195.522079836] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.80m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789196.522259394] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.80m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789197.522194383] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.81m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789198.722304967] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.81m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789199.921869026] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789200.922155110] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789202.122343225] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.84m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789203.322304950] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.85m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789204.522099906] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.86m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789205.522566733] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.87m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789206.721819580] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.88m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789207.921860037] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.89m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789209.121990724] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.90m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789210.122174496] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.91m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789211.322027059] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.92m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789212.322333403] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.92m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789213.521826848] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.93m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789214.522330264] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.94m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789215.722501150] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.94m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789216.722046883] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.94m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789217.922229699] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789219.121895070] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789220.322056180] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789221.521999059] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789222.522048223] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789223.522256662] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789224.721938402] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789225.722017157] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789226.722106355] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789227.922231262] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789229.122048449] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.95m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789230.324659033] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.96m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789231.521948531] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.96m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789232.722041688] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.97m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789233.722009618] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.98m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789234.722352445] [gpsrobot_navigation_align_preview]: OFF_ROUTE 15.99m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789235.922175332] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.00m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789237.121724055] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.00m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789238.122455815] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789239.322500763] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789240.321902712] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.01m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789241.322149904] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789242.521981861] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789243.722197201] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.02m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789244.921887571] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789245.922142071] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789247.122219756] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.03m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789248.321959277] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.04m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789249.322157094] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.04m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789250.521809704] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.04m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789251.522081718] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.05m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789252.722103503] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.05m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789253.724366315] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.06m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789254.922237202] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.07m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789256.122124014] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.08m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789257.122145947] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.08m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789258.322872594] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.09m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789259.522126821] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.10m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789260.522097185] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.10m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789261.722058142] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.11m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789262.922195304] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.12m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789264.121670517] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.14m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789265.322089117] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.15m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789266.322555295] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.16m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789267.521886406] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.17m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789268.721908291] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.19m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789269.921988574] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.20m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789271.121983814] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.20m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789272.122175736] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.21m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789273.322314764] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.22m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789274.521916005] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.23m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789275.722023508] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.24m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789276.722437918] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.25m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789277.722309536] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.25m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789278.922048763] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.26m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789279.922193179] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.27m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789281.122153151] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.28m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789282.122467469] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.29m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789283.321891608] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.30m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789284.521968174] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.31m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789285.522319147] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.32m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789286.721979894] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.33m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789287.722093754] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.34m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789288.922102071] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.35m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789290.122206635] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.36m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789291.122182690] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.37m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789292.322304276] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.38m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789293.522064267] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.39m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789294.721812757] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.40m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789295.722289064] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.40m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789296.922229486] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.41m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789298.122235101] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789299.321914750] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.42m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789300.522057112] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789301.522185932] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.43m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789302.721863176] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.44m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789303.722574260] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.45m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789304.921932149] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789306.121822162] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.46m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789307.122004040] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.47m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789308.321760127] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789309.322021947] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.48m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789310.522013148] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.49m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789311.721603374] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.50m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789312.722181206] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.50m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789313.722094292] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.51m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789314.921941838] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.52m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789315.922038128] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.52m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789316.922183507] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.53m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789318.122024263] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.53m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789319.322354085] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.54m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789320.522485925] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.55m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789321.722093169] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.56m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789322.922356810] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.57m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789324.122057836] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789325.122068828] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789326.321920271] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.59m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789327.321773309] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789328.322196138] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789329.521829436] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789330.522220507] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.61m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789331.722296598] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789332.722252034] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789333.921957481] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.63m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789334.922200988] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.63m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789335.921914772] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.63m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789337.121848574] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.64m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789338.322042210] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.64m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789339.522107444] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.65m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789340.722036121] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.66m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789341.721916796] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.66m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789342.922067563] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.67m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789343.922147822] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.67m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789345.122241230] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789346.122296757] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.68m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789347.122230781] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.69m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789348.322291575] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.69m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789349.521903929] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789350.522050775] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789351.722707254] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.70m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789352.921874154] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789354.121835258] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.71m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789355.122211799] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789356.322405110] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.72m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789357.322080976] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.73m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789358.521992499] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.73m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789359.522432060] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.74m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789360.721774945] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.74m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789361.722272823] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.75m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789362.922235328] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.75m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789363.921644785] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789365.121984536] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.77m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789366.321878037] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.78m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789367.521993113] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.79m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789368.721911530] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.80m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789369.922119295] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.80m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789371.122090916] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.81m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789372.325258362] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789373.523831100] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789374.722149101] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789375.722147339] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789376.722134067] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789377.922024029] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789378.922011202] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789379.921699620] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789381.122168092] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789382.322000940] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789383.322098602] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789384.522129218] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789385.721875348] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789386.721911314] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789387.921937550] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789388.921831677] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789390.122257246] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789391.122134178] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789392.122035156] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789393.321981580] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789394.522187923] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789395.722027770] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789396.921457312] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789397.922513883] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789398.922356483] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789400.122136971] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789401.122255445] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789402.321838955] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789403.322516802] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789404.522023282] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789405.722000555] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789406.921941345] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789407.922306127] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789408.922395816] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789410.122226073] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789411.322490939] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789412.322161202] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789413.522034198] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789414.721599704] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789415.724123006] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789416.922922025] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789418.122197223] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.83m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789419.322179296] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789420.522129096] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789421.522274997] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789422.721629480] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789423.722104140] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.82m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789424.722384251] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.81m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789425.922167025] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.81m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789426.922194403] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.81m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789428.122121452] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.80m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789429.122507281] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.80m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789430.323391064] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.80m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789431.521471752] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.79m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789432.521779063] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.78m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789433.522206310] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.78m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789434.721769235] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.77m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789435.721617071] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789436.722211502] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.76m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789437.922089291] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.75m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789438.922166912] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.74m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789440.122043124] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.73m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789441.323513132] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.62m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789442.522117778] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.60m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789443.721858191] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789444.722189620] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789445.722030971] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.57m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789446.922192368] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.56m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789448.121933640] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.57m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789449.321989230] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789450.522029569] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789451.522405262] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789452.722026590] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789453.921822812] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789455.121881227] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789456.122282353] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789457.124220220] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.58m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789458.324811323] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.57m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789459.522146181] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.57m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789460.722447227] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.56m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789461.722059983] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.56m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION
+[INFO] [1796789462.722634766] [gpsrobot_navigation_align_preview]: OFF_ROUTE 16.55m | hypothetical v=0.000 w=0.000 | NOT FOR MOTION

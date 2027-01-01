@@ -1,0 +1,14 @@
+[INFO] [1798451800.366533269] [gpsrobot_wheel_odom_v3]: Wheel odom: ESP32 STATE -> /gpsrobot/real/wheel_odom; no motor commands or TF
+[INFO] [1798451805.212807971] [gpsrobot_wheel_odom_v3]: count1=-33868, count2=-34153, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798451810.412594835] [gpsrobot_wheel_odom_v3]: count1=-33868, count2=-34153, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798451815.712362986] [gpsrobot_wheel_odom_v3]: count1=-33868, count2=-34153, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798451820.914920121] [gpsrobot_wheel_odom_v3]: count1=-33868, count2=-34153, x=0.000 m, y=0.000 m, yaw=0.0 deg
+[INFO] [1798451826.115975333] [gpsrobot_wheel_odom_v3]: count1=-33868, count2=-34151, x=-0.001 m, y=0.000 m, yaw=-0.2 deg
+[INFO] [1798451831.213261032] [gpsrobot_wheel_odom_v3]: count1=-33865, count2=-34139, x=-0.005 m, y=0.000 m, yaw=-1.0 deg
+[INFO] [1798451836.414732783] [gpsrobot_wheel_odom_v3]: count1=-33865, count2=-34139, x=-0.005 m, y=0.000 m, yaw=-1.0 deg
+[INFO] [1798451841.914535694] [gpsrobot_wheel_odom_v3]: count1=-33865, count2=-34139, x=-0.005 m, y=0.000 m, yaw=-1.0 deg
+[INFO] [1798451847.314608668] [gpsrobot_wheel_odom_v3]: count1=-33865, count2=-34139, x=-0.005 m, y=0.000 m, yaw=-1.0 deg
+[INFO] [1798451852.614638615] [gpsrobot_wheel_odom_v3]: count1=-33865, count2=-34139, x=-0.005 m, y=0.000 m, yaw=-1.0 deg
+[INFO] [1798451857.814919716] [gpsrobot_wheel_odom_v3]: count1=-34135, count2=-34403, x=0.154 m, y=-0.004 m, yaw=-1.5 deg
+[INFO] [1798451863.215238160] [gpsrobot_wheel_odom_v3]: count1=-35004, count2=-35296, x=0.680 m, y=-0.007 m, yaw=0.4 deg
+[INFO] [1798451868.514135424] [gpsrobot_wheel_odom_v3]: count1=-36194, count2=-36489, x=1.390 m, y=-0.005 m, yaw=0.4 deg

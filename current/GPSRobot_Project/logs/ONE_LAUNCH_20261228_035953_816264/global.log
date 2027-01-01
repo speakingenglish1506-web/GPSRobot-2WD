@@ -1,0 +1,2 @@
+[ERROR] [1798448439.404762605] [gpsrobot_ekf_global_v3]: Failed to meet update rate! Took 0.12927105799999999425seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[INFO] [1798448728.444741902] [rclcpp]: signal_handler(SIGINT/SIGTERM)

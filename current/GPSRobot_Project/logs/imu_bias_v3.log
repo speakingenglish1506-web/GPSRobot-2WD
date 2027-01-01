@@ -1,0 +1,77 @@
+[INFO] [1798359049.186979556] [gpsrobot_imu_bias_v3]: IMU BIAS V3: waiting for stationary calibration
+[INFO] [1798359069.370620535] [gpsrobot_imu_bias_v3]: BIAS=0.008919 deg/s | STD=0.023606 deg/s
+[INFO] [1798359083.421221027] [gpsrobot_imu_bias_v3]: BIAS=0.008789 deg/s | STD=0.022008 deg/s
+[INFO] [1798359097.521645085] [gpsrobot_imu_bias_v3]: BIAS=0.008083 deg/s | STD=0.020897 deg/s
+[INFO] [1798359111.620560359] [gpsrobot_imu_bias_v3]: BIAS=0.007490 deg/s | STD=0.018338 deg/s
+[INFO] [1798359125.670652152] [gpsrobot_imu_bias_v3]: BIAS=0.007000 deg/s | STD=0.042781 deg/s
+[INFO] [1798359139.770871608] [gpsrobot_imu_bias_v3]: BIAS=0.007998 deg/s | STD=0.021915 deg/s
+[INFO] [1798359153.823048229] [gpsrobot_imu_bias_v3]: BIAS=0.008016 deg/s | STD=0.019626 deg/s
+[INFO] [1798359167.921595081] [gpsrobot_imu_bias_v3]: BIAS=0.008979 deg/s | STD=0.026488 deg/s
+[INFO] [1798359182.023128697] [gpsrobot_imu_bias_v3]: BIAS=0.009282 deg/s | STD=0.021235 deg/s
+[INFO] [1798359196.122152942] [gpsrobot_imu_bias_v3]: BIAS=0.011248 deg/s | STD=0.075829 deg/s
+[INFO] [1798359210.172764070] [gpsrobot_imu_bias_v3]: BIAS=0.010782 deg/s | STD=0.039209 deg/s
+[INFO] [1798359224.272287736] [gpsrobot_imu_bias_v3]: BIAS=0.010416 deg/s | STD=0.018392 deg/s
+[INFO] [1798359238.369964459] [gpsrobot_imu_bias_v3]: BIAS=0.010151 deg/s | STD=0.021218 deg/s
+[INFO] [1798359252.422255403] [gpsrobot_imu_bias_v3]: BIAS=0.010509 deg/s | STD=0.024272 deg/s
+[INFO] [1798359266.520645815] [gpsrobot_imu_bias_v3]: BIAS=0.009382 deg/s | STD=0.023346 deg/s
+[INFO] [1798359280.570771488] [gpsrobot_imu_bias_v3]: BIAS=0.009618 deg/s | STD=0.019060 deg/s
+[INFO] [1798359321.970218963] [gpsrobot_imu_bias_v3]: BIAS=0.011048 deg/s | STD=0.144668 deg/s
+[INFO] [1798359336.070654264] [gpsrobot_imu_bias_v3]: BIAS=0.009650 deg/s | STD=0.038862 deg/s
+[INFO] [1798359354.420107983] [gpsrobot_imu_bias_v3]: BIAS=0.007543 deg/s | STD=0.056570 deg/s
+[INFO] [1798359368.471442172] [gpsrobot_imu_bias_v3]: BIAS=0.008415 deg/s | STD=0.043097 deg/s
+[INFO] [1798359457.774439747] [gpsrobot_imu_bias_v3]: BIAS=0.007477 deg/s | STD=0.049302 deg/s
+[INFO] [1798359471.870185054] [gpsrobot_imu_bias_v3]: BIAS=0.010325 deg/s | STD=0.078070 deg/s
+[INFO] [1798359485.923277308] [gpsrobot_imu_bias_v3]: BIAS=0.010780 deg/s | STD=0.031984 deg/s
+[INFO] [1798359499.972338845] [gpsrobot_imu_bias_v3]: BIAS=0.011409 deg/s | STD=0.033776 deg/s
+[INFO] [1798359514.021279969] [gpsrobot_imu_bias_v3]: BIAS=0.012920 deg/s | STD=0.050380 deg/s
+[INFO] [1798359528.122968295] [gpsrobot_imu_bias_v3]: BIAS=0.011697 deg/s | STD=0.021000 deg/s
+[INFO] [1798359542.172494443] [gpsrobot_imu_bias_v3]: BIAS=0.010035 deg/s | STD=0.023383 deg/s
+[INFO] [1798359556.272265523] [gpsrobot_imu_bias_v3]: BIAS=0.010599 deg/s | STD=0.024544 deg/s
+[INFO] [1798359575.674009813] [gpsrobot_imu_bias_v3]: BIAS=0.009809 deg/s | STD=0.060970 deg/s
+[INFO] [1798360035.572611557] [gpsrobot_imu_bias_v3]: BIAS=0.006927 deg/s | STD=0.044519 deg/s
+[INFO] [1798360110.072550932] [gpsrobot_imu_bias_v3]: BIAS=0.001453 deg/s | STD=0.029245 deg/s
+[INFO] [1798360177.673233367] [gpsrobot_imu_bias_v3]: BIAS=-0.001688 deg/s | STD=0.047116 deg/s
+[INFO] [1798360191.771649220] [gpsrobot_imu_bias_v3]: BIAS=-0.001116 deg/s | STD=0.188739 deg/s
+[INFO] [1798360222.072142106] [gpsrobot_imu_bias_v3]: BIAS=-0.004548 deg/s | STD=0.031425 deg/s
+[INFO] [1798360236.122463319] [gpsrobot_imu_bias_v3]: BIAS=-0.006703 deg/s | STD=0.077040 deg/s
+[INFO] [1798360572.320043349] [gpsrobot_imu_bias_v3]: BIAS=-0.007361 deg/s | STD=0.156192 deg/s
+[INFO] [1798360608.823068966] [gpsrobot_imu_bias_v3]: BIAS=-0.010256 deg/s | STD=0.083630 deg/s
+[INFO] [1798360628.119703799] [gpsrobot_imu_bias_v3]: BIAS=-0.011209 deg/s | STD=0.162982 deg/s
+[INFO] [1798360642.170194392] [gpsrobot_imu_bias_v3]: BIAS=-0.012762 deg/s | STD=0.069867 deg/s
+[INFO] [1798360656.220592286] [gpsrobot_imu_bias_v3]: BIAS=-0.013498 deg/s | STD=0.050946 deg/s
+[INFO] [1798360676.921556070] [gpsrobot_imu_bias_v3]: BIAS=-0.012835 deg/s | STD=0.166899 deg/s
+[INFO] [1798360691.020730483] [gpsrobot_imu_bias_v3]: BIAS=-0.008984 deg/s | STD=0.137015 deg/s
+[INFO] [1798360705.072090134] [gpsrobot_imu_bias_v3]: BIAS=-0.010805 deg/s | STD=0.066290 deg/s
+[INFO] [1798360719.123009669] [gpsrobot_imu_bias_v3]: BIAS=-0.011348 deg/s | STD=0.052906 deg/s
+[INFO] [1798360733.171214649] [gpsrobot_imu_bias_v3]: BIAS=-0.012535 deg/s | STD=0.037823 deg/s
+[INFO] [1798360747.222879684] [gpsrobot_imu_bias_v3]: BIAS=-0.013852 deg/s | STD=0.025091 deg/s
+[INFO] [1798360761.323471405] [gpsrobot_imu_bias_v3]: BIAS=-0.015246 deg/s | STD=0.022782 deg/s
+[INFO] [1798360775.373028630] [gpsrobot_imu_bias_v3]: BIAS=-0.015860 deg/s | STD=0.017949 deg/s
+[INFO] [1798360789.470277103] [gpsrobot_imu_bias_v3]: BIAS=-0.016483 deg/s | STD=0.053215 deg/s
+[INFO] [1798360818.870626939] [gpsrobot_imu_bias_v3]: BIAS=-0.018881 deg/s | STD=0.054525 deg/s
+[INFO] [1798360832.920861138] [gpsrobot_imu_bias_v3]: BIAS=-0.018440 deg/s | STD=0.061883 deg/s
+[INFO] [1798360846.972367288] [gpsrobot_imu_bias_v3]: BIAS=-0.017189 deg/s | STD=0.031770 deg/s
+[INFO] [1798360861.023444184] [gpsrobot_imu_bias_v3]: BIAS=-0.017080 deg/s | STD=0.028158 deg/s
+[INFO] [1798360875.121118621] [gpsrobot_imu_bias_v3]: BIAS=-0.018468 deg/s | STD=0.025340 deg/s
+[INFO] [1798360889.172435162] [gpsrobot_imu_bias_v3]: BIAS=-0.019462 deg/s | STD=0.032885 deg/s
+[INFO] [1798360903.222528448] [gpsrobot_imu_bias_v3]: BIAS=-0.019015 deg/s | STD=0.019516 deg/s
+[INFO] [1798360917.272260020] [gpsrobot_imu_bias_v3]: BIAS=-0.019347 deg/s | STD=0.025134 deg/s
+[INFO] [1798360933.072936175] [gpsrobot_imu_bias_v3]: BIAS=-0.015697 deg/s | STD=0.103322 deg/s
+Traceback (most recent call last):
+  File "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_bias_v3.py", line 165, in <module>
+    main()
+  File "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_bias_v3.py", line 155, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

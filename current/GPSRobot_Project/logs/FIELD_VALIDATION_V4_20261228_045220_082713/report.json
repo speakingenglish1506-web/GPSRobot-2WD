@@ -1,0 +1,414 @@
+{
+  "motor_commands_sent": false,
+  "auto_authorized": false,
+  "reference": null,
+  "trials": [
+    {
+      "ground_truth": null,
+      "accuracy_verdict": "PENDING_INDEPENDENT_MEASUREMENT",
+      "status": "INCOMPLETE_ERROR",
+      "start_ready": true,
+      "stationary_before": true,
+      "stationary_after": false,
+      "coverage": {
+        "gps": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.12821260300006543
+        },
+        "imu": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.12821260300006543
+        },
+        "heading": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.12821260300006543
+        },
+        "esp": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.12821260300006543
+        },
+        "guard": {
+          "fraction": 0.0,
+          "longest_gap_s": 1000000000.0
+        },
+        "rpp": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.12821260300006543
+        },
+        "wheel": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.12821260300006543
+        },
+        "local": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.12821260300006543
+        },
+        "global": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.12821260300006543
+        },
+        "corrected": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.12821260300006543
+        },
+        "cmd": {
+          "fraction": 0.9972677595628415,
+          "longest_gap_s": 0.20054474100015796
+        }
+      },
+      "position": {
+        "wheel": {
+          "before": {
+            "x": -0.0005972516992593047,
+            "y": -9.169934013910642e-07,
+            "yaw_rad": 0.003070707649695718,
+            "frame": "odom",
+            "child_frame": "base_link",
+            "scatter_p95_m": 0.0,
+            "native_samples": 10
+          },
+          "after": null,
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        },
+        "local": {
+          "before": {
+            "x": -0.0005749386979994257,
+            "y": -9.529834564625379e-06,
+            "scatter_p95_m": 7.753496800723189e-13,
+            "yaw_rad": 0.011822393845909523,
+            "frame": "odom",
+            "child_frame": "base_link"
+          },
+          "after": null,
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        },
+        "global": {
+          "before": {
+            "x": 16.572386647388434,
+            "y": 0.415565218785749,
+            "scatter_p95_m": 0.109742049007873,
+            "yaw_rad": 0.04982915046594897,
+            "frame": "map",
+            "child_frame": "base_link"
+          },
+          "after": null,
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        },
+        "gps": {
+          "before": {
+            "x": 16.54555887153087,
+            "y": 0.3913164307102477,
+            "scatter_p95_m": 0.11154888836008371
+          },
+          "after": null,
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        }
+      },
+      "orientation": {
+        "imu": {
+          "status": "INCONCLUSIVE_GENERATION_OR_ENDPOINT_GAP"
+        }
+      },
+      "raw_encoder": {
+        "count1": {
+          "before": -22988.0,
+          "after": null,
+          "signed_delta": null
+        },
+        "count2": {
+          "before": -22996.0,
+          "after": null,
+          "signed_delta": null
+        }
+      },
+      "motion_diagnostics": {
+        "heading_doppler_abs_error_p95_deg": null,
+        "command_gyro_rate_abs_error_p95_rad_s": 0.09269188012296566,
+        "command_wheel_speed_abs_error_p95_mps": 0.09672102817061182,
+        "wheel_gyro_yaw_rate_abs_error_p95_rad_s": 0.07236719448157586,
+        "wheel_gnss_speed_abs_error_p95_mps": null,
+        "samples_cmd_wheel": 629,
+        "samples_wheel_gyro": 525,
+        "samples_doppler_qualified": 0,
+        "diagnostic_hints": [],
+        "note": "Provisional screening thresholds; transients and sample age can also cause discrepancies. No STOP decision.",
+        "timing_limit": "Asynchronous snapshots; native wheel speeds describe a preceding STATE interval. Disagreement hints are not measured transient control error. Confirm against native timing and independent measurement."
+      },
+      "record_window_monotonic_s": [
+        7993.737758341,
+        8070.311253285
+      ],
+      "motion_samples": 642,
+      "native_streams": {
+        "esp": {
+          "ok": true,
+          "native_samples": 73,
+          "max_native_gap_s": 1.1031127599999309,
+          "median_native_interval_s": 1.098817621500075
+        },
+        "wheel": {
+          "ok": true,
+          "native_samples": 73,
+          "max_native_gap_s": 1.1019645890000902,
+          "median_native_interval_s": 1.0985781084996233
+        }
+      },
+      "native_encoder_distance": {
+        "status": "INCONCLUSIVE_ENDPOINT_OR_NATIVE_GAP"
+      },
+      "wheel_signed_travel_m": null,
+      "wheel_path_length_estimate_m": null,
+      "heading_v6": {
+        "any_aligned": false,
+        "any_position_crosschecked": false,
+        "any_independently_verified": false,
+        "last": {
+          "valid": false,
+          "aligned": false,
+          "generation": 1,
+          "independently_verified": false,
+          "position_crosschecked": false,
+          "verification_method": "HELD_OUT_GNSS_POSITION_SAME_RECEIVER",
+          "reason": "WAIT_GNSS_WHEEL_QUALITY",
+          "preview_only": true,
+          "heading_sent_to_global_ekf": false,
+          "sync_blocker": "DOPPLER_SIGMA_HIGH",
+          "sync": {
+            "version": "NATIVE_INTERVAL_SYNC_V7",
+            "mode": "RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND",
+            "reason": "DOPPLER_SIGMA_HIGH",
+            "native_wheel_interval_s": 1.0998374290002175,
+            "historical_processing_delay_s": 0.2745951349997995,
+            "imu_gnss_skew_s": 0.01942420600062178,
+            "last_matched_gnss_epoch": 1482486910.5,
+            "counts": {
+              "gps_fresh_epochs": 1685,
+              "closed_wheel_intervals": 157,
+              "matched_epochs": 1647
+            },
+            "rejects": {
+              "IMU_STALE_OR_INVALID": 5,
+              "GNSS_STALE_OR_BACKLOG": 4,
+              "WAIT_FRESH_IMU": 3,
+              "IMU_INVALID": 10,
+              "GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL": 19,
+              "GNSS_SPEED_LOW": 1623,
+              "DOPPLER_SIGMA_HIGH": 24
+            }
+          },
+          "_rx_mono_s": 8070.285818804
+        },
+        "verification_events": []
+      },
+      "guard_events": [],
+      "movement_detected_by_sensors": false,
+      "trial_number": 1,
+      "gnss_pre_screen": {
+        "eligible": false,
+        "reason": "QUALITY_OR_TEST_LENGTH",
+        "epochs": 203,
+        "scatter_p95_m": 0.41717186307283616,
+        "reported_radial_sigma_p95_m": 2.4814283447278442,
+        "estimated_held_out_baseline_m": 71.3191939422222,
+        "estimated_total_straight_m": 74.3191939422222,
+        "note": "Heuristic only; no absolute GNSS accuracy certificate."
+      }
+    }
+  ],
+  "status": "STOPPED_WITH_ERROR",
+  "scope": "Manual ground-truth relative tests. Absolute position needs independently surveyed coordinates. Angle differences are endpoint orientation modulo 360 degrees, not a full turn-count test.",
+  "provisional_encoder_config": {
+    "counts_per_rev_left": 1052.0146599321022,
+    "counts_per_rev_right": 1054.527934054974,
+    "wheel_track": 0.389
+  },
+  "enu_origin": {
+    "lat": 18.759331951794117,
+    "lon": 105.69490335626006
+  },
+  "version": 4,
+  "launch_logs": "/home/nguyendang/GPSRobot_Project/logs/ONE_LAUNCH_20261228_045145_396415",
+  "ground_truth": "Not requested from terminal; independent measurement supplied later",
+  "latest_preflight": {
+    "sample": {
+      "t": 7925.011271112,
+      "phase": "idle",
+      "rpp": {
+        "mode": "REAL_PREVIEW",
+        "motor_enabled": false,
+        "state": "HEADING_NOT_ALIGNED",
+        "route_ready": false,
+        "route_digest": null,
+        "sample_monotonic_s": 7924.992843939,
+        "preview_v": 0.0,
+        "preview_w": 0.0,
+        "controller": "RPP_V2_STATEFUL_V4",
+        "rearm_required": false,
+        "corner_index": 0,
+        "corners_total": 0,
+        "remaining_m": null,
+        "deviation_m": null,
+        "_rx_mono_s": 7924.993538239
+      },
+      "local": {
+        "_stamp_age_at_rx_s": 0.014754115,
+        "x": 0.0,
+        "y": 0.0,
+        "yaw_rad": 0.00041959759655574297,
+        "vx": 0.0,
+        "vy": 0.0,
+        "wz": 0.004351912538808956,
+        "frame": "odom",
+        "child_frame": "base_link",
+        "_rx_mono_s": 7924.988140082
+      },
+      "heading": {
+        "valid": false,
+        "aligned": false,
+        "generation": 1,
+        "independently_verified": false,
+        "position_crosschecked": false,
+        "verification_method": "HELD_OUT_GNSS_POSITION_SAME_RECEIVER",
+        "reason": "WAIT_GNSS_WHEEL_QUALITY",
+        "preview_only": true,
+        "heading_sent_to_global_ekf": false,
+        "sync_blocker": "GNSS_SPEED_LOW",
+        "sync": {
+          "version": "NATIVE_INTERVAL_SYNC_V7",
+          "mode": "RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND",
+          "reason": "GNSS_SPEED_LOW",
+          "native_wheel_interval_s": 1.0999367520007581,
+          "historical_processing_delay_s": 0.27476836099958746,
+          "imu_gnss_skew_s": 0.0016592370002399548,
+          "last_matched_gnss_epoch": 1482486765.0,
+          "counts": {
+            "gps_fresh_epochs": 231,
+            "closed_wheel_intervals": 20,
+            "matched_epochs": 192
+          },
+          "rejects": {
+            "IMU_STALE_OR_INVALID": 5,
+            "GNSS_STALE_OR_BACKLOG": 4,
+            "WAIT_FRESH_IMU": 3,
+            "IMU_INVALID": 10,
+            "GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL": 19,
+            "GNSS_SPEED_LOW": 192
+          }
+        },
+        "_rx_mono_s": 7924.985817473
+      },
+      "corrected": {
+        "wz": 0.004376910746458407,
+        "_rx_mono_s": 7924.962993778
+      },
+      "esp": {
+        "mode": 0.0,
+        "count1": -22990.0,
+        "count2": -22996.0,
+        "rpm1": 0.0,
+        "rpm2": 0.0,
+        "pwm1": 0.0,
+        "pwm2": 0.0,
+        "_rx_mono_s": 7924.973430179
+      },
+      "global": {
+        "_stamp_age_at_rx_s": 0.072754906,
+        "x": 16.637491428975434,
+        "y": 0.40915510138182326,
+        "yaw_rad": 0.0010044118298488949,
+        "vx": -0.00010667815644628359,
+        "vy": -4.2317550228356416e-05,
+        "wz": 0.004077942927759642,
+        "frame": "map",
+        "child_frame": "base_link",
+        "_rx_mono_s": 7924.93805864
+      },
+      "cmd": {
+        "vx": 0.0,
+        "wz": 0.0,
+        "_rx_mono_s": 7925.002287942
+      },
+      "imu": {
+        "valid": true,
+        "generation": 1,
+        "sample_monotonic_s": 7924.966221241,
+        "sample_age_s": 0.04352685899993958,
+        "yaw_relative_rad": -0.006004526245320308,
+        "yaw_relative_deg": -0.3440340118323884,
+        "yaw_rate_rad_s": -0.0012131044468560973,
+        "hold": false,
+        "absolute_verified": false,
+        "_rx_mono_s": 7925.011189309
+      },
+      "gps": {
+        "valid": true,
+        "reason": "ENU_PREVIEW",
+        "bad": 0,
+        "x": 16.61713953300434,
+        "y": 0.3969118336267208,
+        "sigma_e": 2.1829,
+        "sigma_n": 1.2129,
+        "speed": 0.0034,
+        "course_deg": 344.734051,
+        "doppler_sd": 0.0173,
+        "gnss_epoch_s": 1482486766.0,
+        "sample_monotonic_s": 7924.810389564,
+        "doppler_valid": true,
+        "course_enu_rad": 1.8372374002864318,
+        "absolute_heading_verified": false,
+        "transport_version": "GNSS_FRESHNESS_V1",
+        "epoch_ready": true,
+        "epoch_lag_growth_s": 0.00027823448181152344,
+        "rx_bytes_total": 170145,
+        "rx_bestnav_frames_total": 290,
+        "rx_discarded_old_frames_total": 2,
+        "_rx_mono_s": 7924.812510045
+      },
+      "wheel": {
+        "_stamp_age_at_rx_s": 0.001435237,
+        "x": 0.0,
+        "y": 0.0,
+        "yaw_rad": 0.0,
+        "vx": -0.0,
+        "vy": 0.0,
+        "wz": 0.0,
+        "frame": "odom",
+        "child_frame": "base_link",
+        "_rx_mono_s": 7924.974811355
+      }
+    },
+    "imu_valid": true,
+    "physical_stop_evidence": true,
+    "corrected_imu_available": true,
+    "stationary_window_s": 6.9093012630000885
+  },
+  "publisher_counts": {
+    "gps": 1,
+    "imu": 1,
+    "heading": 1,
+    "esp": 1,
+    "guard": 1,
+    "rpp": 1,
+    "wheel": 1,
+    "local": 1,
+    "global": 1,
+    "corrected": 1,
+    "cmd": 1
+  },
+  "gnss_stationary_screen": {
+    "eligible": false,
+    "reason": "INSUFFICIENT_VALID_GNSS"
+  },
+  "error": "RuntimeError: Child exited during field test: ground",
+  "failure_logs": {
+    "ground": "[esp32-serial-3] Traceback (most recent call last):\n[esp32-serial-3]   File \"/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py\", line 292, in <module>\n[esp32-serial-3]     main()\n[esp32-serial-3]   File \"/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py\", line 277, in main\n[esp32-serial-3]     rclpy.spin(node)\n[esp32-serial-3]   File \"/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py\", line 247, in spin\n[esp32-serial-3]     executor.spin_once()\n[esp32-serial-3]   File \"/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py\", line 926, in spin_once\n[esp32-serial-3]     self._spin_once_impl(timeout_sec)\n[esp32-serial-3]   File \"/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py\", line 918, in _spin_once_impl\n[esp32-serial-3]     raise handler.exception()\n[esp32-serial-3]   File \"/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py\", line 286, in _execute_coroutine_step\n[esp32-serial-3]     result = coro.send(None)\n[esp32-serial-3]              ^^^^^^^^^^^^^^^\n[esp32-serial-3]   File \"/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py\", line 592, in handler\n[esp32-serial-3]     await call_coroutine()\n[esp32-serial-3]   File \"/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py\", line 454, in _execute\n[esp32-serial-3]     await await_or_execute(tmr.callback)\n[esp32-serial-3]   File \"/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py\", line 115, in await_or_execute\n[esp32-serial-3]     return callback(*args)\n[esp32-serial-3]            ^^^^^^^^^^^^^^^\n[esp32-serial-3]   File \"/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py\", line 218, in on_timer\n[esp32-serial-3]     self.receive()\n[esp32-serial-3]   File \"/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py\", line 173, in receive\n[esp32-serial-3]     size = min(self.esp.in_waiting, 1024)\n[esp32-serial-3]                ^^^^^^^^^^^^^^^^^^^\n[esp32-serial-3]   File \"/usr/lib/python3/dist-packages/serial/serialposix.py\", line 549, in in_waiting\n[esp32-serial-3]     s = fcntl.ioctl(self.fd, TIOCINQ, TIOCM_zero_str)\n[esp32-serial-3]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[esp32-serial-3] OSError: [Errno 5] Input/output error\n[ERROR] [esp32-serial-3]: process has died [pid 48581, exit code 1, cmd '/usr/bin/python3 -u /home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py --ros-args -p port:=/dev/gpsrobot_esp32 -p enable_motors:=true -p manual_stand:=true'].\n[INFO] [webrtc-manual-4]: sending signal 'SIGINT' to process[webrtc-manual-4]\n[INFO] [manual-mode-manager-2]: sending signal 'SIGINT' to process[manual-mode-manager-2]\n[INFO] [camera-c920-1]: sending signal 'SIGINT' to process[camera-c920-1]\n[camera-c920-1] [INFO] [1798451693.141919163] [gpsrobot_camera_node]: CAMERA OK | 640x480 | FPS=17.8\n[webrtc-manual-4] INFO MANUAL GROUND LIVE | STOP | L=+0.000 R=+0.000 m/s | channel closed\n[webrtc-manual-4] INFO WebRTC state: closed\n[INFO] [manual-mode-manager-2]: process has finished cleanly [pid 48580]\n[INFO] [webrtc-manual-4]: process has finished cleanly [pid 48582]\n[INFO] [camera-c920-1]: process has finished cleanly [pid 48579]",
+    "imu_http": "IMU /dev/gpsrobot_imu | 230400 | http://127.0.0.1:8771/ | Ctrl+C de dung",
+    "imu_bridge": "[INFO] [1798451512.084634021] [gpsrobot_imu_ros_bridge]: IMU V2 ROS2 BRIDGE STARTED",
+    "bias": "[INFO] [1798451517.045538870] [gpsrobot_imu_bias_v3]: IMU BIAS V3: waiting for stationary calibration\n[INFO] [1798451537.352392975] [gpsrobot_imu_bias_v3]: BIAS=-0.015929 deg/s | STD=0.101066 deg/s\n[INFO] [1798451551.404997276] [gpsrobot_imu_bias_v3]: BIAS=-0.010903 deg/s | STD=0.182739 deg/s\n[INFO] [1798451565.501920351] [gpsrobot_imu_bias_v3]: BIAS=-0.000764 deg/s | STD=0.154498 deg/s\n[INFO] [1798451586.152164127] [gpsrobot_imu_bias_v3]: BIAS=-0.002349 deg/s | STD=0.082635 deg/s\n[INFO] [1798451600.204336999] [gpsrobot_imu_bias_v3]: BIAS=-0.003386 deg/s | STD=0.037305 deg/s\n[INFO] [1798451614.254893498] [gpsrobot_imu_bias_v3]: BIAS=-0.003799 deg/s | STD=0.029095 deg/s",
+    "recovery": "[INFO] [1798451612.554837767] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451614.554791200] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451616.654759304] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451618.754239314] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451620.755368957] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451622.852777036] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451624.853210434] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451626.855177281] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451628.952934583] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451630.952842423] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451632.953121897] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451634.954598983] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451637.053291051] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451639.053790675] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451641.154772349] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451643.254160559] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451645.353333705] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451647.353355308] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451649.452910198] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451651.453012098] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451653.553925359] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451655.652973637] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451657.654451380] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451659.654521174] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451661.654630261] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451663.754247959] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451665.754329120] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451667.755090533] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451669.854478447] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451671.954228809] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451673.954852900] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451676.054459941] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451678.153829375] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451680.252830159] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451682.255207054] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451684.354480986] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451686.453536958] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451688.454277203] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451690.454306314] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}\n[INFO] [1798451692.553944210] [gpsrobot_imu_recovery_v4]: {\"state\": \"READY_RELATIVE_ONLY\", \"generation\": 1, \"absolute_verified\": false}",
+    "wheel_v3": "[INFO] [1798451516.601874857] [gpsrobot_wheel_odom_v3]: Wheel odom: ESP32 STATE -> /gpsrobot/real/wheel_odom; no motor commands or TF\n[INFO] [1798451521.465680967] [gpsrobot_wheel_odom_v3]: count1=-22990, count2=-22996, x=0.000 m, y=0.000 m, yaw=0.0 deg\n[INFO] [1798451526.766257117] [gpsrobot_wheel_odom_v3]: count1=-22990, count2=-22996, x=0.000 m, y=0.000 m, yaw=0.0 deg\n[INFO] [1798451532.065814304] [gpsrobot_wheel_odom_v3]: count1=-22990, count2=-22996, x=0.000 m, y=0.000 m, yaw=0.0 deg\n[INFO] [1798451537.465909608] [gpsrobot_wheel_odom_v3]: count1=-22990, count2=-22996, x=0.000 m, y=0.000 m, yaw=0.0 deg\n[INFO] [1798451542.866769029] [gpsrobot_wheel_odom_v3]: count1=-22990, count2=-22996, x=0.000 m, y=0.000 m, yaw=0.0 deg\n[INFO] [1798451548.166896225] [gpsrobot_wheel_odom_v3]: count1=-22990, count2=-22996, x=0.000 m, y=0.000 m, yaw=0.0 deg\n[INFO] [1798451553.466720105] [gpsrobot_wheel_odom_v3]: count1=-22990, count2=-22996, x=0.000 m, y=0.000 m, yaw=0.0 deg\n[INFO] [1798451558.665764866] [gpsrobot_wheel_odom_v3]: count1=-22990, count2=-22996, x=0.000 m, y=0.000 m, yaw=0.0 deg\n[INFO] [1798451563.867260312] [gpsrobot_wheel_odom_v3]: count1=-22990, count2=-22996, x=0.000 m, y=0.000 m, yaw=0.0 deg\n[INFO] [1798451569.267691521] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451574.465713499] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451579.765768897] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451584.969199614] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451590.067309374] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451595.366897453] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451600.467052296] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451605.866869603] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451611.265872622] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451616.366777364] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451621.666853544] [gpsrobot_wheel_odom_v3]: count1=-22988, count2=-22996, x=-0.001 m, y=-0.000 m, yaw=0.2 deg\n[INFO] [1798451626.868000414] [gpsrobot_wheel_odom_v3]: count1=-22993, count2=-23002, x=0.003 m, y=0.000 m, yaw=0.3 deg\n[INFO] [1798451632.065906834] [gpsrobot_wheel_odom_v3]: count1=-23667, count2=-23683, x=0.407 m, y=-0.002 m, yaw=0.7 deg\n[INFO] [1798451637.367931956] [gpsrobot_wheel_odom_v3]: count1=-24498, count2=-24540, x=0.910 m, y=-0.006 m, yaw=2.8 deg\n[INFO] [1798451642.866644464] [gpsrobot_wheel_odom_v3]: count1=-25355, count2=-25418, x=1.427 m, y=0.013 m, yaw=4.5 deg\n[INFO] [1798451648.066315167] [gpsrobot_wheel_odom_v3]: count1=-26125, count2=-26215, x=1.893 m, y=0.048 m, yaw=6.7 deg\n[INFO] [1798451653.365404480] [gpsrobot_wheel_odom_v3]: count1=-26754, count2=-26842, x=2.265 m, y=0.096 m, yaw=6.4 deg\n[INFO] [1798451658.567362149] [gpsrobot_wheel_odom_v3]: count1=-27498, count2=-27608, x=2.712 m, y=0.151 m, yaw=8.2 deg\n[INFO] [1798451663.867494841] [gpsrobot_wheel_odom_v3]: count1=-28350, count2=-28467, x=3.218 m, y=0.214 m, yaw=8.6 deg\n[INFO] [1798451669.167219446] [gpsrobot_wheel_odom_v3]: count1=-29199, count2=-29291, x=3.713 m, y=0.278 m, yaw=6.2 deg\n[INFO] [1798451674.567651989] [gpsrobot_wheel_odom_v3]: count1=-30058, count2=-30108, x=4.211 m, y=0.317 m, yaw=2.4 deg\n[INFO] [1798451679.766724578] [gpsrobot_wheel_odom_v3]: count1=-30842, count2=-30950, x=4.694 m, y=0.361 m, yaw=7.3 deg\n[INFO] [1798451685.067382609] [gpsrobot_wheel_odom_v3]: count1=-31662, count2=-31787, x=5.182 m, y=0.440 m, yaw=8.6 deg\n[INFO] [1798451690.367564653] [gpsrobot_wheel_odom_v3]: count1=-32673, count2=-32831, x=5.786 m, y=0.544 m, yaw=11.3 deg",
+    "gnss": "[INFO] [1798451519.256832787] [gpsrobot_gnss_ros_v3]: GNSS V3 started; waiting for valid BESTNAVA\n[INFO] [1798451522.363383149] [gpsrobot_gnss_ros_v3]: ENU x=16.743 y=0.153 sigmaE=2.213 sigmaN=1.250\n[INFO] [1798451527.383191632] [gpsrobot_gnss_ros_v3]: ENU x=16.672 y=0.272 sigmaE=2.234 sigmaN=1.243\n[INFO] [1798451532.440963943] [gpsrobot_gnss_ros_v3]: ENU x=16.651 y=0.388 sigmaE=2.197 sigmaN=1.220\n[INFO] [1798451537.503274699] [gpsrobot_gnss_ros_v3]: ENU x=16.701 y=0.440 sigmaE=2.189 sigmaN=1.224\n[INFO] [1798451542.504936635] [gpsrobot_gnss_ros_v3]: ENU x=16.661 y=0.433 sigmaE=2.219 sigmaN=1.242\n[INFO] [1798451547.605550561] [gpsrobot_gnss_ros_v3]: ENU x=16.623 y=0.401 sigmaE=2.186 sigmaN=1.213\n[INFO] [1798451552.605720492] [gpsrobot_gnss_ros_v3]: ENU x=16.564 y=0.370 sigmaE=2.185 sigmaN=1.222\n[INFO] [1798451557.604156901] [gpsrobot_gnss_ros_v3]: ENU x=16.473 y=0.339 sigmaE=2.203 sigmaN=1.244\n[INFO] [1798451562.703976424] [gpsrobot_gnss_ros_v3]: ENU x=16.400 y=0.342 sigmaE=2.307 sigmaN=1.284\n[INFO] [1798451567.804115420] [gpsrobot_gnss_ros_v3]: ENU x=16.455 y=0.509 sigmaE=2.303 sigmaN=1.214\n[INFO] [1798451572.803282896] [gpsrobot_gnss_ros_v3]: ENU x=16.505 y=0.551 sigmaE=2.312 sigmaN=1.232\n[INFO] [1798451577.803567284] [gpsrobot_gnss_ros_v3]: ENU x=16.609 y=0.684 sigmaE=2.260 sigmaN=1.213\n[INFO] [1798451582.903561535] [gpsrobot_gnss_ros_v3]: ENU x=16.726 y=0.918 sigmaE=2.247 sigmaN=1.207\n[INFO] [1798451588.003288599] [gpsrobot_gnss_ros_v3]: ENU x=16.811 y=1.105 sigmaE=2.134 sigmaN=1.194\n[INFO] [1798451593.005807161] [gpsrobot_gnss_ros_v3]: ENU x=16.791 y=1.138 sigmaE=2.141 sigmaN=1.192\n[INFO] [1798451598.323789840] [gpsrobot_gnss_ros_v3]: ENU x=16.769 y=1.099 sigmaE=2.135 sigmaN=1.191\n[INFO] [1798451603.363875968] [gpsrobot_gnss_ros_v3]: ENU x=16.721 y=0.907 sigmaE=2.101 sigmaN=1.183\n[INFO] [1798451608.384190932] [gpsrobot_gnss_ros_v3]: ENU x=16.644 y=0.748 sigmaE=2.117 sigmaN=1.183\n[INFO] [1798451613.385836203] [gpsrobot_gnss_ros_v3]: ENU x=16.633 y=0.613 sigmaE=2.149 sigmaN=1.193\n[INFO] [1798451618.384767198] [gpsrobot_gnss_ros_v3]: ENU x=16.579 y=0.432 sigmaE=2.034 sigmaN=1.183\n[INFO] [1798451623.402961540] [gpsrobot_gnss_ros_v3]: ENU x=16.514 y=0.370 sigmaE=2.038 sigmaN=1.197\n[INFO] [1798451628.424089672] [gpsrobot_gnss_ros_v3]: ENU x=16.389 y=0.295 sigmaE=2.121 sigmaN=1.261\n[INFO] [1798451633.503252473] [gpsrobot_gnss_ros_v3]: ENU x=16.167 y=-1.115 sigmaE=2.158 sigmaN=1.214\n[INFO] [1798451638.505226125] [gpsrobot_gnss_ros_v3]: ENU x=15.540 y=-1.887 sigmaE=2.101 sigmaN=1.197\n[INFO] [1798451643.602916551] [gpsrobot_gnss_ros_v3]: ENU x=15.498 y=-2.374 sigmaE=2.060 sigmaN=1.159\n[INFO] [1798451648.702845744] [gpsrobot_gnss_ros_v3]: ENU x=15.262 y=-2.754 sigmaE=2.224 sigmaN=1.175\n[INFO] [1798451653.703258665] [gpsrobot_gnss_ros_v3]: ENU x=15.118 y=-3.472 sigmaE=2.133 sigmaN=1.208\n[INFO] [1798451658.804911633] [gpsrobot_gnss_ros_v3]: ENU x=15.250 y=-3.657 sigmaE=2.052 sigmaN=1.204\n[INFO] [1798451663.904680587] [gpsrobot_gnss_ros_v3]: ENU x=15.360 y=-3.894 sigmaE=2.029 sigmaN=1.209\n[INFO] [1798451668.906243797] [gpsrobot_gnss_ros_v3]: ENU x=15.357 y=-4.295 sigmaE=2.106 sigmaN=1.254\n[INFO] [1798451673.904891509] [gpsrobot_gnss_ros_v3]: ENU x=15.442 y=-4.659 sigmaE=2.164 sigmaN=1.244\n[INFO] [1798451678.905806906] [gpsrobot_gnss_ros_v3]: ENU x=15.598 y=-4.875 sigmaE=2.303 sigmaN=1.208\n[INFO] [1798451684.005517275] [gpsrobot_gnss_ros_v3]: ENU x=15.566 y=-5.103 sigmaE=2.275 sigmaN=1.191\n[INFO] [1798451689.324145793] [gpsrobot_gnss_ros_v3]: ENU x=15.733 y=-5.659 sigmaE=2.194 sigmaN=1.222",
+    "heading": "T_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.0000694290001775, \"historical_processing_delay_s\": 0.25400619999982155, \"imu_gnss_skew_s\": 0.008248165000622976, \"last_matched_gnss_epoch\": 1482486873.4, \"counts\": {\"gps_fresh_epochs\": 1315, \"closed_wheel_intervals\": 122, \"matched_epochs\": 1276}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1276}}}\n[INFO] [1798451658.478953773] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.0005617460001304, \"historical_processing_delay_s\": 0.27446909000082087, \"imu_gnss_skew_s\": 0.017471087000558327, \"last_matched_gnss_epoch\": 1482486875.5, \"counts\": {\"gps_fresh_epochs\": 1335, \"closed_wheel_intervals\": 124, \"matched_epochs\": 1297}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1297}}}\n[INFO] [1798451660.578234256] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.1002543490003518, \"historical_processing_delay_s\": 0.2744508079995285, \"imu_gnss_skew_s\": 0.0237074759997995, \"last_matched_gnss_epoch\": 1482486877.6, \"counts\": {\"gps_fresh_epochs\": 1356, \"closed_wheel_intervals\": 126, \"matched_epochs\": 1318}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1318}}}\n[INFO] [1798451662.578924675] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.0977746580010717, \"historical_processing_delay_s\": 0.2742876629999955, \"imu_gnss_skew_s\": 0.018714515000283427, \"last_matched_gnss_epoch\": 1482486879.7, \"counts\": {\"gps_fresh_epochs\": 1376, \"closed_wheel_intervals\": 128, \"matched_epochs\": 1339}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1339}}}\n[INFO] [1798451664.679317309] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.1001338920004855, \"historical_processing_delay_s\": 0.2745550740000908, \"imu_gnss_skew_s\": 0.011377425999853585, \"last_matched_gnss_epoch\": 1482486881.8, \"counts\": {\"gps_fresh_epochs\": 1397, \"closed_wheel_intervals\": 130, \"matched_epochs\": 1360}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1360}}}\n[INFO] [1798451666.778163326] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.0999406450000606, \"historical_processing_delay_s\": 0.27455156900032307, \"imu_gnss_skew_s\": 0.0010265629998684744, \"last_matched_gnss_epoch\": 1482486883.9, \"counts\": {\"gps_fresh_epochs\": 1418, \"closed_wheel_intervals\": 132, \"matched_epochs\": 1381}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1381}}}\n[INFO] [1798451668.778528090] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.100227765999989, \"historical_processing_delay_s\": 0.2745531539994772, \"imu_gnss_skew_s\": 0.00433903500015731, \"last_matched_gnss_epoch\": 1482486886.0, \"counts\": {\"gps_fresh_epochs\": 1438, \"closed_wheel_intervals\": 134, \"matched_epochs\": 1402}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1402}}}\n[INFO] [1798451670.878581084] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.0999569550003798, \"historical_processing_delay_s\": 0.4746271060002982, \"imu_gnss_skew_s\": 0.011007834999873012, \"last_matched_gnss_epoch\": 1482486888.0, \"counts\": {\"gps_fresh_epochs\": 1459, \"closed_wheel_intervals\": 136, \"matched_epochs\": 1422}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1422}}}\n[INFO] [1798451672.979212470] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.100341409000066, \"historical_processing_delay_s\": 0.2346200649999446, \"imu_gnss_skew_s\": 0.022259594999923138, \"last_matched_gnss_epoch\": 1482486890.2, \"counts\": {\"gps_fresh_epochs\": 1480, \"closed_wheel_intervals\": 138, \"matched_epochs\": 1444}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1444}}}\n[INFO] [1798451675.077936694] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.1001958910001122, \"historical_processing_delay_s\": 0.27460233999954653, \"imu_gnss_skew_s\": 0.02501147899965872, \"last_matched_gnss_epoch\": 1482486892.5, \"counts\": {\"gps_fresh_epochs\": 1501, \"closed_wheel_intervals\": 140, \"matched_epochs\": 1467}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1467}}}\n[INFO] [1798451677.078521824] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 0.9997685289999936, \"historical_processing_delay_s\": 0.27447014299923467, \"imu_gnss_skew_s\": 0.01805805700041674, \"last_matched_gnss_epoch\": 1482486894.5, \"counts\": {\"gps_fresh_epochs\": 1521, \"closed_wheel_intervals\": 142, \"matched_epochs\": 1487}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1487}}}\n[INFO] [1798451679.177208985] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 0.9997854440007359, \"historical_processing_delay_s\": 0.27456645399979607, \"imu_gnss_skew_s\": 0.011063719000048877, \"last_matched_gnss_epoch\": 1482486896.6, \"counts\": {\"gps_fresh_epochs\": 1541, \"closed_wheel_intervals\": 144, \"matched_epochs\": 1508}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1508}}}\n[INFO] [1798451681.177433826] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.099857410000368, \"historical_processing_delay_s\": 0.27454702900013217, \"imu_gnss_skew_s\": 0.006052384000213351, \"last_matched_gnss_epoch\": 1482486898.8, \"counts\": {\"gps_fresh_epochs\": 1561, \"closed_wheel_intervals\": 146, \"matched_epochs\": 1530}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1530}}}\n[INFO] [1798451683.178562157] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 0.9990843400000813, \"historical_processing_delay_s\": 0.2745005130000209, \"imu_gnss_skew_s\": 0.00015834700025152415, \"last_matched_gnss_epoch\": 1482486900.9, \"counts\": {\"gps_fresh_epochs\": 1581, \"closed_wheel_intervals\": 148, \"matched_epochs\": 1551}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1551}}}\n[INFO] [1798451685.177789767] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.0000578170001972, \"historical_processing_delay_s\": 0.2744010779997552, \"imu_gnss_skew_s\": 0.0029059929993309197, \"last_matched_gnss_epoch\": 1482486902.0, \"counts\": {\"gps_fresh_epochs\": 1601, \"closed_wheel_intervals\": 150, \"matched_epochs\": 1562}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1562}}}\n[INFO] [1798451687.278640734] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 0.9992436869997618, \"historical_processing_delay_s\": 0.3744244819999949, \"imu_gnss_skew_s\": 0.009731213000122807, \"last_matched_gnss_epoch\": 1482486904.0, \"counts\": {\"gps_fresh_epochs\": 1621, \"closed_wheel_intervals\": 152, \"matched_epochs\": 1582}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1582}}}\n[INFO] [1798451689.378499150] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"GNSS_SPEED_LOW\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"GNSS_SPEED_LOW\", \"native_wheel_interval_s\": 1.100158635000298, \"historical_processing_delay_s\": 0.4746205600004032, \"imu_gnss_skew_s\": 0.014880076000736153, \"last_matched_gnss_epoch\": 1482486906.0, \"counts\": {\"gps_fresh_epochs\": 1643, \"closed_wheel_intervals\": 154, \"matched_epochs\": 1602}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1602}}}\n[INFO] [1798451691.378504450] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"DOPPLER_SIGMA_HIGH\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"DOPPLER_SIGMA_HIGH\", \"native_wheel_interval_s\": 1.0000835250002638, \"historical_processing_delay_s\": 0.2144673339998917, \"imu_gnss_skew_s\": 0.01195323499996448, \"last_matched_gnss_epoch\": 1482486908.2, \"counts\": {\"gps_fresh_epochs\": 1663, \"closed_wheel_intervals\": 155, \"matched_epochs\": 1624}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1617, \"DOPPLER_SIGMA_HIGH\": 7}}}\n[INFO] [1798451693.478210929] [gpsrobot_heading_enu_v6_verify]: {\"valid\": false, \"aligned\": false, \"generation\": 1, \"independently_verified\": false, \"position_crosschecked\": false, \"verification_method\": \"HELD_OUT_GNSS_POSITION_SAME_RECEIVER\", \"reason\": \"WAIT_GNSS_WHEEL_QUALITY\", \"preview_only\": true, \"heading_sent_to_global_ekf\": false, \"sync_blocker\": \"DOPPLER_SIGMA_HIGH\", \"sync\": {\"version\": \"NATIVE_INTERVAL_SYNC_V7\", \"mode\": \"RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND\", \"reason\": \"DOPPLER_SIGMA_HIGH\", \"native_wheel_interval_s\": 1.0998374290002175, \"historical_processing_delay_s\": 0.2745951349997995, \"imu_gnss_skew_s\": 0.01942420600062178, \"last_matched_gnss_epoch\": 1482486910.5, \"counts\": {\"gps_fresh_epochs\": 1685, \"closed_wheel_intervals\": 157, \"matched_epochs\": 1647}, \"rejects\": {\"IMU_STALE_OR_INVALID\": 5, \"GNSS_STALE_OR_BACKLOG\": 4, \"WAIT_FRESH_IMU\": 3, \"IMU_INVALID\": 10, \"GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL\": 19, \"GNSS_SPEED_LOW\": 1623, \"DOPPLER_SIGMA_HIGH\": 24}}}",
+    "local_integrated": ""
+  }
+}

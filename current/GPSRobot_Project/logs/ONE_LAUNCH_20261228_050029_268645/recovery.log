@@ -1,0 +1,4 @@
+[INFO] [1798452042.806912199] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798452044.882030108] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798452046.881932697] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}
+[INFO] [1798452048.982091833] [gpsrobot_imu_recovery_v4]: {"state": "READY_RELATIVE_ONLY", "generation": 1, "absolute_verified": false}

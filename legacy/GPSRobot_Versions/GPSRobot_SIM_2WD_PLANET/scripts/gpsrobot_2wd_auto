@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+# One-command launcher. Launch each interactive process in its own GNOME tab.
+# Does not alter the original SIM, Firebase database or bashrc.
+import os
+import subprocess
+import shutil
+import sys
+from pathlib import Path
+
+root = Path.home() / 'GPSRobot_Versions/GPSRobot_SIM_2WD_PLANET'
+launcher = root / 'scripts/gpsrobot_2wd'
+if not launcher.is_file():
+    print('[LOI] Chua co bo khoi dong GPSRobot 2WD: ' + str(launcher))
+    sys.exit(2)
+if shutil.which('gnome-terminal') is None:
+    print('[LOI] Khong tim thay gnome-terminal. Can mo bang terminal tren Ubuntu GNOME.')
+    sys.exit(2)
+
+# Don't start more than one simulation or any running legacy bridge.
+conflicts = []
+for entry in os.scandir('/proc'):
+    if not entry.name.isdigit() or int(entry.name) == os.getpid():
+        continue
+    try:
+        argv = Path(entry.path, 'cmdline').read_bytes().split(b'\x00')
+        parts = [x.decode('utf-8','replace') for x in argv if x]
+    except (OSError, PermissionError):
+        continue
+    if not parts:
+        continue
+    command = ' '.join(parts)
+    exe = Path(parts[0]).name
+    # Match *actual argv file names*, not text embedded in a parent shell
+    # command (which may mention filenames in a pasted installer script).
+    targets = {'gpsrobot_all.launch.py', 'start_gpsrobot.sh',
+               'firebase_bridge.py', 'firebase_ros_commands.py',
+               'firebase_command_monitor.py', 'gpsrobot_all_2wd_planet.launch.py'}
+    if exe.startswith('python') or exe in ('ros2', 'bash', 'sh'):
+        if any(Path(arg).name in targets for arg in parts[1:6]):
+            conflicts.append(f'PID {entry.name}: {command[:130]}')
+if conflicts:
+    print('[DUNG] Co phien GPSRobot/Firebase dang chay, khong khoi dong chong len:')
+    print('\n'.join(conflicts[:8]))
+    print('Dung phien truoc bang Ctrl+C roi chay lai.')
+    sys.exit(3)
+
+# Each tab is interactive: Firebase login can safely use input/getpass.
+# Opening one gnome-terminal window is one user command, NOT one ROS process.
+quoted = '"' + str(launcher).replace('"', '\\"') + '"'
+init = f'source /opt/ros/jazzy/setup.bash; source "{root}/ackermann_ws/install/setup.bash"; export ROS_DOMAIN_ID=42; '
+
+def tab_script(mode):
+    if mode == 'core':
+        cmd = f'{quoted} core'
+    elif mode == 'telemetry':
+        cmd = (
+            init + 'echo "[2WD] Cho topic /gpsrobot/sim/fix cua mo phong..."; '
+            'ready=0; for i in $(seq 1 30); do '
+            'if ros2 topic info /gpsrobot/sim/fix 2>/dev/null | grep -Eq "Publisher count: [1-9]"; then ready=1; break; fi; '
+            'sleep 2; done; '
+            'if [ "$ready" -eq 1 ]; then ' + quoted + ' telemetry; '
+            'else echo "[CHUA SAN SANG] Khong co /gpsrobot/sim/fix; KHONG ket noi Firebase."; fi'
+        )
+    else:
+        cmd = (
+            init + 'echo "[2WD] Cho RPP V2 san sang..."; '
+            'ready=0; for i in $(seq 1 30); do '
+            'if ros2 topic info /gpsrobot/nav/start 2>/dev/null | grep -Eq "Subscription count: [1-9]" '
+            '&& ros2 topic info /gpsrobot/nav/waypoints 2>/dev/null | grep -Eq "Subscription count: [1-9]"; then ready=1; break; fi; '
+            'sleep 2; done; '
+            'if [ "$ready" -eq 1 ]; then ' + quoted + ' commands; '
+            'else echo "[CHUA SAN SANG] RPP V2 chua nhan START/WAYPOINTS."; fi'
+        )
+    # Keep pane open for inspection if it exits, with the error/status visible.
+    return cmd + '; code=$?; echo; echo "[2WD] ' + mode + ' ket thuc; ma: $code"; exec bash'
+
+windows = [('2WD Gazebo RPP', 'core'),
+           ('2WD Firebase Telemetry', 'telemetry'),
+           ('2WD Android Commands', 'commands')]
+print('[2WD] Tu dong mo 3 terminal cho cac thanh phan; ban chi can go MOT lenh')
+print('[2WD] Neu Firebase hoi dang nhap, nhap tai terminal. Khong gui mat khau vao chat.')
+for title, mode in windows:
+    try:
+        subprocess.Popen(['gnome-terminal', f'--title={title}', '--', 'bash', '-lc', tab_script(mode)])
+    except OSError as exc:
+        print(f'[LOI] Khong mo duoc terminal {title}: {exc}')
+        sys.exit(2)
+print('[2WD] Da gui yeu cau mo terminal. Kiem tra tung terminal de xac nhan ket noi.')
+

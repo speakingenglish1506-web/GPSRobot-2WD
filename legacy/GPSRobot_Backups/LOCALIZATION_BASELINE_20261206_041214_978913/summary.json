@@ -1,0 +1,53 @@
+{
+  "duration_s": 120.0,
+  "interrupted": false,
+  "errors": [],
+  "gps": {
+    "gga_count": 120,
+    "valid_count": 120,
+    "gga_hz": 1.0000464975400727,
+    "gga_epoch_hz": 1.0000464975400727,
+    "quality_counts": {
+      "1": 120
+    },
+    "satellites_median": 25.0,
+    "satellites_min": 21,
+    "satellites_max": 28,
+    "hdop_median": 0.9,
+    "hdop_min": 0.8,
+    "hdop_max": 1.1,
+    "scatter_rms_m": 0.2597692203467494,
+    "scatter_p95_m": 0.36672967056512074,
+    "scatter_max_m": 0.4197010080365004,
+    "first_last_m": 0.7379466639728167,
+    "east_span_m": 0.7312258316627865,
+    "north_span_m": 0.3019232548501241
+  },
+  "nmea_types": {
+    "GNRMC": 120,
+    "GNGGA": 120,
+    "GNGLL": 120,
+    "GNGSA": 599,
+    "GPGSV": 600,
+    "GLGSV": 360,
+    "GBGSV": 1320,
+    "GAGSV": 720,
+    "GQGSV": 360,
+    "GNVTG": 120
+  },
+  "invalid_counts": {},
+  "imu_mode_raw": 0,
+  "imu": {
+    "valid_count": 600,
+    "imu_hz": 5.000034417098349,
+    "yaw_resultant": 0.9645609679700573,
+    "raw_yaw_circular_mean_deg": 157.91057797612748,
+    "yaw_rms_about_mean_deg": 16.733685649697552,
+    "yaw_abs_p95_about_mean_deg": 13.962011135200543,
+    "yaw_span_about_mean_deg": 98.60229492187503,
+    "yaw_first_last_delta_deg": -93.416748046875,
+    "gyro_z_mean_deg_s": -0.020751953125,
+    "gyro_z_std_deg_s": 0.5926313570404844
+  },
+  "note": "Stationary scatter/relative yaw stability ONLY; no absolute accuracy reference. No covariance calibration yet."
+}

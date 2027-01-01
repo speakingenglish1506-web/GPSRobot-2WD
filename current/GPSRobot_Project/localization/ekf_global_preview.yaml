@@ -1,0 +1,51 @@
+# GPSRobot REAL -- MAP EKF PREVIEW ONLY. NOT FOR MOTION OR NAVIGATION.
+# GPS covariance 100 m^2 is a provisional demonstration assumption,
+# not a UM980 specification or measured positional accuracy.
+gpsrobot_ekf_global_preview:
+  ros__parameters:
+    frequency: 10.0
+    sensor_timeout: 2.0
+    two_d_mode: true
+    publish_tf: false  # Do NOT publish map->odom before alignment is validated.
+    publish_acceleration: false
+    print_diagnostics: true
+    use_sim_time: false
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: map
+
+    # Local EKF: body forward speed, body yaw rate ONLY.
+    odom0: /gpsrobot/localization/odometry
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  false, false,
+                   false, false, true,
+                   false, false, false]
+    odom0_queue_size: 10
+    odom0_differential: false
+    odom0_relative: false
+
+    # GPS: absolute XY in same persisted ENU map as the waypoint path.
+    # DO NOT fuse its identity-quaternion placeholder orientation.
+    pose0: /gpsrobot/real/gps_enu_pose_preview
+    pose0_config: [true,  true,  false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false]
+    pose0_queue_size: 10
+    pose0_differential: false
+    pose0_relative: false
+
+    # Provisional absolute heading; preview only, no map->odom TF.
+    pose1: /gpsrobot/real/heading_enu_preview
+    pose1_config: [false, false, false,
+                   false, false, true,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false]
+    pose1_queue_size: 5
+    pose1_differential: false
+    pose1_relative: false

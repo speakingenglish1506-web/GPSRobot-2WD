@@ -1,0 +1,275 @@
+{
+  "format": "GPSROBOT_ONE_LAUNCH_V6",
+  "domain": 77,
+  "entries": [
+    {
+      "key": "imu_http",
+      "node": null,
+      "kind": "python",
+      "file": "/home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_imu_heading_v2.py",
+      "sha256": "7d3cabde8b3f8fa700228438d1deb97fdd9a6185e8f30a5bc47960555695cb31",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_imu_heading_v2.py"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "imu_bridge",
+      "node": "/gpsrobot_imu_ros_bridge",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_ros_bridge.py",
+      "sha256": "f2d83e7a9affba0f1d03a67107edc0645c9e59de4e65cc964e4258d8327ebee8",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_ros_bridge.py"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "ground",
+      "node": null,
+      "kind": "ground",
+      "file": "/home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_speed_s2.sh",
+      "sha256": "2752791bb62714f841463f04442ca9e3ab7db74f3445ea417bfcf610666c74d7"
+    },
+    {
+      "key": "wheel_legacy",
+      "node": "/gpsrobot_wheel_odom_real",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_wheel_odom_real.py",
+      "sha256": "509e4bf07fdfd0c3812b2038fc500f5c9ff1c967fbb4cb010c772e7472551795",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_wheel_odom_real.py"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "wheel_v3",
+      "node": "/gpsrobot_wheel_odom_v3",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_wheel_odom_v3.py",
+      "sha256": "b873bda1b153f964d9db89c2ca10f00cd8d19aae1b1aa221ee2922ec8ced0fc5",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_wheel_odom_v3.py",
+        "--ros-args",
+        "-r",
+        "__node:=gpsrobot_wheel_odom_v3",
+        "-r",
+        "/gpsrobot/real/wheel_odom:=/gpsrobot/real/wheel_odom_v3",
+        "--params-file",
+        "/home/nguyendang/GPSRobot_Project/localization/wheel_odom_v3_trial.yaml"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "bias",
+      "node": "/gpsrobot_imu_bias_v3",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_bias_v4.py",
+      "sha256": "7f97655ab66199069b8207b872220a7e506a8fe9d758007face6eb7b873f8050",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_bias_v4.py"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "recovery",
+      "node": "/gpsrobot_imu_recovery_v4",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_recovery_v4.py",
+      "sha256": "01e0313db8fd1823f4b53753b706f3841eeaeb709fda6fb31264ca47c1787c59",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_imu_recovery_v4.py"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "gnss",
+      "node": "/gpsrobot_gnss_ros_v3",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_gnss_ros_v3.py",
+      "sha256": "75cd3404174cca97c087526ca3c473037873aa92be1cdbddfa3fec9f9d414a5e",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_gnss_ros_v3.py"
+      ],
+      "cwd": "/home/nguyendang",
+      "gnss_v4": "/home/nguyendang/Bản tải về/GPSRobot_Android_Navigation_V3/gpsrobot_gnss_v4_live_map.py",
+      "gnss_sha256": "1af5cbaf124a1cc6a0ddd231981d3be8e1386f811ca9b9f9b62c181f760a26aa"
+    },
+    {
+      "key": "local_legacy",
+      "node": "/gpsrobot_ekf_local",
+      "kind": "ekf",
+      "file": "/home/nguyendang/GPSRobot_Project/localization/ekf_local_v2.yaml",
+      "sha256": "302949e681176f4b268db2aa23f1f05bdca5d75bdc3e0cb8867e8b29e33a155e",
+      "cmd": [
+        "/opt/ros/jazzy/lib/robot_localization/ekf_node",
+        "--ros-args",
+        "-r",
+        "__node:=gpsrobot_ekf_local",
+        "-r",
+        "odometry/filtered:=/gpsrobot/localization/odometry",
+        "--params-file",
+        "/home/nguyendang/GPSRobot_Project/localization/ekf_local_v2.yaml"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "local_trial",
+      "node": "/gpsrobot_ekf_local_v3",
+      "kind": "ekf",
+      "file": "/home/nguyendang/GPSRobot_Project/localization/ekf_local_v3_trial.yaml",
+      "sha256": "9e3d3d5c69aa7153ddbdcba5f95e37afb85b2df7bbf7715cfef037321748d347",
+      "cmd": [
+        "/opt/ros/jazzy/lib/robot_localization/ekf_node",
+        "--ros-args",
+        "-r",
+        "__node:=gpsrobot_ekf_local_v3",
+        "-r",
+        "odometry/filtered:=/gpsrobot/localization/odometry_v3",
+        "-r",
+        "set_pose:=/gpsrobot/localization/set_pose_v3",
+        "--params-file",
+        "/home/nguyendang/GPSRobot_Project/localization/ekf_local_v3_trial.yaml"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "local_integrated",
+      "node": "/gpsrobot_ekf_local_v3_integrated",
+      "kind": "ekf",
+      "file": "/home/nguyendang/GPSRobot_Project/localization/ekf_local_v3_integrated.yaml",
+      "sha256": "9134f30d0fa067537ceeeac9a7752cf239e867e7297c2563ce3228396aa28f11",
+      "cmd": [
+        "/opt/ros/jazzy/lib/robot_localization/ekf_node",
+        "--ros-args",
+        "-r",
+        "__node:=gpsrobot_ekf_local_v3_integrated",
+        "-r",
+        "odometry/filtered:=/gpsrobot/localization/odometry_v3_integrated",
+        "-r",
+        "set_pose:=/gpsrobot/localization/set_pose_v3_integrated",
+        "--params-file",
+        "/home/nguyendang/GPSRobot_Project/localization/ekf_local_v3_integrated.yaml"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "heading",
+      "node": "/gpsrobot_heading_enu_v6_verify",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_heading_enu_v6_verify.py",
+      "sha256": "762a2d292d3b78ca09042fc4aaa65de9e1618700d0cc5aec9ed81796b9b3659f",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/sensors/gpsrobot_heading_enu_v6_verify.py",
+        "--run"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "global",
+      "node": "/gpsrobot_ekf_global_v3",
+      "kind": "ekf",
+      "file": "/home/nguyendang/GPSRobot_Project/localization/ekf_global_v3.yaml",
+      "sha256": "e2de771df78b4d4a0e621632485d2ea115132a3ca36b627404d70410055616c1",
+      "cmd": [
+        "/opt/ros/jazzy/lib/robot_localization/ekf_node",
+        "--ros-args",
+        "-r",
+        "__node:=gpsrobot_ekf_global_v3",
+        "-r",
+        "odometry/filtered:=/gpsrobot/localization/odometry_global_v3",
+        "-r",
+        "set_pose:=/gpsrobot/localization/set_pose_global_v3",
+        "--params-file",
+        "/home/nguyendang/GPSRobot_Project/localization/ekf_global_v3.yaml"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "rpp",
+      "node": "/gpsrobot_rpp_real_v4",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/navigation/real/gpsrobot_rpp_real_v4.py",
+      "sha256": "fe0bdff5dc23f3651589f6724c55e79bd49fe12a0e86246eddb4d9ce17c86092",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/navigation/real/gpsrobot_rpp_real_v4.py"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "supervisor",
+      "node": "/gpsrobot_mode_supervisor_v1",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/navigation/real/gpsrobot_mode_supervisor_v1.py",
+      "sha256": "ad787ea27ab094aef0ca08470947e07d16907f1dfdfb5271d69eb1bca533f4ba",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/navigation/real/gpsrobot_mode_supervisor_v1.py",
+        "--audit"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "live_firebase",
+      "node": "/gpsrobot_live_bridge_v4",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/firebase/gpsrobot_live_bridge_v4.py",
+      "sha256": "4a134c14789a53954061e211e743fbe8cb5dccdcf423456dc57e340333a6e56a",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/firebase/gpsrobot_live_bridge_v4.py"
+      ],
+      "cwd": "/home/nguyendang"
+    },
+    {
+      "key": "command_firebase",
+      "node": "/gpsrobot_firebase_real_preview_v4",
+      "kind": "python",
+      "file": "/home/nguyendang/GPSRobot_Project/firebase/firebase_ros_real_preview_v5.py",
+      "sha256": "988c2bd6d2bccc36a96b3559431c2ab7b0779ed2c203cf6f148a78363e6f8321",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/nguyendang/GPSRobot_Project/firebase/firebase_ros_real_preview_v5.py"
+      ],
+      "cwd": "/home/nguyendang"
+    }
+  ],
+  "dependencies": {
+    "/home/nguyendang/GPSRobot_Project/launch/gpsrobot_manual_speed_s2.launch.py": "23dfdeb308d960ed67408e197fee13a2f1e4f26bd040859eb54a0140c1b84f7f",
+    "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_camera_node.py": "be2367fc3e10183016cd86a5d8421aefb1c1f1f0b146ef69d356bfdef0fd06da",
+    "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_manual_mode_manager_speed_s2.py": "2f74fd34e8e86453c7f85731cb01bfa60d0b6499dd3802bb0e42cbfbdde34ed9",
+    "/home/nguyendang/GPSRobot_Project/vision/gpsrobot_webrtc_server_speed_s2.py": "d523aaca254180052acf3dfac793d2fadc266afbdc2498399801a0c31640b8ec",
+    "/home/nguyendang/GPSRobot_Project/navigation/real/rpp_core_v4.py": "7e5bfc0970f99dd98dc3d7bad461651976e476cbf93a71de1cc6e218a579977f",
+    "/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/path_geometry.py": "222b6443f7fb1588090f0471a59ed3c33eebd2f5bf5fdaf56e632b77f9fccdc7",
+    "/home/nguyendang/GPSRobot_Project/navigation/gpsrobot_system_rpp_v2/speed_plan.py": "609e8ac7449381d67b0e3672931e95b0d366e3777c95c430e0451a7de63cebb2",
+    "/home/nguyendang/GPSRobot_ESP32/ros2_bridge/gpsrobot_serial_bridge_speed_s2.py": "cc5f6b441944a82ce99af89fd5abff3d123a27ac6da5839d9bb07fedcd2a1f12",
+    "/home/nguyendang/GPSRobot_Project/localization/wheel_odom_v3_trial.yaml": "216e739d251b48835fdab5e198d8da66b539057abe0c1a8a05941b2c5f90efc2",
+    "/home/nguyendang/GPSRobot_Project/localization/ekf_local_v2.yaml": "302949e681176f4b268db2aa23f1f05bdca5d75bdc3e0cb8867e8b29e33a155e",
+    "/home/nguyendang/GPSRobot_Project/localization/ekf_local_v3_trial.yaml": "9e3d3d5c69aa7153ddbdcba5f95e37afb85b2df7bbf7715cfef037321748d347",
+    "/home/nguyendang/GPSRobot_Project/localization/ekf_local_v3_integrated.yaml": "9134f30d0fa067537ceeeac9a7752cf239e867e7297c2563ce3228396aa28f11",
+    "/home/nguyendang/GPSRobot_Project/localization/ekf_global_v3.yaml": "e2de771df78b4d4a0e621632485d2ea115132a3ca36b627404d70410055616c1"
+  },
+  "excluded_legacy": [],
+  "notes": "No credentials or motor authorization captured. Cold start defaults to dry."
+}

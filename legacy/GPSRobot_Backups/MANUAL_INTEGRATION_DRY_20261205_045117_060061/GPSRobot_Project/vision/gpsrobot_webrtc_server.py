@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""WebRTC video and manual command dry-run. No motion outputs."""
+import asyncio
+import logging
+import json
+import secrets
+import os
+import re
+import stat
+from pathlib import Path
+import subprocess
+import time
+from fractions import Fraction
+
+import cv2
+import numpy as np
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import CompressedImage
+from aiohttp import web
+from aiortc import RTCConfiguration, RTCPeerConnection, RTCSessionDescription, VideoStreamTrack
+from aiortc.mediastreams import MediaStreamError
+from av import VideoFrame
+
+PORT = 8765
+TOPIC = '/gpsrobot/camera/image_raw/compressed'
+def load_token():
+    directory = Path.home() / '.config' / 'gpsrobot'
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    path = directory / 'webrtc_token'
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    except FileExistsError:
+        pass
+    else:
+        with os.fdopen(fd, 'w', encoding='ascii') as file:
+            file.write(secrets.token_urlsafe(24) + '\n')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    with os.fdopen(fd, 'r', encoding='ascii') as file:
+        info = os.fstat(file.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise RuntimeError('Unsafe token file permissions; require owner and mode 600')
+        token = file.read(128).strip()
+    if not re.fullmatch(r'[A-Za-z0-9_-]{32}', token):
+        raise RuntimeError('Invalid WebRTC token file')
+    return token
+
+TOKEN = load_token()
+LOG = logging.getLogger('gpsrobot_webrtc')
+
+PAGE = '<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPSRobot WebRTC</title><style>\n*{box-sizing:border-box}\nhtml{margin:0;background:#151515;color:white;-webkit-text-size-adjust:100%}\nbody{margin:0;padding:6px;font:13px sans-serif;background:#151515;color:white;overflow-wrap:anywhere}\nh2,p{margin:0}\nheader{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin-bottom:6px;line-height:16px}\nh2{font-size:13px;line-height:17px}\n#status,#stats{font-size:11px;line-height:15px}\n#stats:empty{display:none}\n#videoBox{position:relative;width:100%;height:0;padding-bottom:75%;background:#000;border-radius:5px;overflow:hidden;margin:0 auto 6px}\nvideo{position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:contain;background:black}\n#toolbar{display:flex;gap:6px;margin:0 auto 6px}\nbutton{font:inherit;min-width:0;cursor:pointer}\n#toolbar button{flex:1;padding:4px;min-height:32px;font-size:12px}\n#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,48px);gap:5px;width:100%;max-width:520px;margin:0 auto 6px}\n#pad button{touch-action:none;user-select:none;-webkit-user-select:none;font-weight:bold;font-size:14px;margin:0;padding:2px;border:1px solid #777;border-radius:7px;background:#343434;color:white}\n#pad button[data-dir=STOP]{background:#b91c1c;color:white}\n#pad button:disabled{opacity:.45}\n#manual{font-size:12px;line-height:16px;min-height:32px;margin:0 auto 6px}\n@media (min-width:600px) and (orientation:landscape){\n #videoBox{float:left;width:58%;padding-bottom:43.5%;margin:0 0 6px}\n #toolbar,#pad,#manual{width:40%;margin-left:60%;margin-right:0}\n #pad{grid-template-rows:repeat(3,44px)}\n body::after{content:"";display:block;clear:both}\n}\n</style><body><header><h2>MANUAL · DRY</h2><p id="status">Ready - MANUAL DRY RUN</p><p id="stats"></p></header><div id="videoBox"><video id="video" autoplay playsinline muted></video></div><div id="toolbar"><button id="start">START VIDEO</button><button id="stop">STOP VIDEO</button></div><div id="pad"><span></span><button data-dir="FORWARD">↑ TIẾN</button><span></span><button data-dir="LEFT">← TRÁI</button><button data-dir="STOP">STOP</button><button data-dir="RIGHT">PHẢI →</button><span></span><button data-dir="BACK">↓ LÙI</button><span></span></div><p id="manual">Chờ video và kết nối lệnh</p><script>\nlet pc=null, ticker=null, generation=0, dc=null, seq=0, held=null, lastFrame=-Infinity, lastAck=-Infinity, sentAt=new Map(), lastAckSeq=-1;\nconst v=document.getElementById(\'video\'), status=document.getElementById(\'status\'), stats=document.getElementById(\'stats\');\nconst manual=document.getElementById(\'manual\'), buttons=[...document.querySelectorAll(\'[data-dir]\')];\nfunction ready(){return dc?.readyState===\'open\' && pc?.connectionState===\'connected\' && !document.hidden && performance.now()-lastFrame<500 && performance.now()-lastAck<1000;}\nfunction send(dir){if(dc?.readyState!==\'open\'||dc.bufferedAmount>4096)return;const id=++seq;sentAt.set(id,{time:performance.now(),dir});while(sentAt.size>64)sentAt.delete(sentAt.keys().next().value);try{dc.send(JSON.stringify({seq:id,dir}));}catch(e){}}\nfunction release(){held=null;send(\'STOP\');}\nfunction attachChannel(p){const c=p.createDataChannel(\'manual-dry\',{ordered:false,maxRetransmits:0});dc=c;seq=0;lastAckSeq=-1;lastAck=-Infinity;sentAt.clear();c.onopen=()=>{if(dc===c)send(\'STOP\');};c.onclose=()=>{if(dc===c){held=null;manual.textContent=\'Mất kênh lệnh\';}};c.onmessage=e=>{if(dc!==c)return;try{const m=JSON.parse(e.data);if(m.dry!==true||!Number.isInteger(m.seq)||m.seq<=lastAckSeq)return;lastAckSeq=m.seq;lastAck=performance.now();const t=sentAt.get(m.seq);if(t&&t.dir!==\'STOP\'&&m.dir===\'STOP\'&&held!==null){release();}manual.textContent=m.dir+\' | L=\'+Number(m.l).toFixed(3)+\' R=\'+Number(m.r).toFixed(3)+\' m/s | RTT \'+(t===undefined?\'?\':Math.round(lastAck-t.time))+\' ms | DRY\';}catch(e){}};}\nif(typeof v.requestVideoFrameCallback===\'function\'){const mark=()=>{lastFrame=performance.now();v.requestVideoFrameCallback(mark);};v.requestVideoFrameCallback(mark);}\nfor(const b of buttons){b.disabled=b.dataset.dir!==\'STOP\';b.onpointerdown=e=>{e.preventDefault();if(b.dataset.dir===\'STOP\'){release();return;}if(!ready()||held!==null)return;b.setPointerCapture(e.pointerId);held={dir:b.dataset.dir,id:e.pointerId};send(held.dir);};for(const name of [\'pointerup\',\'pointercancel\',\'lostpointercapture\'])b.addEventListener(name,e=>{if(held?.id===e.pointerId)release();});b.oncontextmenu=e=>e.preventDefault();}\nwindow.addEventListener(\'blur\',release);document.addEventListener(\'visibilitychange\',()=>{if(document.hidden)release();});\nsetInterval(()=>{const ok=ready();for(const b of buttons)b.disabled=b.dataset.dir!==\'STOP\'&&!ok;if(!ok&&held!==null)release();if(dc?.readyState===\'open\')send(ok&&held?held.dir:\'STOP\');},100);\nfunction stop(){release();dc=null;lastFrame=-Infinity;lastAck=-Infinity;manual.textContent=\'Đã dừng DRY\';generation++;if(ticker)clearInterval(ticker);ticker=null;if(pc)pc.close();pc=null;v.srcObject=null;stats.textContent=\'\';status.textContent=\'Stopped\';}\nfunction gather(p){return new Promise((resolve,reject)=>{if(p.iceGatheringState===\'complete\')return resolve();const done=()=>{if(p.iceGatheringState===\'complete\'){clearTimeout(t);p.removeEventListener(\'icegatheringstatechange\',done);resolve();}};const t=setTimeout(()=>{p.removeEventListener(\'icegatheringstatechange\',done);reject(new Error(\'ICE gathering timeout\'));},10000);p.addEventListener(\'icegatheringstatechange\',done);done();});}\nasync function start(){stop();const g=generation;try{const p=new RTCPeerConnection({iceServers:[]});pc=p;status.textContent=\'Connecting...\';p.addTransceiver(\'video\',{direction:\'recvonly\'});attachChannel(p);p.ontrack=e=>{if(pc===p){v.srcObject=new MediaStream([e.track]);v.play().catch(()=>{});}};p.onconnectionstatechange=()=>{if(pc===p)status.textContent=\'WebRTC: \'+p.connectionState;};await p.setLocalDescription(await p.createOffer());await gather(p);if(g!==generation)return;const resp=await fetch(location.pathname+\'/offer\',{method:\'POST\',headers:{\'Content-Type\':\'application/json\'},body:JSON.stringify(p.localDescription)});if(!resp.ok)throw new Error(\'HTTP \'+resp.status+\' \'+await resp.text());const answer=await resp.json();if(g!==generation)return;await p.setRemoteDescription(answer);let previous=0, last=performance.now();ticker=setInterval(async()=>{if(pc!==p)return;try{const report=await p.getStats();for(const r of report.values()){if(r.type===\'inbound-rtp\'&&(r.kind===\'video\'||r.mediaType===\'video\')){const now=performance.now();const fps=((r.framesDecoded||0)-previous)*1000/Math.max(1,now-last);stats.textContent=\'Received FPS: \'+fps.toFixed(1)+\' | frames: \'+(r.framesDecoded||0);previous=r.framesDecoded||0;last=now;}}}catch(e){}},1000);}catch(e){if(g===generation){stop();status.textContent=\'ERROR: \'+e.message;}}}\ndocument.getElementById(\'start\').onclick=start;document.getElementById(\'stop\').onclick=stop;window.addEventListener(\'pagehide\',stop);document.addEventListener(\'visibilitychange\',()=>{if(document.hidden)stop();});\n</script></body></html>'
+
+class CameraSource(Node):
+    def __init__(self):
+        super().__init__('gpsrobot_webrtc_server')
+        self.latest = None
+        self.seq = 0
+        self.subscription = self.create_subscription(CompressedImage, TOPIC, self.on_image, qos_profile_sensor_data)
+
+    def on_image(self, msg):
+        self.seq += 1
+        self.latest = (self.seq, time.monotonic(), bytes(msg.data))
+
+
+def decode_jpeg(data):
+    image = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if image is None:
+        raise MediaStreamError
+    return VideoFrame.from_ndarray(image, format='bgr24')
+
+
+class RosVideoTrack(VideoStreamTrack):
+    def __init__(self, source):
+        super().__init__()
+        self.source = source
+        self.last_seq = -1
+        self.start = None
+        self.last_pts = -1
+        self.next_send = 0.0
+
+    async def recv(self):
+        await asyncio.sleep(max(0, self.next_send - time.monotonic()))
+        deadline = time.monotonic() + 2.0
+        while self.readyState == 'live':
+            now = time.monotonic()
+            latest = self.source.latest
+            if latest and latest[0] != self.last_seq and now-latest[1] < 0.8:
+                seq, stamp, data = latest
+                frame = await asyncio.to_thread(decode_jpeg, data)
+                self.last_seq = seq
+                if time.monotonic()-stamp >= 0.8:
+                    continue
+                if self.start is None:
+                    self.start = stamp
+                pts = max(self.last_pts+1, int((stamp-self.start)*90000))
+                frame.pts = pts
+                frame.time_base = Fraction(1, 90000)
+                self.last_pts = pts
+                self.next_send = time.monotonic()+0.04
+                return frame
+            if now >= deadline:
+                LOG.warning('Camera frame timeout - ending video track')
+                raise MediaStreamError
+            await asyncio.sleep(0.01)
+        raise MediaStreamError
+
+
+def tailnet_answer(sdp, ip):
+    lines = sdp.splitlines()
+    candidates = [line for line in lines if line.startswith('a=candidate:')]
+    matching = [line for line in candidates if len(line.split()) >= 8 and line.split()[4] == ip]
+    if not matching:
+        raise RuntimeError('ICE has no Tailscale candidate')
+    return '\r\n'.join(line for line in lines if not line.startswith('a=candidate:') or line in matching)+'\r\n'
+
+
+class DryManual:
+    SPEEDS = {'FORWARD': (0.08,0.08), 'BACK': (-0.08,-0.08),
+              'LEFT': (-0.0389,0.0389), 'RIGHT': (0.0389,-0.0389), 'STOP': (0.0,0.0)}
+    def __init__(self, source):
+        self.source = source
+        self.seq = -1
+        self.dir = 'STOP'
+        self.timer = None
+        self.channel = None
+        self.needs_stop = True
+
+    def set_dir(self, direction, reason='command'):
+        if self.dir != direction:
+            self.dir = direction
+            l,r = self.SPEEDS[direction]
+            LOG.info('MANUAL DRY | %s | L=%+.3f R=%+.3f m/s | %s',direction,l,r,reason)
+
+    def stop(self, reason='watchdog'):
+        self.needs_stop = True
+        if self.timer is not None:
+            self.timer.cancel()
+            self.timer = None
+        self.set_dir('STOP',reason)
+
+    def on_message(self, message):
+        if not isinstance(message,str) or len(message)>128:
+            return
+        try:
+            data=json.loads(message)
+            seq, direction=data['seq'],data['dir']
+            if type(seq) is not int or seq<=self.seq or seq>2**53-1 or not isinstance(direction,str) or direction not in self.SPEEDS:
+                return
+        except (ValueError,KeyError,TypeError):
+            return
+        self.seq=seq
+        latest=self.source.latest
+        if direction=='STOP':
+            self.needs_stop = False
+        elif latest is None or time.monotonic()-latest[1]>=0.5:
+            self.stop('camera stale')
+            direction='STOP'
+        elif self.needs_stop:
+            LOG.debug('Motion rejected: waiting for STOP')
+            direction='STOP'
+        self.stop_timer()
+        self.set_dir(direction)
+        if direction!='STOP':
+            self.timer=asyncio.get_running_loop().call_later(0.5,self.stop)
+        l,r=self.SPEEDS[self.dir]
+        if self.channel is not None and self.channel.readyState=='open' and self.channel.bufferedAmount<4096:
+            self.channel.send(json.dumps({'dry':True,'seq':seq,'dir':self.dir,'l':l,'r':r}))
+
+    def stop_timer(self):
+        if self.timer is not None:
+            self.timer.cancel()
+            self.timer=None
+
+    def attach(self, channel):
+        if channel.label!='manual-dry' or self.channel is not None:
+            channel.close()
+            return
+        self.channel=channel
+        channel.on('message',self.on_message)
+        channel.on('close',lambda: self.stop('channel closed'))
+
+
+async def main():
+    ip = subprocess.check_output(['tailscale','ip','-4'], text=True).strip().splitlines()[0]
+    rclpy.init()
+    source = CameraSource()
+    peers = set()
+    lock = asyncio.Lock()
+    runner = None
+
+    async def spin_ros():
+        while rclpy.ok():
+            rclpy.spin_once(source, timeout_sec=0)
+            await asyncio.sleep(0.005)
+
+    async def page(request):
+        if request.remote != '100.69.27.41':
+            raise web.HTTPForbidden(text='Only configured Android device allowed')
+        return web.Response(text=PAGE, content_type='text/html', headers={'Cache-Control':'no-store'})
+
+    async def offer(request):
+        if request.remote != '100.69.27.41':
+            raise web.HTTPForbidden(text='Only configured Android device allowed')
+        data = await request.json()
+        if data.get('type') != 'offer' or not isinstance(data.get('sdp'), str):
+            raise web.HTTPBadRequest(text='Invalid offer')
+        async with lock:
+            for previous in tuple(peers):
+                await previous.close()
+                peers.discard(previous)
+            pc = RTCPeerConnection(RTCConfiguration(iceServers=[]))
+            peers.add(pc)
+            dry = DryManual(source)
+            pc.on("datachannel", dry.attach)
+            @pc.on('connectionstatechange')
+            async def connection_state():
+                LOG.info('WebRTC state: %s', pc.connectionState)
+                if pc.connectionState != 'connected':
+                    dry.stop('peer state '+pc.connectionState)
+                if pc.connectionState in ('failed','closed'):
+                    if pc.connectionState != 'closed':
+                        await pc.close()
+                    peers.discard(pc)
+            try:
+                await asyncio.wait_for(pc.setRemoteDescription(RTCSessionDescription(sdp=data['sdp'],type='offer')),15)
+                pc.addTrack(RosVideoTrack(source))
+                await asyncio.wait_for(pc.setLocalDescription(await pc.createAnswer()),15)
+                sdp = tailnet_answer(pc.localDescription.sdp,ip)
+                return web.json_response({'sdp':sdp,'type':pc.localDescription.type})
+            except Exception as exc:
+                LOG.exception('WebRTC setup failed')
+                await pc.close()
+                peers.discard(pc)
+                raise web.HTTPBadRequest(text=str(exc))
+
+    app=web.Application(client_max_size=128*1024)
+    app.router.add_get('/'+TOKEN,page)
+    app.router.add_post('/'+TOKEN+'/offer',offer)
+    task=asyncio.create_task(spin_ros())
+    try:
+        runner=web.AppRunner(app,access_log=None)
+        await runner.setup()
+        await web.TCPSite(runner,ip,PORT).start()
+        print(f'\n===== GPSROBOT WEBRTC READY =====\nhttp://{ip}:{PORT}/{TOKEN}\nMANUAL DRY ONLY - no motor outputs\n',flush=True)
+        await task
+    finally:
+        task.cancel()
+        await asyncio.gather(task,return_exceptions=True)
+        for pc in tuple(peers):
+            await pc.close()
+        if runner:
+            await runner.cleanup()
+        source.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+if __name__=='__main__':
+    logging.basicConfig(level=logging.INFO,format='%(levelname)s %(message)s')
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        pass

@@ -1,0 +1,32 @@
+[INFO] [1796814369.434418792] [gpsrobot_preview_route_receiver]: ROUTE_OK
+[INFO] [1796814405.254770264] [gpsrobot_preview_route_receiver]: NO_ROUTE
+[INFO] [1796814422.176306554] [gpsrobot_preview_route_receiver]: ROUTE_OK
+Traceback (most recent call last):
+  File "/home/nguyendang/Bản tải về/GPSRobot_FULL_INTEGRATION_V1/preview_route.py", line 55, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/nguyendang/Bản tải về/GPSRobot_FULL_INTEGRATION_V1/preview_route.py", line 52, in main
+    try:rclpy.spin(n)
+        ^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+    result = coro.send(None)
+             ^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+    await call_coroutine()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+    await await_or_execute(tmr.callback)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+    return callback(*args)
+           ^^^^^^^^^^^^^^^
+  File "/home/nguyendang/Bản tải về/GPSRobot_FULL_INTEGRATION_V1/preview_route.py", line 50, in tick
+    st=self.get_clock().now().to_msg();m=String();m.data=json.dumps(dict(valid=a is not None,reason=reason,route_id=a[0] if a else None,published_ns=self.published_ns,goal=a[1][-2:] if a else None,stamp_sec=st.sec,stamp_nanosec=st.nanosec));self.s.publish(m)
+                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423

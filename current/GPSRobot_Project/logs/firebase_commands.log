@@ -1,0 +1,44 @@
+GPSROBOT SIM | STOP + WAYPOINTS | START=ENABLED
+[OK] Bo qua lenh cu; theo doi lenh moi
+LENH: WAYPOINTS | VALID | ROUTE_PROCESSED_SIM
+LENH: START | VALID | RUNNING_CONFIRMED_SIM
+LENH: WAYPOINTS | VALID | ROUTE_PROCESSED_SIM
+LENH: START | VALID | RUNNING_CONFIRMED_SIM
+LENH: WAYPOINTS | VALID | ROUTE_PROCESSED_SIM
+LENH: START | VALID | RUNNING_CONFIRMED_SIM
+[CANH BAO] Firebase khong truy cap duoc: TimeoutError
+[AN TOAN] Mat ket noi -> gui STOP vao ROS 2
+[CANH BAO] Firebase khong truy cap duoc: URLError
+[CANH BAO] Firebase khong truy cap duoc: TimeoutError
+[CANH BAO] Firebase khong truy cap duoc: URLError
+[CANH BAO] Firebase khong truy cap duoc: URLError
+[CANH BAO] Firebase khong truy cap duoc: TimeoutError
+[CANH BAO] Firebase khong truy cap duoc: TimeoutError
+[CANH BAO] Firebase khong truy cap duoc: TimeoutError
+[CANH BAO] Firebase khong truy cap duoc: TimeoutError
+[CANH BAO] Firebase khong truy cap duoc: URLError
+[CANH BAO] Firebase khong truy cap duoc: URLError
+[CANH BAO] Firebase khong truy cap duoc: URLError
+[CANH BAO] Firebase khong truy cap duoc: URLError
+[CANH BAO] Firebase khong truy cap duoc: URLError
+[CANH BAO] Firebase khong truy cap duoc: TimeoutError
+Traceback (most recent call last):
+  File "/home/nguyendang/GPSRobot_Project/firebase/firebase_ros_commands.py", line 195, in <module>
+    main()
+  File "/home/nguyendang/GPSRobot_Project/firebase/firebase_ros_commands.py", line 158, in main
+    node.pump(0.4)
+  File "/home/nguyendang/GPSRobot_Project/firebase/firebase_ros_commands.py", line 54, in pump
+    rclpy.spin_once(self, timeout_sec=min(0.1, max(0.0, end-time.monotonic())))
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

@@ -1,0 +1,2 @@
+[WARN] [1798709166.915284681] [rclcpp]: Failed to get parameters: parameter 'imu1' is not initialized
+[INFO] [1798709698.660488741] [rclcpp]: signal_handler(SIGINT/SIGTERM)

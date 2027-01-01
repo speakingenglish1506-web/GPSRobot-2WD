@@ -1,0 +1,92 @@
+{
+  "result": "ARRIVED",
+  "controller": "rpp_v2",
+  "runtime_params": {
+    "max_linear_velocity": 1.0,
+    "max_angular_velocity": 1.2,
+    "max_acceleration": 0.5,
+    "max_deceleration": 0.5,
+    "max_lateral_acceleration": 0.25,
+    "max_angular_acceleration": 1.4,
+    "max_wheel_velocity": 1.5,
+    "wheel_separation": 0.6,
+    "lookahead_min": 0.25,
+    "lookahead_max": 2.25,
+    "lookahead_time": 1.5,
+    "preview_distance": 5.0,
+    "brake_margin_factor": 0.7,
+    "goal_tolerance": 0.05,
+    "corner_tolerance": 0.05,
+    "stopped_linear": 0.025,
+    "stopped_angular": 0.07,
+    "settle_time": 0.3,
+    "configured_max_linear_velocity": 1.5
+  },
+  "case": "oblique",
+  "path_length_m": 4.0,
+  "path_xy_m": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.0
+    ],
+    [
+      3.0,
+      -1.7320508075688772
+    ]
+  ],
+  "truth_source": "/world/default/dynamic_pose/info",
+  "model": "gpsrobot_diff",
+  "sampling": "~10 Hz, nearest EKF and wheel by sim stamp <=60 ms; commands <=120 ms",
+  "sample_count": 146,
+  "unmatched_samples": 0,
+  "duration_sim_s": 14.910000000000004,
+  "last_sample_goal_distance_truth_m": 0.03624606639598633,
+  "final_stopped_truth_pose": [
+    53.021,
+    2.988397552991145,
+    -1.6977119002975478,
+    -1.1729904530580062
+  ],
+  "goal_distance_final_truth_m": 0.03624606639598633,
+  "note": "Ground truth is model pose in simulated world. Last sample goal error is not a post-stop measurement; final pose is additionally recorded. No real-world or repeated-run claim.",
+  "truth_cross_track_m": {
+    "n": 146,
+    "mean": 0.0054166546577568775,
+    "rmse": 0.01013118877557934,
+    "max": 0.028581468251515356
+  },
+  "ekf_cross_track_m": {
+    "n": 146,
+    "mean": 0.005347503563953125,
+    "rmse": 0.010030263753608423,
+    "max": 0.028612522526897066
+  },
+  "ekf_position_error_m": {
+    "n": 146,
+    "mean": 0.002592577146575397,
+    "rmse": 0.004192659797336488,
+    "max": 0.015773469844297096
+  },
+  "wheel_position_error_m": {
+    "n": 146,
+    "mean": 0.15778478657028408,
+    "rmse": 0.31869850867895144,
+    "max": 0.7917613702849295
+  },
+  "ekf_yaw_error_rad": {
+    "n": 146,
+    "mean": 0.0006134542603772625,
+    "rmse": 0.0011103051757343054,
+    "max": 0.004009003267362532
+  },
+  "wheel_yaw_error_rad": {
+    "n": 146,
+    "mean": 0.2104385174464815,
+    "rmse": 0.2818563856133179,
+    "max": 0.46360920002174355
+  }
+}

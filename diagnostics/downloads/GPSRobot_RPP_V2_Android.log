@@ -1,0 +1,195 @@
+1794848465.9442420 [INFO] [launch]: All log files can be found below /home/nguyendang/.ros/log/2026-11-16-12-01-05-943369-nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF-30838
+1794848465.9443557 [INFO] [launch]: Default logging verbosity is set to INFO
+1794848466.4569080 [INFO] [gazebo-1]: process started with pid [30861]
+1794848466.4571767 [INFO] [robot_state_publisher-2]: process started with pid [30862]
+1794848466.4573371 [INFO] [parameter_bridge-3]: process started with pid [30863]
+1794848466.4574502 [INFO] [create-4]: process started with pid [30864]
+1794848466.4575436 [INFO] [spawner-5]: process started with pid [30866]
+1794848466.4576318 [INFO] [spawner-6]: process started with pid [30867]
+1794848466.4577131 [INFO] [python3-7]: process started with pid [30868]
+1794848466.4577949 [INFO] [python3-8]: process started with pid [30869]
+1794848466.4578781 [INFO] [python3-9]: process started with pid [30870]
+1794848466.4579597 [INFO] [python3-10]: process started with pid [30871]
+1794848466.4580421 [INFO] [rosbridge_websocket-11]: process started with pid [30872]
+1794848466.4581246 [INFO] [rosapi_node-12]: process started with pid [30873]
+1794848466.4642558 [INFO] [rviz2-13]: process started with pid [30874]
+1794848467.0334470 [rviz2-13] [INFO] [1794848467.032013112] [rviz2]: Stereo is NOT SUPPORTED
+1794848467.0336120 [rviz2-13] [INFO] [1794848467.032134301] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+1794848467.0501428 [python3-10] [INFO] [1794848467.049813819] [gpsrobot_rviz_actual_path]: Tracking /gpsrobot/localization/odometry -> /gpsrobot/actual_path
+1794848467.0524197 [python3-10] [INFO] [1794848467.050902109] [gpsrobot_rviz_actual_path]: Start moving the robot; path records NEW motion only.
+1794848467.0652406 [rviz2-13] [INFO] [1794848467.064165661] [rviz2]: Stereo is NOT SUPPORTED
+1794848467.2381041 [python3-7] [INFO] [1794848467.237851523] [gpsrobot_ekf_inputs]: EKF INPUTS READY (simulation only). No cmd_vel; EKF publishes TF.
+1794848467.3916559 [python3-7] [INFO] [1794848467.391372155] [gpsrobot_ekf]: Waiting for clock to start...
+1794848467.4390354 [INFO] [create-4]: process has finished cleanly [pid 30864]
+1794848471.6166174 [INFO] [spawner-6]: process has finished cleanly [pid 30867]
+1794848473.3461947 [INFO] [spawner-5]: process has finished cleanly [pid 30866]
+1794848474.4028916 [python3-7] [INFO] [1794848474.402585986] [gpsrobot_ekf_inputs]: gps=14 | imu=150 | wheel=147 | filtered=89 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848477.4066043 [python3-7] [INFO] [1794848477.406332292] [gpsrobot_ekf_inputs]: gps=29 | imu=300 | wheel=297 | filtered=179 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848480.4135416 [python3-7] [INFO] [1794848480.413120723] [gpsrobot_ekf_inputs]: gps=44 | imu=450 | wheel=447 | filtered=269 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848483.4215279 [python3-7] [INFO] [1794848483.421287673] [gpsrobot_ekf_inputs]: gps=59 | imu=600 | wheel=597 | filtered=359 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848486.4218037 [python3-7] [INFO] [1794848486.421563902] [gpsrobot_ekf_inputs]: gps=74 | imu=750 | wheel=747 | filtered=449 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848489.4292192 [python3-7] [INFO] [1794848489.428980744] [gpsrobot_ekf_inputs]: gps=89 | imu=900 | wheel=898 | filtered=539 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848492.4388068 [python3-7] [INFO] [1794848492.438431619] [gpsrobot_ekf_inputs]: gps=104 | imu=1050 | wheel=1047 | filtered=629 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848495.4388306 [python3-7] [INFO] [1794848495.438568531] [gpsrobot_ekf_inputs]: gps=119 | imu=1200 | wheel=1197 | filtered=719 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848498.4480991 [python3-7] [INFO] [1794848498.447797530] [gpsrobot_ekf_inputs]: gps=134 | imu=1350 | wheel=1347 | filtered=809 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848501.4538286 [python3-7] [INFO] [1794848501.452672499] [gpsrobot_ekf_inputs]: gps=149 | imu=1500 | wheel=1497 | filtered=899 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848504.4614601 [python3-7] [INFO] [1794848504.458381328] [gpsrobot_ekf_inputs]: gps=164 | imu=1650 | wheel=1647 | filtered=989 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848507.4628174 [python3-7] [INFO] [1794848507.462472068] [gpsrobot_ekf_inputs]: gps=179 | imu=1800 | wheel=1797 | filtered=1079 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848510.4690158 [python3-7] [INFO] [1794848510.468681910] [gpsrobot_ekf_inputs]: gps=194 | imu=1950 | wheel=1947 | filtered=1169 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848513.4734976 [python3-7] [INFO] [1794848513.473259516] [gpsrobot_ekf_inputs]: gps=209 | imu=2100 | wheel=2097 | filtered=1259 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848516.4794245 [python3-7] [INFO] [1794848516.479126549] [gpsrobot_ekf_inputs]: gps=224 | imu=2250 | wheel=2247 | filtered=1349 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848519.4824595 [python3-7] [INFO] [1794848519.482183246] [gpsrobot_ekf_inputs]: gps=239 | imu=2400 | wheel=2397 | filtered=1439 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848522.4882300 [python3-7] [INFO] [1794848522.487876808] [gpsrobot_ekf_inputs]: gps=254 | imu=2550 | wheel=2547 | filtered=1529 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848525.5072811 [python3-7] [INFO] [1794848525.507071612] [gpsrobot_ekf_inputs]: gps=269 | imu=2700 | wheel=2697 | filtered=1619 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848528.5237579 [python3-7] [INFO] [1794848528.523362363] [gpsrobot_ekf_inputs]: gps=284 | imu=2850 | wheel=2847 | filtered=1709 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848531.5353019 [python3-7] [INFO] [1794848531.534992140] [gpsrobot_ekf_inputs]: gps=299 | imu=3000 | wheel=2997 | filtered=1799 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848534.5454221 [python3-7] [INFO] [1794848534.545138879] [gpsrobot_ekf_inputs]: gps=314 | imu=3150 | wheel=3147 | filtered=1889 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848537.5526140 [python3-7] [INFO] [1794848537.552394147] [gpsrobot_ekf_inputs]: gps=329 | imu=3300 | wheel=3297 | filtered=1979 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848540.5601490 [python3-7] [INFO] [1794848540.559593113] [gpsrobot_ekf_inputs]: gps=344 | imu=3450 | wheel=3447 | filtered=2069 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848543.5701809 [python3-7] [INFO] [1794848543.569815902] [gpsrobot_ekf_inputs]: gps=359 | imu=3600 | wheel=3597 | filtered=2159 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848546.5776908 [python3-7] [INFO] [1794848546.577236165] [gpsrobot_ekf_inputs]: gps=374 | imu=3750 | wheel=3747 | filtered=2249 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848549.5823798 [python3-7] [INFO] [1794848549.582026798] [gpsrobot_ekf_inputs]: gps=389 | imu=3900 | wheel=3897 | filtered=2339 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848552.5862637 [python3-7] [INFO] [1794848552.585636740] [gpsrobot_ekf_inputs]: gps=404 | imu=4050 | wheel=4047 | filtered=2429 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848555.5925488 [python3-7] [INFO] [1794848555.592254783] [gpsrobot_ekf_inputs]: gps=419 | imu=4200 | wheel=4197 | filtered=2519 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848558.5952678 [python3-7] [INFO] [1794848558.594939148] [gpsrobot_ekf_inputs]: gps=434 | imu=4350 | wheel=4347 | filtered=2609 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848561.6038754 [python3-7] [INFO] [1794848561.603444502] [gpsrobot_ekf_inputs]: gps=449 | imu=4500 | wheel=4497 | filtered=2699 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848564.6116366 [python3-7] [INFO] [1794848564.611296158] [gpsrobot_ekf_inputs]: gps=464 | imu=4650 | wheel=4647 | filtered=2789 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848567.6201720 [python3-7] [INFO] [1794848567.619934668] [gpsrobot_ekf_inputs]: gps=479 | imu=4800 | wheel=4797 | filtered=2879 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848570.6414635 [python3-7] [INFO] [1794848570.641199361] [gpsrobot_ekf_inputs]: gps=494 | imu=4950 | wheel=4947 | filtered=2969 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848573.6485996 [python3-7] [INFO] [1794848573.648417478] [gpsrobot_ekf_inputs]: gps=509 | imu=5100 | wheel=5097 | filtered=3059 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848576.6572261 [python3-7] [INFO] [1794848576.656991621] [gpsrobot_ekf_inputs]: gps=524 | imu=5250 | wheel=5247 | filtered=3149 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848579.6634474 [python3-7] [INFO] [1794848579.662347861] [gpsrobot_ekf_inputs]: gps=539 | imu=5400 | wheel=5397 | filtered=3239 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848582.6664822 [python3-7] [INFO] [1794848582.666196010] [gpsrobot_ekf_inputs]: gps=554 | imu=5550 | wheel=5547 | filtered=3329 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848585.6737406 [python3-7] [INFO] [1794848585.673440946] [gpsrobot_ekf_inputs]: gps=569 | imu=5700 | wheel=5697 | filtered=3419 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848588.6796319 [python3-7] [INFO] [1794848588.679400072] [gpsrobot_ekf_inputs]: gps=584 | imu=5850 | wheel=5847 | filtered=3509 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848591.6818717 [python3-7] [INFO] [1794848591.681583902] [gpsrobot_ekf_inputs]: gps=600 | imu=6000 | wheel=5997 | filtered=3599 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848594.6848617 [python3-7] [INFO] [1794848594.684607353] [gpsrobot_ekf_inputs]: gps=614 | imu=6150 | wheel=6147 | filtered=3689 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848597.6895823 [python3-7] [INFO] [1794848597.689342158] [gpsrobot_ekf_inputs]: gps=629 | imu=6300 | wheel=6297 | filtered=3779 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848600.6988685 [python3-7] [INFO] [1794848600.698669665] [gpsrobot_ekf_inputs]: gps=644 | imu=6450 | wheel=6447 | filtered=3869 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848603.7018332 [python3-7] [INFO] [1794848603.701551434] [gpsrobot_ekf_inputs]: gps=659 | imu=6600 | wheel=6597 | filtered=3959 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848606.7046742 [python3-7] [INFO] [1794848606.704336447] [gpsrobot_ekf_inputs]: gps=674 | imu=6750 | wheel=6747 | filtered=4049 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848609.7074025 [python3-7] [INFO] [1794848609.707076622] [gpsrobot_ekf_inputs]: gps=689 | imu=6900 | wheel=6897 | filtered=4139 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848612.7189982 [python3-7] [INFO] [1794848612.718678334] [gpsrobot_ekf_inputs]: gps=704 | imu=7050 | wheel=7047 | filtered=4229 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848615.7256253 [python3-7] [INFO] [1794848615.725223904] [gpsrobot_ekf_inputs]: gps=719 | imu=7200 | wheel=7197 | filtered=4319 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848618.7369015 [python3-7] [INFO] [1794848618.736567863] [gpsrobot_ekf_inputs]: gps=734 | imu=7350 | wheel=7347 | filtered=4409 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848621.7432442 [python3-7] [INFO] [1794848621.743043253] [gpsrobot_ekf_inputs]: gps=749 | imu=7500 | wheel=7497 | filtered=4499 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848624.7490284 [python3-7] [INFO] [1794848624.748778603] [gpsrobot_ekf_inputs]: gps=765 | imu=7650 | wheel=7648 | filtered=4589 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848627.7555828 [python3-7] [INFO] [1794848627.755344234] [gpsrobot_ekf_inputs]: gps=779 | imu=7800 | wheel=7797 | filtered=4679 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848630.7557521 [python3-7] [INFO] [1794848630.755443121] [gpsrobot_ekf_inputs]: gps=794 | imu=7950 | wheel=7947 | filtered=4769 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848633.7588172 [python3-7] [INFO] [1794848633.758457858] [gpsrobot_ekf_inputs]: gps=809 | imu=8100 | wheel=8097 | filtered=4859 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848636.7626674 [python3-7] [INFO] [1794848636.762412391] [gpsrobot_ekf_inputs]: gps=825 | imu=8251 | wheel=8247 | filtered=4949 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848639.7625520 [python3-7] [INFO] [1794848639.762313016] [gpsrobot_ekf_inputs]: gps=839 | imu=8400 | wheel=8397 | filtered=5039 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848642.7679508 [python3-7] [INFO] [1794848642.767721556] [gpsrobot_ekf_inputs]: gps=854 | imu=8550 | wheel=8547 | filtered=5129 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848645.7783816 [python3-7] [INFO] [1794848645.778178524] [gpsrobot_ekf_inputs]: gps=869 | imu=8700 | wheel=8697 | filtered=5219 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848648.7799556 [python3-7] [INFO] [1794848648.779688332] [gpsrobot_ekf_inputs]: gps=884 | imu=8850 | wheel=8847 | filtered=5309 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848651.7847807 [python3-7] [INFO] [1794848651.784583212] [gpsrobot_ekf_inputs]: gps=899 | imu=9000 | wheel=8997 | filtered=5399 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848654.7896161 [python3-7] [INFO] [1794848654.789375351] [gpsrobot_ekf_inputs]: gps=914 | imu=9150 | wheel=9147 | filtered=5489 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848657.7954895 [python3-7] [INFO] [1794848657.795294495] [gpsrobot_ekf_inputs]: gps=929 | imu=9300 | wheel=9297 | filtered=5579 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848660.8009686 [python3-7] [INFO] [1794848660.800777400] [gpsrobot_ekf_inputs]: gps=944 | imu=9450 | wheel=9447 | filtered=5669 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848663.8075988 [python3-7] [INFO] [1794848663.807359326] [gpsrobot_ekf_inputs]: gps=959 | imu=9600 | wheel=9597 | filtered=5759 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848666.8147404 [python3-7] [INFO] [1794848666.814474259] [gpsrobot_ekf_inputs]: gps=974 | imu=9750 | wheel=9747 | filtered=5849 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848669.8176439 [python3-7] [INFO] [1794848669.817388605] [gpsrobot_ekf_inputs]: gps=989 | imu=9900 | wheel=9897 | filtered=5939 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848672.8237526 [python3-7] [INFO] [1794848672.822346463] [gpsrobot_ekf_inputs]: gps=1004 | imu=10050 | wheel=10047 | filtered=6029 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848675.8260493 [python3-7] [INFO] [1794848675.825782492] [gpsrobot_ekf_inputs]: gps=1019 | imu=10200 | wheel=10197 | filtered=6119 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848678.8285844 [python3-7] [INFO] [1794848678.828351728] [gpsrobot_ekf_inputs]: gps=1034 | imu=10350 | wheel=10347 | filtered=6209 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848681.8321056 [python3-7] [INFO] [1794848681.831780413] [gpsrobot_ekf_inputs]: gps=1049 | imu=10500 | wheel=10497 | filtered=6299 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848684.8374846 [python3-7] [INFO] [1794848684.837275712] [gpsrobot_ekf_inputs]: gps=1064 | imu=10650 | wheel=10647 | filtered=6389 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848687.8456380 [python3-7] [INFO] [1794848687.845294227] [gpsrobot_ekf_inputs]: gps=1079 | imu=10800 | wheel=10797 | filtered=6479 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848690.8519561 [python3-7] [INFO] [1794848690.851763852] [gpsrobot_ekf_inputs]: gps=1094 | imu=10951 | wheel=10948 | filtered=6569 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848693.8578765 [python3-7] [INFO] [1794848693.857607715] [gpsrobot_ekf_inputs]: gps=1109 | imu=11100 | wheel=11097 | filtered=6659 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848696.8621635 [python3-7] [INFO] [1794848696.861720582] [gpsrobot_ekf_inputs]: gps=1124 | imu=11250 | wheel=11248 | filtered=6749 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848699.8658252 [python3-7] [INFO] [1794848699.865609495] [gpsrobot_ekf_inputs]: gps=1139 | imu=11400 | wheel=11397 | filtered=6839 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848702.9554563 [python3-7] [INFO] [1794848702.955218892] [gpsrobot_ekf_inputs]: gps=1154 | imu=11550 | wheel=11547 | filtered=6929 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848705.9676661 [python3-7] [INFO] [1794848705.967379614] [gpsrobot_ekf_inputs]: gps=1169 | imu=11700 | wheel=11697 | filtered=7019 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848708.9781775 [python3-7] [INFO] [1794848708.977911874] [gpsrobot_ekf_inputs]: gps=1184 | imu=11850 | wheel=11847 | filtered=7109 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848711.9834740 [python3-7] [INFO] [1794848711.983202259] [gpsrobot_ekf_inputs]: gps=1199 | imu=12000 | wheel=11997 | filtered=7199 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848714.9906044 [python3-7] [INFO] [1794848714.990420074] [gpsrobot_ekf_inputs]: gps=1214 | imu=12150 | wheel=12147 | filtered=7289 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848717.9960260 [python3-7] [INFO] [1794848717.995775123] [gpsrobot_ekf_inputs]: gps=1229 | imu=12300 | wheel=12297 | filtered=7379 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848721.0030403 [python3-7] [INFO] [1794848721.002822128] [gpsrobot_ekf_inputs]: gps=1244 | imu=12450 | wheel=12447 | filtered=7469 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848724.0115316 [python3-7] [INFO] [1794848724.011310326] [gpsrobot_ekf_inputs]: gps=1259 | imu=12600 | wheel=12597 | filtered=7559 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848727.0175769 [python3-7] [INFO] [1794848727.017320628] [gpsrobot_ekf_inputs]: gps=1274 | imu=12750 | wheel=12747 | filtered=7649 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848730.0222256 [python3-7] [INFO] [1794848730.021648994] [gpsrobot_ekf_inputs]: gps=1289 | imu=12900 | wheel=12897 | filtered=7739 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848733.0278118 [python3-7] [INFO] [1794848733.027620843] [gpsrobot_ekf_inputs]: gps=1304 | imu=13050 | wheel=13047 | filtered=7829 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848736.0349228 [python3-7] [INFO] [1794848736.034699363] [gpsrobot_ekf_inputs]: gps=1319 | imu=13200 | wheel=13197 | filtered=7919 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848739.0389001 [python3-7] [INFO] [1794848739.038671180] [gpsrobot_ekf_inputs]: gps=1334 | imu=13350 | wheel=13347 | filtered=8009 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848742.0426760 [python3-7] [INFO] [1794848742.042381358] [gpsrobot_ekf_inputs]: gps=1349 | imu=13500 | wheel=13497 | filtered=8099 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848745.0468781 [python3-7] [INFO] [1794848745.046678797] [gpsrobot_ekf_inputs]: gps=1364 | imu=13650 | wheel=13647 | filtered=8189 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848748.0531154 [python3-7] [INFO] [1794848748.052862767] [gpsrobot_ekf_inputs]: gps=1379 | imu=13800 | wheel=13797 | filtered=8279 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848751.0616968 [python3-7] [INFO] [1794848751.061417895] [gpsrobot_ekf_inputs]: gps=1394 | imu=13950 | wheel=13947 | filtered=8369 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848754.0709684 [python3-7] [INFO] [1794848754.070630811] [gpsrobot_ekf_inputs]: gps=1409 | imu=14100 | wheel=14097 | filtered=8459 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848757.0878708 [python3-7] [INFO] [1794848757.087601640] [gpsrobot_ekf_inputs]: gps=1424 | imu=14250 | wheel=14247 | filtered=8549 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848760.0922601 [python3-7] [INFO] [1794848760.092030631] [gpsrobot_ekf_inputs]: gps=1439 | imu=14400 | wheel=14397 | filtered=8639 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848763.0937073 [python3-7] [INFO] [1794848763.093414678] [gpsrobot_ekf_inputs]: gps=1454 | imu=14550 | wheel=14547 | filtered=8729 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848766.1075785 [python3-7] [INFO] [1794848766.107348000] [gpsrobot_ekf_inputs]: gps=1469 | imu=14700 | wheel=14697 | filtered=8819 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848769.1129105 [python3-7] [INFO] [1794848769.112662424] [gpsrobot_ekf_inputs]: gps=1484 | imu=14850 | wheel=14847 | filtered=8909 | x=-0.000 m, y=-0.000 m, yaw=0.0 deg
+1794848772.1226668 [python3-7] [INFO] [1794848772.121448165] [gpsrobot_ekf_inputs]: gps=1500 | imu=15001 | wheel=14998 | filtered=8999 | x=1.024 m, y=0.102 m, yaw=17.3 deg
+1794848775.1309032 [python3-7] [INFO] [1794848775.130696347] [gpsrobot_ekf_inputs]: gps=1514 | imu=15150 | wheel=15147 | filtered=9089 | x=2.186 m, y=1.153 m, yaw=72.6 deg
+1794848778.1345742 [python3-7] [INFO] [1794848778.134355861] [gpsrobot_ekf_inputs]: gps=1529 | imu=15300 | wheel=15297 | filtered=9179 | x=2.518 m, y=4.000 m, yaw=85.7 deg
+1794848781.1392908 [python3-7] [INFO] [1794848781.139054985] [gpsrobot_ekf_inputs]: gps=1544 | imu=15450 | wheel=15447 | filtered=9269 | x=2.856 m, y=6.979 m, yaw=81.9 deg
+1794848784.1459103 [python3-7] [INFO] [1794848784.145676586] [gpsrobot_ekf_inputs]: gps=1559 | imu=15600 | wheel=15597 | filtered=9359 | x=3.278 m, y=9.951 m, yaw=82.2 deg
+1794848787.1529131 [python3-7] [INFO] [1794848787.152622269] [gpsrobot_ekf_inputs]: gps=1574 | imu=15750 | wheel=15747 | filtered=9449 | x=3.679 m, y=12.922 m, yaw=82.3 deg
+1794848790.1696277 [python3-7] [INFO] [1794848790.169300589] [gpsrobot_ekf_inputs]: gps=1589 | imu=15900 | wheel=15897 | filtered=9539 | x=4.081 m, y=15.895 m, yaw=82.3 deg
+1794848793.1776669 [python3-7] [INFO] [1794848793.177437874] [gpsrobot_ekf_inputs]: gps=1604 | imu=16050 | wheel=16047 | filtered=9629 | x=4.484 m, y=18.868 m, yaw=82.3 deg
+1794848796.1828539 [python3-7] [INFO] [1794848796.182471649] [gpsrobot_ekf_inputs]: gps=1619 | imu=16200 | wheel=16197 | filtered=9719 | x=4.886 m, y=21.841 m, yaw=82.3 deg
+1794848799.1878321 [python3-7] [INFO] [1794848799.187606167] [gpsrobot_ekf_inputs]: gps=1634 | imu=16350 | wheel=16347 | filtered=9809 | x=5.289 m, y=24.814 m, yaw=82.3 deg
+1794848802.1964250 [python3-7] [INFO] [1794848802.196188318] [gpsrobot_ekf_inputs]: gps=1649 | imu=16500 | wheel=16497 | filtered=9899 | x=5.692 m, y=27.788 m, yaw=82.3 deg
+1794848805.1994441 [python3-7] [INFO] [1794848805.199075661] [gpsrobot_ekf_inputs]: gps=1664 | imu=16650 | wheel=16647 | filtered=9989 | x=6.095 m, y=30.761 m, yaw=82.3 deg
+1794848808.2093680 [python3-7] [INFO] [1794848808.208727250] [gpsrobot_ekf_inputs]: gps=1679 | imu=16800 | wheel=16797 | filtered=10079 | x=6.497 m, y=33.734 m, yaw=82.3 deg
+1794848811.2137349 [python3-7] [INFO] [1794848811.213521359] [gpsrobot_ekf_inputs]: gps=1694 | imu=16950 | wheel=16947 | filtered=10169 | x=6.900 m, y=36.705 m, yaw=82.3 deg
+1794848814.2197063 [python3-7] [INFO] [1794848814.219484912] [gpsrobot_ekf_inputs]: gps=1710 | imu=17101 | wheel=17098 | filtered=10259 | x=7.302 m, y=39.679 m, yaw=82.3 deg
+1794848817.2204945 [python3-7] [INFO] [1794848817.220123225] [gpsrobot_ekf_inputs]: gps=1724 | imu=17250 | wheel=17247 | filtered=10349 | x=7.705 m, y=42.651 m, yaw=82.3 deg
+1794848820.2258756 [python3-7] [INFO] [1794848820.225658241] [gpsrobot_ekf_inputs]: gps=1739 | imu=17400 | wheel=17397 | filtered=10439 | x=8.108 m, y=45.624 m, yaw=82.3 deg
+1794848823.2344279 [python3-7] [INFO] [1794848823.232507285] [gpsrobot_ekf_inputs]: gps=1754 | imu=17550 | wheel=17547 | filtered=10529 | x=8.511 m, y=48.597 m, yaw=82.3 deg
+1794848826.2358279 [python3-7] [INFO] [1794848826.235522289] [gpsrobot_ekf_inputs]: gps=1769 | imu=17700 | wheel=17697 | filtered=10619 | x=8.913 m, y=51.570 m, yaw=82.3 deg
+1794848829.2422614 [python3-7] [INFO] [1794848829.241816930] [gpsrobot_ekf_inputs]: gps=1784 | imu=17850 | wheel=17847 | filtered=10709 | x=9.316 m, y=54.543 m, yaw=82.3 deg
+1794848832.2445703 [python3-7] [INFO] [1794848832.244339762] [gpsrobot_ekf_inputs]: gps=1799 | imu=18000 | wheel=17997 | filtered=10799 | x=9.718 m, y=57.515 m, yaw=82.3 deg
+1794848835.2486546 [python3-7] [INFO] [1794848835.248422804] [gpsrobot_ekf_inputs]: gps=1814 | imu=18150 | wheel=18147 | filtered=10889 | x=10.121 m, y=60.488 m, yaw=82.3 deg
+1794848838.2574031 [python3-7] [INFO] [1794848838.257186803] [gpsrobot_ekf_inputs]: gps=1829 | imu=18300 | wheel=18297 | filtered=10979 | x=10.524 m, y=63.462 m, yaw=82.3 deg
+1794848841.2593119 [python3-7] [INFO] [1794848841.258967127] [gpsrobot_ekf_inputs]: gps=1844 | imu=18450 | wheel=18447 | filtered=11069 | x=10.927 m, y=66.437 m, yaw=82.3 deg
+1794848844.2601383 [python3-7] [INFO] [1794848844.259009373] [gpsrobot_ekf_inputs]: gps=1859 | imu=18600 | wheel=18597 | filtered=11159 | x=11.329 m, y=69.407 m, yaw=82.3 deg
+1794848847.2777195 [python3-7] [INFO] [1794848847.277412054] [gpsrobot_ekf_inputs]: gps=1874 | imu=18750 | wheel=18747 | filtered=11249 | x=11.732 m, y=72.380 m, yaw=82.3 deg
+1794848850.2897789 [python3-7] [INFO] [1794848850.289542338] [gpsrobot_ekf_inputs]: gps=1889 | imu=18900 | wheel=18897 | filtered=11339 | x=12.135 m, y=75.353 m, yaw=82.3 deg
+1794848853.2974133 [python3-7] [INFO] [1794848853.297163470] [gpsrobot_ekf_inputs]: gps=1904 | imu=19050 | wheel=19047 | filtered=11429 | x=12.537 m, y=78.326 m, yaw=82.3 deg
+1794848856.3018506 [python3-7] [INFO] [1794848856.301063339] [gpsrobot_ekf_inputs]: gps=1919 | imu=19200 | wheel=19197 | filtered=11519 | x=12.940 m, y=81.298 m, yaw=82.3 deg
+1794848859.3100250 [python3-7] [INFO] [1794848859.309684347] [gpsrobot_ekf_inputs]: gps=1934 | imu=19350 | wheel=19347 | filtered=11609 | x=13.343 m, y=84.271 m, yaw=82.3 deg
+1794848862.3148668 [python3-7] [INFO] [1794848862.314427330] [gpsrobot_ekf_inputs]: gps=1949 | imu=19500 | wheel=19497 | filtered=11699 | x=13.745 m, y=87.245 m, yaw=82.3 deg
+1794848865.3636396 [python3-7] [INFO] [1794848865.363381522] [gpsrobot_ekf_inputs]: gps=1964 | imu=19650 | wheel=19647 | filtered=11789 | x=14.148 m, y=90.217 m, yaw=82.3 deg
+1794848868.3709440 [python3-7] [INFO] [1794848868.370422573] [gpsrobot_ekf_inputs]: gps=1979 | imu=19800 | wheel=19797 | filtered=11879 | x=14.551 m, y=93.190 m, yaw=82.3 deg
+1794848871.3869896 [python3-7] [INFO] [1794848871.386592283] [gpsrobot_ekf_inputs]: gps=1994 | imu=19950 | wheel=19947 | filtered=11969 | x=14.928 m, y=95.018 m, yaw=49.1 deg
+1794848874.3916607 [python3-7] [INFO] [1794848874.391411136] [gpsrobot_ekf_inputs]: gps=2009 | imu=20100 | wheel=20097 | filtered=12059 | x=16.562 m, y=97.111 m, yaw=54.2 deg
+1794848877.3961306 [python3-7] [INFO] [1794848877.395859209] [gpsrobot_ekf_inputs]: gps=2024 | imu=20250 | wheel=20247 | filtered=12149 | x=18.051 m, y=98.006 m, yaw=21.5 deg
+1794848880.4077144 [python3-7] [INFO] [1794848880.407478388] [gpsrobot_ekf_inputs]: gps=2039 | imu=20400 | wheel=20397 | filtered=12239 | x=20.374 m, y=98.470 m, yaw=7.5 deg
+1794848883.4155576 [python3-7] [INFO] [1794848883.415052076] [gpsrobot_ekf_inputs]: gps=2054 | imu=20550 | wheel=20547 | filtered=12329 | x=23.117 m, y=98.814 m, yaw=4.1 deg
+1794848886.4336169 [python3-7] [INFO] [1794848886.433243554] [gpsrobot_ekf_inputs]: gps=2069 | imu=20700 | wheel=20697 | filtered=12419 | x=25.560 m, y=98.521 m, yaw=-9.2 deg
+1794848889.4381828 [python3-7] [INFO] [1794848889.437869341] [gpsrobot_ekf_inputs]: gps=2084 | imu=20850 | wheel=20847 | filtered=12509 | x=28.525 m, y=98.067 m, yaw=-8.3 deg
+1794848892.4470770 [python3-7] [INFO] [1794848892.446865113] [gpsrobot_ekf_inputs]: gps=2099 | imu=21000 | wheel=20997 | filtered=12599 | x=31.494 m, y=97.631 m, yaw=-8.4 deg
+1794848895.4546185 [python3-7] [INFO] [1794848895.454392723] [gpsrobot_ekf_inputs]: gps=2114 | imu=21150 | wheel=21147 | filtered=12689 | x=32.957 m, y=97.414 m, yaw=-8.5 deg
+1794848898.4623117 [python3-7] [INFO] [1794848898.460486147] [gpsrobot_ekf_inputs]: gps=2129 | imu=21300 | wheel=21297 | filtered=12779 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848901.4629548 [python3-7] [INFO] [1794848901.462706648] [gpsrobot_ekf_inputs]: gps=2144 | imu=21450 | wheel=21447 | filtered=12869 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848904.4643507 [python3-7] [INFO] [1794848904.464091800] [gpsrobot_ekf_inputs]: gps=2159 | imu=21600 | wheel=21597 | filtered=12959 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848907.4681051 [python3-7] [INFO] [1794848907.467429445] [gpsrobot_ekf_inputs]: gps=2174 | imu=21750 | wheel=21747 | filtered=13049 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848910.4674304 [python3-7] [INFO] [1794848910.467098782] [gpsrobot_ekf_inputs]: gps=2189 | imu=21900 | wheel=21897 | filtered=13139 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848913.4711041 [python3-7] [INFO] [1794848913.470856549] [gpsrobot_ekf_inputs]: gps=2204 | imu=22050 | wheel=22047 | filtered=13229 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848916.4764934 [python3-7] [INFO] [1794848916.476185177] [gpsrobot_ekf_inputs]: gps=2219 | imu=22200 | wheel=22197 | filtered=13319 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848919.4780555 [python3-7] [INFO] [1794848919.477739269] [gpsrobot_ekf_inputs]: gps=2234 | imu=22350 | wheel=22347 | filtered=13409 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848922.4846737 [python3-7] [INFO] [1794848922.484461195] [gpsrobot_ekf_inputs]: gps=2249 | imu=22500 | wheel=22497 | filtered=13499 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848925.4901109 [python3-7] [INFO] [1794848925.489890950] [gpsrobot_ekf_inputs]: gps=2264 | imu=22650 | wheel=22647 | filtered=13589 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848928.4949417 [python3-7] [INFO] [1794848928.494662120] [gpsrobot_ekf_inputs]: gps=2279 | imu=22800 | wheel=22797 | filtered=13679 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848931.5107338 [python3-7] [INFO] [1794848931.510466372] [gpsrobot_ekf_inputs]: gps=2294 | imu=22950 | wheel=22947 | filtered=13769 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848934.5467253 [python3-7] [INFO] [1794848934.546474983] [gpsrobot_ekf_inputs]: gps=2309 | imu=23100 | wheel=23097 | filtered=13859 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848937.6077175 [python3-7] [INFO] [1794848937.607418628] [gpsrobot_ekf_inputs]: gps=2324 | imu=23250 | wheel=23247 | filtered=13949 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848940.6147189 [python3-7] [INFO] [1794848940.614399587] [gpsrobot_ekf_inputs]: gps=2339 | imu=23400 | wheel=23397 | filtered=14039 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848943.6262958 [python3-7] [INFO] [1794848943.625873486] [gpsrobot_ekf_inputs]: gps=2355 | imu=23551 | wheel=23547 | filtered=14129 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848946.6391850 [python3-7] [INFO] [1794848946.638935077] [gpsrobot_ekf_inputs]: gps=2369 | imu=23700 | wheel=23697 | filtered=14219 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848949.6472473 [python3-7] [INFO] [1794848949.646944556] [gpsrobot_ekf_inputs]: gps=2384 | imu=23850 | wheel=23847 | filtered=14309 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848952.6834512 [python3-7] [INFO] [1794848952.683057368] [gpsrobot_ekf_inputs]: gps=2399 | imu=24000 | wheel=23997 | filtered=14399 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848955.6870799 [python3-7] [INFO] [1794848955.686814800] [gpsrobot_ekf_inputs]: gps=2415 | imu=24151 | wheel=24147 | filtered=14489 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848958.6896539 [python3-7] [INFO] [1794848958.689412760] [gpsrobot_ekf_inputs]: gps=2429 | imu=24300 | wheel=24297 | filtered=14579 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848961.6951351 [python3-7] [INFO] [1794848961.694807079] [gpsrobot_ekf_inputs]: gps=2444 | imu=24450 | wheel=24447 | filtered=14669 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848964.7135952 [python3-7] [INFO] [1794848964.713349327] [gpsrobot_ekf_inputs]: gps=2459 | imu=24600 | wheel=24597 | filtered=14759 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848967.7144032 [python3-7] [INFO] [1794848967.714117869] [gpsrobot_ekf_inputs]: gps=2474 | imu=24750 | wheel=24748 | filtered=14849 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848970.7505560 [python3-7] [INFO] [1794848970.750316202] [gpsrobot_ekf_inputs]: gps=2490 | imu=24900 | wheel=24897 | filtered=14939 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848973.7794204 [python3-7] [INFO] [1794848973.779154977] [gpsrobot_ekf_inputs]: gps=2504 | imu=25050 | wheel=25047 | filtered=15029 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848976.8659391 [python3-7] [INFO] [1794848976.865721641] [gpsrobot_ekf_inputs]: gps=2519 | imu=25200 | wheel=25197 | filtered=15119 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848979.9557369 [python3-7] [INFO] [1794848979.955485623] [gpsrobot_ekf_inputs]: gps=2534 | imu=25350 | wheel=25347 | filtered=15209 | x=32.968 m, y=97.412 m, yaw=-8.5 deg
+1794848982.9911985 [python3-7] [INFO] [1794848982.990931875] [gpsrobot_ekf_inputs]: gps=2549 | imu=25500 | wheel=25497 | filtered=15299 | x=32.968 m, y=97.412 m, yaw=-8.5 deg

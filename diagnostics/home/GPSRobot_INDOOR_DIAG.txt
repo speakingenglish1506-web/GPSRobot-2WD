@@ -1,0 +1,1046 @@
+===== CONFIG gpsrobot_ekf_local =====
+/gpsrobot_ekf_local:
+  ros__parameters: {}
+
+===== CONFIG gpsrobot_ekf_local_v3 =====
+/gpsrobot_ekf_local_v3:
+  ros__parameters: {}
+
+===== CONFIG gpsrobot_ekf_local_v3_integrated =====
+/gpsrobot_ekf_local_v3_integrated:
+  ros__parameters: {}
+
+===== CONFIG gpsrobot_ekf_global_v3 =====
+/gpsrobot_ekf_global_v3:
+  ros__parameters: {}
+
+===== TF DATA =====
+transforms:
+- header:
+    stamp:
+      sec: 1798709171
+      nanosec: 661013616
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010214405197205453
+      w: 0.9999478316024628
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709171
+      nanosec: 733225782
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.01020830716018884
+      w: 0.9999478938749374
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709171
+      nanosec: 783362546
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010206862140166193
+      w: 0.9999479086258702
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709171
+      nanosec: 859033101
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010228127750561249
+      w: 0.9999476913332608
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709171
+      nanosec: 936259529
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010257558170736243
+      w: 0.9999473898662739
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709171
+      nanosec: 986458261
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010254829024751732
+      w: 0.9999474178583957
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 58177572
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010209243261227999
+      w: 0.9999478843179944
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 137722236
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010142643192271478
+      w: 0.9999485620716069
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 187831776
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010119284548938422
+      w: 0.9999487987293237
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 258095182
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010123627939790983
+      w: 0.9999487547656313
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 338171267
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010158402868562982
+      w: 0.999948402094408
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 388261265
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.01017289601923912
+      w: 0.9999482547545057
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 460320528
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010168840457941131
+      w: 0.999948296005219
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 558503791
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010158372236299493
+      w: 0.9999484024055986
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 588611549
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010155143922012826
+      w: 0.9999484351964971
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 658250170
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010163055153284717
+      w: 0.9999483548213635
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 738879578
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010198174659557822
+      w: 0.9999479972646643
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 788956523
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.01021981020265099
+      w: 0.9999477763760575
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 861025702
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010236589912230329
+      w: 0.9999476047408529
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 939161863
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010230641628920456
+      w: 0.9999476656164864
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709172
+      nanosec: 989702005
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010233370837839973
+      w: 0.9999476376897418
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 59799961
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010259505358849027
+      w: 0.9999473698899316
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 158097102
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.01029076289690304
+      w: 0.9999470486975797
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 189846601
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010296284898538236
+      w: 0.9999469918537123
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 258490971
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010325001742496679
+      w: 0.9999466957488371
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 342250104
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010359587481561742
+      w: 0.9999463380338026
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 391802479
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010356920683704992
+      w: 0.9999463656586545
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 459838242
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.01036195474769965
+      w: 0.9999463135057834
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 558847679
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010405046564607109
+      w: 0.9999458660377513
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 593800860
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010420006615127408
+      w: 0.9999457102573823
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 659320794
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010447251967585157
+      w: 0.9999454259740007
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 743990223
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010482395885791095
+      w: 0.999945058178945
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 794271842
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010497251700757604
+      w: 0.9999449023354892
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 860189471
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010493670537301358
+      w: 0.9999449399235213
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 946418332
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.01048907246956465
+      w: 0.9999449881662131
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709173
+      nanosec: 996414731
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010509672077330272
+      w: 0.9999447718713403
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 58306205
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010537103469493663
+      w: 0.9999444831841782
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 146906376
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010576597866425027
+      w: 0.9999440662244924
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 196960978
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010598906896772979
+      w: 0.9999438300087629
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 258342580
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010626282085696763
+      w: 0.9999435394706219
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 347444806
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010666010033590708
+      w: 0.9999431164971152
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 397666786
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010688394091719003
+      w: 0.9999428774843792
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 458093123
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010715343938991801
+      w: 0.9999425890541263
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 547915219
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010755393891709543
+      w: 0.999942159078331
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 597889532
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010777667466083522
+      w: 0.9999419192553088
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 658450210
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010804676991871242
+      w: 0.9999416277738923
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 758089525
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010813376672682652
+      w: 0.9999415337333152
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 798416220
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010810052821500346
+      w: 0.9999415696719466
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 858198209
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010812296105758673
+      w: 0.9999415454179916
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 948570450
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010823379194531902
+      w: 0.9999414255159206
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709174
+      nanosec: 998775934
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.01084416656463183
+      w: 0.9999412002970567
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709175
+      nanosec: 64433204
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.01087328905051829
+      w: 0.9999408840452639
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709175
+      nanosec: 149005114
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010879528963612384
+      w: 0.9999408161734022
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709175
+      nanosec: 199149864
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010877582592362251
+      w: 0.9999408373483635
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709175
+      nanosec: 258363477
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010881700806896816
+      w: 0.999940792541013
+---
+transforms:
+- header:
+    stamp:
+      sec: 1798709175
+      nanosec: 349396267
+    frame_id: odom
+  child_frame_id: base_link
+  transform:
+    translation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: -0.010920903342151518
+      w: 0.9999403651569384
+---
+===== /gpsrobot/real/gps_status_v3 =====
+data: '{"valid": true, "reason": "ENU_PREVIEW", "bad": 91, "x": -1.1762909895895652, "y": -3.5924607637940245, "sigma_e": 1.7363, "sigma_n": 1.2906, "speed": 0.0531, "course_deg": 295.750042, "doppler_sd": 0.0944, "gnss_epoch_s": 1482744394.8, "sample_monotonic_s": 3761.327141189, "doppler_valid": true, "course_enu_rad": 2.6921696381629676, "absolute_heading_verified": false, "position_type": "SINGLE", "warm_count": 0, "warm_span_s": 0.0, "last_gap_s": 1.2799638629999208, "gaps": 7, "gsv_suppression_requested": false, "transport_revision": "V8", "transport_version": "GNSS_FRESHNESS_V1", "epoch_ready": true, "epoch_lag_growth_s": 6.031990051269531e-05, "rx_bytes_total": 1961811, "rx_bestnav_frames_total": 3950, "rx_discarded_old_frames_total": 0}'
+---
+===== /gpsrobot/real/heading_enu_status_v4 =====
+data: '{"valid": false, "aligned": false, "generation": 1, "independently_verified": false, "position_crosschecked": false, "verification_method": "HELD_OUT_GNSS_POSITION_SAME_RECEIVER", "reason": "WAIT_GNSS_WHEEL_QUALITY", "preview_only": true, "heading_sent_to_global_ekf": false, "sync_blocker": "GNSS_SPEED_LOW", "sync": {"version": "NATIVE_INTERVAL_SYNC_V7", "mode": "RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND", "reason": "GNSS_SPEED_LOW", "native_wheel_interval_s": 0.10062429399977191, "historical_processing_delay_s": 0.2719851510000808, "imu_gnss_skew_s": 0.02469784000004438, "last_matched_gnss_epoch": 1482744396.5, "counts": {"gps_fresh_epochs": 3301, "closed_wheel_intervals": 3880, "matched_epochs": 3251}, "rejects": {"IMU_STALE_OR_INVALID": 8, "GNSS_TRANSPORT_OR_DOPPLER_INVALID": 609, "GNSS_STALE_OR_BACKLOG": 3, "WAIT_FRESH_IMU": 5, "IMU_INVALID": 10, "GNSS_OUTSIDE_COMPLETED_WHEEL_INTERVAL": 2, "GNSS_SPEED_LOW": 2904, "WHEEL_INTERVAL_GAP": 3, "WHEEL_SPEED_LOW": 347}}}'
+---
+===== /gpsrobot/ai/status_v8 =====
+A message was lost!!!
+	total count change:4
+	total count: 4---
+data: '{"ok":false,"road":false,"hazard":false,"reason":"OFF_CENTER","obstacles":0,"centers":[],"edges":[],"at":3765.430203289,"capture":3765.300145279,"latency":0.13005801000008432}'
+---
+===== /gpsrobot/diagnostics/auto_v8 =====
+data: '{"at":3767.192385871,"mode":"DRY","reason":"GPS_AGE_OR_QUALITY","manual":"DRY_NO_MOTORS","live":false,"ai":true,"straight":false,"ai_state":"OFF_CENTER","stop":"WAIT_ROUTE","token":"","run":null,"ticket":"95f694de4a380096665451a1","digest":"121ae20ce37ebaa8f8d66997cae8e23a1dafccfadee295ba46633090b8d97b24","route_id":"222872f3399a734c5f103c20d279f309","operator":"9a00a4c84d3aee2178cb8f82ea7bbc2c","length":12.951746308017686,"remaining":null,"deviation":null,"relative":true,"relative_pose":null,"head":"RELATIVE","sigma":[1.7353,1.2972],"fix":"SINGLE","ai_dw":0.0,"edge_rows":0,"course":185.17278896340966,"start_dist":3.5323079651800087,"v":0.0,"w":0.0,"gps":"ENU_PREVIEW","gps_lag":5.3882598876953125e-05,"gps_warm":0,"gap_s":1.2799638629999208,"gaps":7,"reduced_gsv":false}'
+---
+===== /gpsrobot/diagnostics/serial_v8 =====
+A message was lost!!!
+	total count change:1
+	total count: 1---
+data: '{"at":3768.828713895,"verified":true,"zero":false,"armed":false,"fault":false,"live":false,"state_at":3768.826205216,"stage":"4"}'
+---

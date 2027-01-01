@@ -1,0 +1,356 @@
+{
+  "motor_commands_sent": false,
+  "auto_authorized": false,
+  "reference": null,
+  "trials": [
+    {
+      "ground_truth": null,
+      "accuracy_verdict": "PENDING_INDEPENDENT_MEASUREMENT",
+      "status": "INCOMPLETE_USER_STOP",
+      "start_ready": false,
+      "stationary_before": false,
+      "stationary_after": false,
+      "coverage": {
+        "gps": {
+          "fraction": 0.0,
+          "longest_gap_s": 1000000000.0
+        },
+        "imu": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.13136376699912944
+        },
+        "heading": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.13136376699912944
+        },
+        "esp": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.13136376699912944
+        },
+        "guard": {
+          "fraction": 0.047097480832420595,
+          "longest_gap_s": 69.30187695699897
+        },
+        "rpp": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.13136376699912944
+        },
+        "wheel": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.13136376699912944
+        },
+        "local": {
+          "fraction": 0.9616648411829135,
+          "longest_gap_s": 0.24547476500083576
+        },
+        "global": {
+          "fraction": 0.9233296823658269,
+          "longest_gap_s": 0.24547476500083576
+        },
+        "corrected": {
+          "fraction": 0.0,
+          "longest_gap_s": 1000000000.0
+        },
+        "cmd": {
+          "fraction": 1.0,
+          "longest_gap_s": 0.13136376699912944
+        }
+      },
+      "position": {
+        "wheel": {
+          "before": {
+            "x": -0.0004472275832436786,
+            "y": 3.4168984610433514e-07,
+            "yaw_rad": -0.0007640176778860599,
+            "frame": "odom",
+            "child_frame": "base_link",
+            "scatter_p95_m": 0.0004472277137722263,
+            "native_samples": 6
+          },
+          "after": {
+            "x": 9.903187625896594,
+            "y": -0.9492044493386339,
+            "yaw_rad": -0.23204578417583543,
+            "frame": "odom",
+            "child_frame": "base_link",
+            "scatter_p95_m": 0.0,
+            "native_samples": 5
+          },
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        },
+        "local": {
+          "before": {
+            "x": -0.00033176797061418387,
+            "y": 0.0,
+            "scatter_p95_m": 0.0006095366677083792,
+            "yaw_rad": 0.0,
+            "frame": "odom",
+            "child_frame": "base_link"
+          },
+          "after": {
+            "x": 10.066982941531846,
+            "y": 0.0,
+            "scatter_p95_m": 0.0263133119182406,
+            "yaw_rad": 0.0,
+            "frame": "odom",
+            "child_frame": "base_link"
+          },
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        },
+        "global": {
+          "before": null,
+          "after": null,
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        },
+        "gps": {
+          "before": null,
+          "after": null,
+          "status": "INCONCLUSIVE_ENDPOINT_OR_GAP"
+        }
+      },
+      "orientation": {
+        "imu": {
+          "status": "INCONCLUSIVE_GENERATION_OR_ENDPOINT_GAP"
+        }
+      },
+      "raw_encoder": {
+        "count1": {
+          "before": 0.5,
+          "after": -16951.0,
+          "signed_delta": null
+        },
+        "count2": {
+          "before": 1.0,
+          "after": -16840.0,
+          "signed_delta": null
+        }
+      },
+      "motion_diagnostics": {
+        "heading_doppler_abs_error_p95_deg": null,
+        "command_gyro_rate_abs_error_p95_rad_s": null,
+        "command_wheel_speed_abs_error_p95_mps": null,
+        "wheel_gyro_yaw_rate_abs_error_p95_rad_s": null,
+        "wheel_gnss_speed_abs_error_p95_mps": null,
+        "samples_cmd_wheel": 0,
+        "samples_wheel_gyro": 0,
+        "samples_doppler_qualified": 0,
+        "diagnostic_hints": [],
+        "note": "Provisional screening thresholds; transients and sample age can also cause discrepancies. No STOP decision.",
+        "timing_limit": "Asynchronous snapshots; native wheel speeds describe a preceding STATE interval. Disagreement hints are not measured transient control error. Confirm against native timing and independent measurement."
+      },
+      "record_window_monotonic_s": [
+        11771.244425646,
+        11867.993328928
+      ],
+      "motion_samples": 804,
+      "native_streams": {
+        "esp": {
+          "ok": true,
+          "native_samples": 92,
+          "max_native_gap_s": 1.1023323879999225,
+          "median_native_interval_s": 1.0987945280012354
+        },
+        "wheel": {
+          "ok": true,
+          "native_samples": 92,
+          "max_native_gap_s": 1.1031659219988796,
+          "median_native_interval_s": 1.0988783499997226
+        }
+      },
+      "native_encoder_distance": {
+        "status": "INCONCLUSIVE_ENDPOINT_OR_NATIVE_GAP"
+      },
+      "wheel_signed_travel_m": null,
+      "wheel_path_length_estimate_m": null,
+      "heading_v6": {
+        "any_aligned": false,
+        "any_position_crosschecked": false,
+        "any_independently_verified": false,
+        "last": {
+          "valid": false,
+          "aligned": false,
+          "generation": 1,
+          "independently_verified": false,
+          "position_crosschecked": false,
+          "verification_method": "HELD_OUT_GNSS_POSITION_SAME_RECEIVER",
+          "reason": "GNSS_TRANSPORT_OR_DOPPLER_INVALID",
+          "preview_only": true,
+          "heading_sent_to_global_ekf": false,
+          "sync_blocker": "GNSS_TRANSPORT_OR_DOPPLER_INVALID",
+          "sync": {
+            "version": "NATIVE_INTERVAL_SYNC_V7",
+            "mode": "RETROSPECTIVE_DIAGNOSTIC_NOT_LIVE_COMMAND",
+            "reason": "GNSS_TRANSPORT_OR_DOPPLER_INVALID",
+            "native_wheel_interval_s": 0.9999023700001999,
+            "historical_processing_delay_s": null,
+            "imu_gnss_skew_s": null,
+            "last_matched_gnss_epoch": null,
+            "counts": {
+              "closed_wheel_intervals": 102
+            },
+            "rejects": {
+              "IMU_STALE_OR_INVALID": 2,
+              "GNSS_TRANSPORT_OR_DOPPLER_INVALID": 1618,
+              "EMPTY_NATIVE_INTERVAL": 102,
+              "IMU_INVALID": 4
+            }
+          },
+          "_rx_mono_s": 11867.921927029
+        },
+        "verification_events": []
+      },
+      "guard_events": [
+        {
+          "t": 11793.990606711,
+          "event": {
+            "session": "2b2ef9c21489e7579ef2b5812dc6960e",
+            "press": 10,
+            "reason": "request watchdog",
+            "_rx_mono_s": 11793.893825369
+          }
+        },
+        {
+          "t": 11795.690238424,
+          "event": {
+            "session": "2b2ef9c21489e7579ef2b5812dc6960e",
+            "press": 12,
+            "reason": "request watchdog",
+            "_rx_mono_s": 11795.644810144
+          }
+        },
+        {
+          "t": 11797.198243132,
+          "event": {
+            "session": "2b2ef9c21489e7579ef2b5812dc6960e",
+            "press": 13,
+            "reason": "request watchdog",
+            "_rx_mono_s": 11797.192740987
+          }
+        }
+      ],
+      "movement_detected_by_sensors": true,
+      "trial_number": 1,
+      "native_timing_v1": {
+        "gnss_native_timing": {
+          "native_unique_epochs": 0,
+          "invalid_status_messages": 1417,
+          "absolute_latency_verified": false,
+          "status": "INSUFFICIENT_NATIVE_GNSS"
+        },
+        "gnss_wheel_native_speed": {
+          "matched_qualified_epochs": 0,
+          "wheel_intervals": 90,
+          "rejects": {},
+          "status": "INSUFFICIENT_QUALIFIED_MOVING_DATA",
+          "speed_difference_p95_mps": null,
+          "wheel_speed_median_mps": null,
+          "forward_wheel_epoch_pairs": 0,
+          "gps_speed_median_during_forward_mps": null,
+          "wheel_speed_median_during_forward_mps": null,
+          "raw_forward_speed_difference_p95_mps": null,
+          "note": "Raw matched forward pairs include low quality and turning; diagnostic only, not a GPS accuracy or calibration verdict."
+        }
+      },
+      "integrated_diagnosis": {
+        "gps_displacement_m": null,
+        "local_displacement_m": null,
+        "global_displacement_m": null,
+        "wheel_vs_imu_yaw_difference_deg": null,
+        "gps_vs_local_displacement_difference_m": null,
+        "heading_verified": false,
+        "encoder_calibration": "PROVISIONAL_NOT_CHANGED",
+        "absolute_accuracy": "UNVERIFIED",
+        "auto_authorized": false
+      },
+      "gnss_pre_screen": null
+    }
+  ],
+  "status": "USER_ENDED",
+  "scope": "Manual ground-truth relative tests. Absolute position needs independently surveyed coordinates. Angle differences are endpoint orientation modulo 360 degrees, not a full turn-count test.",
+  "provisional_encoder_config": {
+    "counts_per_rev_left": 1052.0146599321022,
+    "counts_per_rev_right": 1054.527934054974,
+    "wheel_track": 0.389
+  },
+  "enu_origin": {
+    "lat": 18.759331951794117,
+    "lon": 105.69490335626006
+  },
+  "recorder_motor_commands_sent": false,
+  "manual_live": true,
+  "preflight_original_bridge_may_send_stop_ping_status": true,
+  "version": 5,
+  "launch_logs": "/home/nguyendang/GPSRobot_Project/logs/ONE_LAUNCH_20261228_055545_845413",
+  "ground_truth": "Not requested from terminal; independent measurement supplied later",
+  "usb_preflight": {
+    "status": "PASS_DRY_SERIAL",
+    "auto_authorized": false,
+    "before": {
+      "kernel": {
+        "returncode": 0,
+        "text": "US-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device found, idVendor=046d, idProduct=c092, bcdDevice=52.00\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Product: G102 LIGHTSYNC Gaming Mouse\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Manufacturer: Logitech\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: SerialNumber: 207636775847\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: input: Logitech G102 LIGHTSYNC Gaming Mouse as /devices/pci0000:00/0000:00:08.1/0000:06:00.4/usb3/3-2/3-2:1.0/0003:046D:C092.0015/input/input52\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hid-generic 0003:046D:C092.0015: input,hidraw2: USB HID v1.11 Mouse [Logitech G102 LIGHTSYNC Gaming Mouse] on usb-0000:06:00.4-2/input0\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: input: Logitech G102 LIGHTSYNC Gaming Mouse Keyboard as /devices/pci0000:00/0000:00:08.1/0000:06:00.4/usb3/3-2/3-2:1.1/0003:046D:C092.0016/input/input53\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hid-generic 0003:046D:C092.0016: input,hiddev0,hidraw3: USB HID v1.11 Keyboard [Logitech G102 LIGHTSYNC Gaming Mouse] on usb-0000:06:00.4-2/input1\nDec 28 05:44:55 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: USB disconnect, device number 28\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: new full-speed USB device number 29 using xhci_hcd\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device found, idVendor=046d, idProduct=c092, bcdDevice=52.00\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Product: G102 LIGHTSYNC Gaming Mouse\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Manufacturer: Logitech\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: SerialNumber: 207636775847\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: input: Logitech G102 LIGHTSYNC Gaming Mouse as /devices/pci0000:00/0000:00:08.1/0000:06:00.4/usb3/3-2/3-2:1.0/0003:046D:C092.0017/input/input56\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hid-generic 0003:046D:C092.0017: input,hidraw2: USB HID v1.11 Mouse [Logitech G102 LIGHTSYNC Gaming Mouse] on usb-0000:06:00.4-2/input0\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: input: Logitech G102 LIGHTSYNC Gaming Mouse Keyboard as /devices/pci0000:00/0000:00:08.1/0000:06:00.4/usb3/3-2/3-2:1.1/0003:046D:C092.0018/input/input57\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hid-generic 0003:046D:C092.0018: input,hiddev0,hidraw3: USB HID v1.11 Keyboard [Logitech G102 LIGHTSYNC Gaming Mouse] on usb-0000:06:00.4-2/input1\nDec 28 05:49:13 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: USB disconnect, device number 29\nDec 28 05:51:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: wlp4s0: disconnect from AP fc:ec:da:a1:51:90 for new auth to fc:ec:da:b2:15:99\nDec 28 05:51:24 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: wlp4s0: disconnect from AP fc:ec:da:b2:15:99 for new auth to fc:ec:da:b2:c8:2e\nDec 28 05:51:59 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: wlp4s0: disconnect from AP fc:ec:da:b2:c8:2e for new auth to fc:ec:da:a2:7a:ff\nDec 28 05:53:13 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: new full-speed USB device number 30 using xhci_hcd\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice= 2.64\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device strings: Mfr=0, Product=2, SerialNumber=0\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Product: USB Serial\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: ch341 3-2:1.0: ch341-uart converter detected\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: ch341-uart converter now attached to ttyUSB0\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: new high-speed USB device number 4 using xhci_hcd\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: New USB device found, idVendor=046d, idProduct=08e5, bcdDevice= 0.21\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: New USB device strings: Mfr=0, Product=2, SerialNumber=1\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: Product: HD Pro Webcam C920\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: SerialNumber: AEEA355F\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: Found UVC 1.00 device HD Pro Webcam C920 (046d:08e5)\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: new full-speed USB device number 31 using xhci_hcd\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice=81.34\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: New USB device strings: Mfr=0, Product=2, SerialNumber=0\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: Product: USB Serial\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: ch341 3-1:1.0: ch341-uart converter detected\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: ch341-uart converter now attached to ttyUSB1\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1: new high-speed USB device number 22 using xhci_hcd\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1: New USB device found, idVendor=214b, idProduct=7260, bcdDevice= 1.00\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1: New USB device strings: Mfr=0, Product=1, SerialNumber=0\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1: Product: USB2.0 HUB\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hub 6-1:1.0: USB hub found\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: new full-speed USB device number 23 using xhci_hcd\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice= 2.64\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: New USB device strings: Mfr=0, Product=2, SerialNumber=0\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: Product: USB Serial\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: ch341 6-1.4:1.0: ch341-uart converter detected\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: ch341-uart converter now attached to ttyUSB2\nDec 28 05:55:21 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: reset high-speed USB device number 4 using xhci_hcd"
+      },
+      "usb_tree": {
+        "returncode": 0,
+        "text": "/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 480M\n    |__ Port 004: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M\n    |__ Port 004: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M\n/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M\n/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/3p, 480M\n    |__ Port 001: Dev 031, If 0, Class=Vendor Specific Class, Driver=ch341, 12M\n    |__ Port 002: Dev 030, If 0, Class=Vendor Specific Class, Driver=ch341, 12M\n    |__ Port 003: Dev 003, If 0, Class=Wireless, Driver=btusb, 12M\n    |__ Port 003: Dev 003, If 1, Class=Wireless, Driver=btusb, 12M\n/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M\n/:  Bus 005.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 480M\n/:  Bus 006.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 480M\n    |__ Port 001: Dev 022, If 0, Class=Hub, Driver=hub/4p, 480M\n        |__ Port 004: Dev 023, If 0, Class=Vendor Specific Class, Driver=ch341, 12M\n/:  Bus 007.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 10000M\n/:  Bus 008.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 480M\n    |__ Port 001: Dev 004, If 0, Class=Video, Driver=uvcvideo, 480M\n    |__ Port 001: Dev 004, If 1, Class=Video, Driver=uvcvideo, 480M\n    |__ Port 001: Dev 004, If 2, Class=Audio, Driver=snd-usb-audio, 480M\n    |__ Port 001: Dev 004, If 3, Class=Audio, Driver=snd-usb-audio, 480M\n/:  Bus 009.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 10000M\n"
+      }
+    },
+    "devices": {
+      "/dev/gpsrobot_esp32": "/dev/ttyUSB2",
+      "/dev/gpsrobot_imu": "/dev/ttyUSB1",
+      "/dev/gpsrobot_gps": "/dev/ttyUSB0",
+      "/dev/gpsrobot_camera": "/dev/video2"
+    },
+    "zero_states": 9,
+    "observed_span_s": 8.452375446999213,
+    "limitations": "Motor power off; load-related USB dropout and hardware cause not verified",
+    "log_tail": "[INFO] [1798455348.599531641] [gpsrobot_serial_bridge]: ESP32 port=/dev/gpsrobot_esp32 enable_motors=False\n[INFO] [1798455348.600205469] [gpsrobot_serial_bridge]: SAFE MODE: motor commands disabled\n[INFO] [1798455348.676066600] [gpsrobot_serial_bridge]: ESP32: PONG GPSROBOT_MANUAL_SPEED_S2\n[INFO] [1798455348.775682223] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0\n[INFO] [1798455349.875542131] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0\n[INFO] [1798455350.975788174] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0\n[INFO] [1798455351.975552249] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0\n[INFO] [1798455353.075567087] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0\n[INFO] [1798455354.075895017] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0\n[INFO] [1798455355.075770534] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0\n[INFO] [1798455356.175128084] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0\n[INFO] [1798455357.175567316] [gpsrobot_serial_bridge]: ESP32: STATE,mode=0,count1=0,count2=0,rpm1=0.00,rpm2=0.00,pwm1=0,pwm2=0\n",
+    "after": {
+      "kernel": {
+        "returncode": 0,
+        "text": "US-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device found, idVendor=046d, idProduct=c092, bcdDevice=52.00\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Product: G102 LIGHTSYNC Gaming Mouse\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Manufacturer: Logitech\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: SerialNumber: 207636775847\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: input: Logitech G102 LIGHTSYNC Gaming Mouse as /devices/pci0000:00/0000:00:08.1/0000:06:00.4/usb3/3-2/3-2:1.0/0003:046D:C092.0015/input/input52\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hid-generic 0003:046D:C092.0015: input,hidraw2: USB HID v1.11 Mouse [Logitech G102 LIGHTSYNC Gaming Mouse] on usb-0000:06:00.4-2/input0\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: input: Logitech G102 LIGHTSYNC Gaming Mouse Keyboard as /devices/pci0000:00/0000:00:08.1/0000:06:00.4/usb3/3-2/3-2:1.1/0003:046D:C092.0016/input/input53\nDec 28 05:28:19 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hid-generic 0003:046D:C092.0016: input,hiddev0,hidraw3: USB HID v1.11 Keyboard [Logitech G102 LIGHTSYNC Gaming Mouse] on usb-0000:06:00.4-2/input1\nDec 28 05:44:55 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: USB disconnect, device number 28\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: new full-speed USB device number 29 using xhci_hcd\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device found, idVendor=046d, idProduct=c092, bcdDevice=52.00\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Product: G102 LIGHTSYNC Gaming Mouse\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Manufacturer: Logitech\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: SerialNumber: 207636775847\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: input: Logitech G102 LIGHTSYNC Gaming Mouse as /devices/pci0000:00/0000:00:08.1/0000:06:00.4/usb3/3-2/3-2:1.0/0003:046D:C092.0017/input/input56\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hid-generic 0003:046D:C092.0017: input,hidraw2: USB HID v1.11 Mouse [Logitech G102 LIGHTSYNC Gaming Mouse] on usb-0000:06:00.4-2/input0\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: input: Logitech G102 LIGHTSYNC Gaming Mouse Keyboard as /devices/pci0000:00/0000:00:08.1/0000:06:00.4/usb3/3-2/3-2:1.1/0003:046D:C092.0018/input/input57\nDec 28 05:44:56 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hid-generic 0003:046D:C092.0018: input,hiddev0,hidraw3: USB HID v1.11 Keyboard [Logitech G102 LIGHTSYNC Gaming Mouse] on usb-0000:06:00.4-2/input1\nDec 28 05:49:13 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: USB disconnect, device number 29\nDec 28 05:51:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: wlp4s0: disconnect from AP fc:ec:da:a1:51:90 for new auth to fc:ec:da:b2:15:99\nDec 28 05:51:24 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: wlp4s0: disconnect from AP fc:ec:da:b2:15:99 for new auth to fc:ec:da:b2:c8:2e\nDec 28 05:51:59 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: wlp4s0: disconnect from AP fc:ec:da:b2:c8:2e for new auth to fc:ec:da:a2:7a:ff\nDec 28 05:53:13 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: new full-speed USB device number 30 using xhci_hcd\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice= 2.64\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: New USB device strings: Mfr=0, Product=2, SerialNumber=0\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: Product: USB Serial\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: ch341 3-2:1.0: ch341-uart converter detected\nDec 28 05:53:14 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-2: ch341-uart converter now attached to ttyUSB0\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: new high-speed USB device number 4 using xhci_hcd\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: New USB device found, idVendor=046d, idProduct=08e5, bcdDevice= 0.21\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: New USB device strings: Mfr=0, Product=2, SerialNumber=1\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: Product: HD Pro Webcam C920\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: SerialNumber: AEEA355F\nDec 28 05:53:25 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: Found UVC 1.00 device HD Pro Webcam C920 (046d:08e5)\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: new full-speed USB device number 31 using xhci_hcd\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice=81.34\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: New USB device strings: Mfr=0, Product=2, SerialNumber=0\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: Product: USB Serial\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: ch341 3-1:1.0: ch341-uart converter detected\nDec 28 05:53:43 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 3-1: ch341-uart converter now attached to ttyUSB1\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1: new high-speed USB device number 22 using xhci_hcd\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1: New USB device found, idVendor=214b, idProduct=7260, bcdDevice= 1.00\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1: New USB device strings: Mfr=0, Product=1, SerialNumber=0\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1: Product: USB2.0 HUB\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: hub 6-1:1.0: USB hub found\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: new full-speed USB device number 23 using xhci_hcd\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice= 2.64\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: New USB device strings: Mfr=0, Product=2, SerialNumber=0\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: Product: USB Serial\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: ch341 6-1.4:1.0: ch341-uart converter detected\nDec 28 05:53:53 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 6-1.4: ch341-uart converter now attached to ttyUSB2\nDec 28 05:55:21 nguyendang-ASUS-TUF-Gaming-A15-FA506NF-FA506NF kernel: usb 8-1: reset high-speed USB device number 4 using xhci_hcd"
+      },
+      "usb_tree": {
+        "returncode": 0,
+        "text": "/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 480M\n    |__ Port 004: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M\n    |__ Port 004: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M\n/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M\n/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/3p, 480M\n    |__ Port 001: Dev 031, If 0, Class=Vendor Specific Class, Driver=ch341, 12M\n    |__ Port 002: Dev 030, If 0, Class=Vendor Specific Class, Driver=ch341, 12M\n    |__ Port 003: Dev 003, If 0, Class=Wireless, Driver=btusb, 12M\n    |__ Port 003: Dev 003, If 1, Class=Wireless, Driver=btusb, 12M\n/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M\n/:  Bus 005.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 480M\n/:  Bus 006.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 480M\n    |__ Port 001: Dev 022, If 0, Class=Hub, Driver=hub/4p, 480M\n        |__ Port 004: Dev 023, If 0, Class=Vendor Specific Class, Driver=ch341, 12M\n/:  Bus 007.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 10000M\n/:  Bus 008.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 480M\n    |__ Port 001: Dev 004, If 0, Class=Video, Driver=uvcvideo, 480M\n    |__ Port 001: Dev 004, If 1, Class=Video, Driver=uvcvideo, 480M\n    |__ Port 001: Dev 004, If 2, Class=Audio, Driver=snd-usb-audio, 480M\n    |__ Port 001: Dev 004, If 3, Class=Audio, Driver=snd-usb-audio, 480M\n/:  Bus 009.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 10000M\n"
+      }
+    }
+  },
+  "repair": {
+    "firebase_cleanup": {
+      "status": "ALREADY_PATCHED"
+    },
+    "preserved": [
+      "ESP32 S2 bridge and firmware",
+      "GROUND4 limits and manual interlocks",
+      "GNSS freshness V1",
+      "heading sync V7",
+      "encoder provisional parameters",
+      "EKF and RPP parameters"
+    ]
+  },
+  "latest_preflight": {
+    "sample": {
+      "t": 11769.746185934,
+      "phase": "idle"
+    },
+    "imu_valid": false,
+    "physical_stop_evidence": false,
+    "corrected_imu_available": false,
+    "stationary_window_s": 0.0
+  },
+  "publisher_counts": {
+    "gps": 1,
+    "imu": 1,
+    "heading": 1,
+    "esp": 1,
+    "guard": 1,
+    "rpp": 1,
+    "wheel": 1,
+    "local": 1,
+    "global": 1,
+    "corrected": 1,
+    "cmd": 1
+  },
+  "failure_logs": {}
+}
